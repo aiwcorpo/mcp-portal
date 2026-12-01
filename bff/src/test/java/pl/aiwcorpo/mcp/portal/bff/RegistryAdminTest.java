@@ -571,4 +571,52 @@ class RegistryAdminTest extends PortalHarness {
         stubGet(GATEWAY_REGISTRY + "/mcp-jira/tools/update_issue/pending", 200, diff.toString());
         assertThat(browser.get(PENDING).statusCode()).as("an adapter does not classify").isEqualTo(503);
     }
+
+    @Test
+    void theRiskHintOfAForeignToolIsShownOnlyOnAPendingAdapterEntryAndOnlyAsAKnownRisk() {
+        TestBrowser browser = admin();
+        tools.jackson.databind.node.ObjectNode adapter = adapterRegistryTool();
+        adapter.put("riskHint", "DESTRUCTIVE");
+        stubGet(GATEWAY_REGISTRY, 200, registryWith(adapter));
+        HttpResponse<String> listed = browser.get(REGISTRY);
+        assertThat(listed.statusCode()).isEqualTo(200);
+        assertThat(listed.body()).contains("\"riskHint\":\"DESTRUCTIVE\"");
+
+        adapter.put("riskHint", "dangerous");
+        stubGet(GATEWAY_REGISTRY, 200, registryWith(adapter));
+        assertThat(browser.get(REGISTRY).statusCode()).as("an unknown value").isEqualTo(503);
+
+        adapter.put("riskHint", "UPDATE").put("source", "manifest");
+        adapter.put("risk", "UPDATE").put("action", "update");
+        stubGet(GATEWAY_REGISTRY, 200, registryWith(adapter));
+        assertThat(browser.get(REGISTRY).statusCode()).as("a hint on an entry that is not from an adapter").isEqualTo(503);
+
+        tools.jackson.databind.node.ObjectNode diff = (tools.jackson.databind.node.ObjectNode)
+                C12.responseExample("GET", PENDING_TEMPLATE, 200, "new_tool").deepCopy();
+        tools.jackson.databind.node.ObjectNode entry = (tools.jackson.databind.node.ObjectNode) diff.get("pendingEntry");
+        entry.remove(List.of("risk", "action"));
+        entry.putArray("resourceRefs");
+        diff.put("source", "adapter").put("riskHint", "UPDATE");
+        stubGet(GATEWAY_REGISTRY + "/mcp-jira/tools/update_issue/pending", 200, diff.toString());
+        HttpResponse<String> pending = browser.get(PENDING);
+        assertThat(pending.statusCode()).isEqualTo(200);
+        assertThat(JSON.readTree(pending.body()).get("riskHint").asString()).isEqualTo("UPDATE");
+        diff.put("source", "server");
+        entry.put("risk", "UPDATE").put("action", "update");
+        entry.set("resourceRefs", C12.responseExample("GET", PENDING_TEMPLATE, 200, "new_tool").get("pendingEntry").get("resourceRefs"));
+        stubGet(GATEWAY_REGISTRY + "/mcp-jira/tools/update_issue/pending", 200, diff.toString());
+        assertThat(browser.get(PENDING).statusCode()).isEqualTo(503);
+    }
+
+    @Test
+    void aStepUpThatOnlyTheGatewayAsksForGoesBackToTheBrowserAsTheStepUpOfThePortal() {
+        stubApprove(401, "{\"error\":\"step_up_required\"}");
+        HttpResponse<String> response = approve(admin(), APPROVE, APPROVE_ADAPTER, true);
+
+        assertThat(response.statusCode()).isEqualTo(401);
+        JsonNode body = JSON.readTree(response.body());
+        assertThat(body.get("error").asString()).isEqualTo("step_up_required");
+        assertThat(body.get("stepUpUrl").asString()).isEqualTo("/api/v1/auth/login?stepUp=true&returnPath=/admin");
+        assertThat(lastAuditEvent().get("outcome").asString()).isEqualTo("denied");
+    }
 }

@@ -29,12 +29,12 @@ public final class RegistryData {
             "definitionHash", "additionalGroup");
     private static final Set<String> REGISTRY_TOOL_FIELDS = Set.of("name", "risk", "action", "resourceRefs", "definition",
             "definitionHash", "status", "change", "source", "approvedInVersion", "riskLowered", "classifiedBy",
-            "classifiedAt", "additionalGroup");
+            "classifiedAt", "additionalGroup", "riskHint");
     /** {@code additionalGroup} of a tool entry (CC-242): a group of the server's own system, never read, write or destructive. */
     private static final Pattern ADDITIONAL_GROUP = Pattern.compile("^mcp-[a-z][a-z0-9]{1,30}-[a-z][a-z0-9-]{0,30}$");
     private static final Set<String> KILL_SWITCH_FIELDS = Set.of("scope", "serverId", "tool", "setBy", "setAt", "reason");
     private static final Set<String> PENDING_FIELDS = Set.of("approvedEntry", "pendingEntry", "pendingHash",
-            "pendingVersion", "source", "approvedInVersion", "riskLowered");
+            "pendingVersion", "source", "approvedInVersion", "riskLowered", "riskHint");
     private static final Set<String> ACTIONS = Set.of("read", "update", "delete", "admin");
     private static final String ADAPTER = "adapter";
     private static final Set<String> SOURCES = Set.of("manifest", "server", ADAPTER);
@@ -79,7 +79,8 @@ public final class RegistryData {
                 && semver(pending.get("pendingVersion"))
                 && SOURCES.contains(text(pending.get("source")))
                 && (approvedIn == null || approvedIn.isNull() || semver(approvedIn))
-                && (!pending.has("riskLowered") || pending.get("riskLowered").isBoolean());
+                && (!pending.has("riskLowered") || pending.get("riskLowered").isBoolean())
+                && validRiskHint(pending, fromAdapter);
         return fits ? neutralized(pending) : null;
     }
 
@@ -116,6 +117,11 @@ public final class RegistryData {
                 && (!server.has("policiesHash") || hash(server.get("policiesHash")))
                 && "pending_approval".equals(value) == server.has("pendingPoliciesHash")
                 && (!server.has("pendingPoliciesHash") || hash(server.get("pendingPoliciesHash")));
+    }
+
+    /** {@code riskHint} (a hint, never a default) exists only for an entry of an adapter that waits for its classification. */
+    private static boolean validRiskHint(JsonNode view, boolean pendingAdapter) {
+        return !view.has("riskHint") || pendingAdapter && BrokerData.RISKS.contains(text(view.get("riskHint")));
     }
 
     /** How the entry is classified: {@code ToolEntry} has risk and action, {@code AdapterToolEntry} must not have them. */
@@ -178,6 +184,7 @@ public final class RegistryData {
         // riskLowered (CC-167) can only be true for an entry that waits for a decision.
         JsonNode lowered = tool.get("riskLowered");
         return (approvedIn == null || approvedIn.isNull() || semver(approvedIn))
+                && validRiskHint(tool, pendingAdapter)
                 && (lowered == null || lowered.isBoolean() && (pending || !lowered.asBoolean()));
     }
 

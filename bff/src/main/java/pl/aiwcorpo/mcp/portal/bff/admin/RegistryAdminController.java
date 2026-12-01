@@ -161,7 +161,7 @@ class RegistryAdminController {
             gateway.approveTool(token, requestId, serverId, tool,
                     new GatewayModel.ApproveRequest(hash, lowering ? Boolean.TRUE : null, body.risk(), body.action()));
         } catch (UpstreamException e) {
-            return approvalFailure(e, user, requestId, serverId, tool, hash, started);
+            return approvalFailure(e, user, requestId, serverId, tool, hash, started, request);
         } catch (RuntimeException e) {
             audit.definitionApprovalFailed(requestId, user, serverId, tool, hash, AuditLog.Outcome.upstreamUnavailable(),
                     clock.millis() - started);
@@ -173,9 +173,16 @@ class RegistryAdminController {
     }
 
     private ResponseEntity<Object> approvalFailure(UpstreamException e, PortalUser user, String requestId, String serverId,
-                                                   String tool, String hash, long started) {
+                                                   String tool, String hash, long started, HttpServletRequest request) {
         long latency = clock.millis() - started;
         switch (e.status()) {
+            case 401 -> {
+                // The gateway asks for a fresh MFA for every classification of a tool of a foreign server, which the portal cannot tell beforehand.
+                if ("step_up_required".equals(e.error())) {
+                    audit.definitionApprovalFailed(requestId, user, serverId, tool, hash, AuditLog.Outcome.stepUpRequired(), latency);
+                    throw stepUp.required(ReturnPaths.pageOf(request, publicUrls, returnPath));
+                }
+            }
             case 403 -> {
                 audit.definitionApprovalFailed(requestId, user, serverId, tool, hash, AuditLog.Outcome.accessDenied(), latency);
                 throw AdminTargets.forbidden();
