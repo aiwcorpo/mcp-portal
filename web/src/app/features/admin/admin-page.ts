@@ -61,6 +61,8 @@ interface ToolRow {
 interface ServerRow {
   server: RegistryServer;
   name: string;
+  /** The server is of kind foreign, as the list of servers says. */
+  foreign: boolean;
   pendingCount: number;
   /** The policies and resource types of the server wait for approval; its tools are blocked until then. */
   policiesPending: boolean;
@@ -241,6 +243,7 @@ export class AdminPage implements OnInit {
       return {
         server,
         name: this.systemNames.name(server.system),
+        foreign: foreignIds.has(server.serverId),
         pendingCount: pendingTools.length,
         policiesPending,
         changes: changesText(created, pendingTools.length - created),

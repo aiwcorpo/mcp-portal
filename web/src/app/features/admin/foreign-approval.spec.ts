@@ -1,4 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { ClassifyDialog, ClassifyDialogData } from './classify-dialog';
 import { SessionService } from '../../core/session.service';
 import { seedForeignServer } from '../../../mocks/dynamic-mock';
 import { useMockApi } from '../../../testing/mock-api';
@@ -242,5 +244,40 @@ describe('AdminPage: tools of a foreign server', () => {
     expect(bodies).toEqual([
       { definitionHash: expect.stringMatching(/^sha256:/), risk: 'DESTRUCTIVE', action: 'delete' },
     ]);
+  });
+});
+
+describe('ClassifyDialog of a foreign tool without a hint', () => {
+  function open(data: Partial<ClassifyDialogData>) {
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: MAT_DIALOG_DATA,
+          useValue: {
+            toolName: 'wiki__delete_page',
+            hints: [],
+            previous: null,
+            riskHint: null,
+            foreign: false,
+            retry: null,
+            ...data,
+          },
+        },
+        { provide: MatDialogRef, useValue: { close: vi.fn() } },
+      ],
+    });
+    const fixture = TestBed.createComponent(ClassifyDialog);
+    fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  it('offers every risk when the server is foreign, whatever the hint', () => {
+    expect(open({ foreign: true }).querySelectorAll('input[name="classify-risk"]')).toHaveLength(3);
+  });
+
+  it('offers only READ_ONLY for an adapter server', () => {
+    expect(open({ foreign: false }).querySelectorAll('input[name="classify-risk"]')).toHaveLength(
+      1,
+    );
   });
 });

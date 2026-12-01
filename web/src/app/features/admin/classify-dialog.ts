@@ -20,8 +20,10 @@ export interface ClassifyDialogData {
   hints: readonly string[];
   /** The classification an administrator gave this tool earlier; shown as a suggestion, never applied by itself. */
   previous: Classification | null;
+  /** The tool belongs to a foreign server: it takes any risk, where an adapter tool is read only. */
+  foreign: boolean;
   /**
-   * The hint of the gateway for a tool of a foreign server (from its annotations and its name); null for any other tool.
+   * The hint of the gateway for a tool of a foreign server (from its annotations and its name), if it sent one.
    * It is a floor, not a default: nothing is preselected, and choosing below it needs a confirmation.
    */
   riskHint: Risk | null;
@@ -52,7 +54,7 @@ export class ClassifyDialog {
   protected readonly data = inject<ClassifyDialogData>(MAT_DIALOG_DATA);
   private readonly dialogRef = inject<MatDialogRef<ClassifyDialog, Classification>>(MatDialogRef);
 
-  protected readonly foreign = this.data.riskHint !== null;
+  protected readonly foreign = this.data.foreign;
   protected readonly risks = risksFor(this.foreign);
   protected readonly floor = knownFloor(this.data.riskHint, this.data.previous?.risk ?? null);
   protected readonly riskLabel = riskLabel;
