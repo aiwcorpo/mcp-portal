@@ -798,6 +798,10 @@ export function createDynamicAdminHandlers(store: MockStore, ctx: MockContext): 
     tools?: unknown,
   ): ServerConfig => {
     const serverId = `mcp-${system}`;
+    const existing = serverOf(serverId);
+    if (existing) {
+      return existing.value;
+    }
     const url = new URL(foreignUrl);
     const host = url.hostname.replace(/^\[|\]$/g, '');
     const plain = url.protocol === 'http:';
