@@ -29,6 +29,7 @@ import {
   foreignErrors,
   modeLabel,
   modeWarning,
+  restoreForeignForm,
   plainHttpUrl,
 } from './foreign-server';
 
@@ -83,10 +84,10 @@ export class ForeignAddPage implements OnInit {
       return;
     }
     this.returnedAt = Date.now();
-    const draft = this.stepUp.takeDraft<ForeignForm>(PAGE);
+    const draft = restoreForeignForm(this.stepUp.takeDraft<unknown>(PAGE));
     void this.router.navigate([], { queryParams: { mfa: null }, replaceUrl: true });
-    if (draft && typeof draft === 'object' && typeof draft.foreignUrl === 'string') {
-      this.form.set({ ...EMPTY_FOREIGN_FORM, ...draft });
+    if (draft) {
+      this.form.set(draft);
       this.notifications.success(
         $localize`:@@foreignAdd.mfaDraft:Identity confirmed. Check the form and add the server again.`,
       );

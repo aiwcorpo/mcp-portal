@@ -7,6 +7,7 @@ import {
   headerNameAllowed,
   headerTemplateValid,
   modeWarning,
+  restoreForeignForm,
 } from './foreign-server';
 
 const FILLED: ForeignForm = {
@@ -162,6 +163,36 @@ describe('foreign server form', () => {
       mode: 'none',
       noneAcknowledged: true,
     });
+  });
+
+  it('sends the acknowledgement as the form has it, so the gateway stays the backstop', () => {
+    expect(foreignBody({ ...FILLED, mode: 'none', noneAcknowledged: false }).auth).toEqual({
+      mode: 'none',
+      noneAcknowledged: false,
+    });
+  });
+
+  it('takes only known keys of the right type from a stored draft', () => {
+    expect(restoreForeignForm(null)).toBeNull();
+    expect(restoreForeignForm('x')).toBeNull();
+    expect(restoreForeignForm({ system: 'wiki' })).toBeNull();
+    const restored = restoreForeignForm({
+      foreignUrl: 'https://wiki.corp.local/mcp',
+      mode: 'password',
+      allTools: 'yes',
+      noneAcknowledged: 1,
+      allowPlainHttp: true,
+      system: 7,
+      extra: 'dropped',
+    });
+    expect(restored).toEqual({
+      ...EMPTY_FOREIGN_FORM,
+      foreignUrl: 'https://wiki.corp.local/mcp',
+      allowPlainHttp: true,
+    });
+    expect(restoreForeignForm({ foreignUrl: 'https://a.corp.local/mcp', mode: 'none' })?.mode).toBe(
+      'none',
+    );
   });
 
   it('warns about a shared service account and says nothing for the mode none (that has its own box)', () => {

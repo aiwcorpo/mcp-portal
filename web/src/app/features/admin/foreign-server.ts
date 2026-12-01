@@ -41,6 +41,37 @@ export const FOREIGN_MODES: readonly ForeignMode[] = [
   'none',
 ];
 
+/** The draft of a step-up round trip comes from storage, so only known keys of the right type are taken from it. */
+export function restoreForeignForm(draft: unknown): ForeignForm | null {
+  if (!draft || typeof draft !== 'object') {
+    return null;
+  }
+  const stored = draft as Record<string, unknown>;
+  if (typeof stored['foreignUrl'] !== 'string') {
+    return null;
+  }
+  const text = (key: keyof ForeignForm): string =>
+    typeof stored[key] === 'string' ? (stored[key] as string) : (EMPTY_FOREIGN_FORM[key] as string);
+  const flag = (key: keyof ForeignForm): boolean =>
+    typeof stored[key] === 'boolean'
+      ? (stored[key] as boolean)
+      : (EMPTY_FOREIGN_FORM[key] as boolean);
+  const mode = stored['mode'];
+  return {
+    system: text('system'),
+    foreignUrl: text('foreignUrl'),
+    allowPlainHttp: flag('allowPlainHttp'),
+    mode: FOREIGN_MODES.includes(mode as ForeignMode) ? (mode as ForeignMode) : '',
+    headerName: text('headerName'),
+    headerTemplate: text('headerTemplate'),
+    noneAcknowledged: flag('noneAcknowledged'),
+    noneAgentsAllowed: flag('noneAgentsAllowed'),
+    allTools: flag('allTools'),
+    include: text('include'),
+    stripPrefix: text('stripPrefix'),
+  };
+}
+
 /** Written as values because a brace in the text of a message cannot be translated. */
 const TEMPLATE_CREDENTIAL = '{credential}';
 const TEMPLATE_SCHEME = '{scheme}';
@@ -214,7 +245,7 @@ export function foreignBody(form: ForeignForm): ForeignServerAddRequest {
       mode === 'none'
         ? {
             mode,
-            noneAcknowledged: true,
+            noneAcknowledged: form.noneAcknowledged,
             ...(form.noneAgentsAllowed ? { noneAgentsAllowed: true } : {}),
           }
         : { mode, header: { name: form.headerName.trim(), template: form.headerTemplate } },
