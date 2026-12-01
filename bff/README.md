@@ -305,6 +305,7 @@ operation lists, `412`, `422` with `reason` and a neutralized `message`, `428`; 
 | Operation | Upstream | Fresh MFA |
 | --- | --- | --- |
 | `GET`, `POST /api/v1/admin/servers`, `GET`, `PATCH`, `DELETE .../servers/{serverId}` | C5 `/admin/v1/servers` | create, delete and every `PATCH` except a body that only sets `enabled: false` |
+| `POST /api/v1/admin/foreign-servers`, `GET`, `PATCH .../foreign-servers/{serverId}` | C5 `/admin/v1/foreign-servers` | `POST` and every `PATCH` except a body that only sets `enabled: false`; `GET` shows what the connector reported (`foreign`, `catalog`) and never the value of `discovery`. Approving the connection, refreshing and removing a foreign server are the `servers` operations above |
 | `GET`, `PUT /api/v1/admin/policy/scope-mapping` | C5 | `PUT` |
 | `GET .../policy/overrides`, `GET`, `PUT`, `DELETE .../overrides/{id}` | C5 | `DELETE` and a `PUT` that replaces (`If-Match`); a create (`If-None-Match: *`) needs none, since an override can only forbid (CC-243) |
 | `GET .../registry/servers/{serverId}/policies` (approved), `GET .../policies/pending`, `POST .../policies/approve` | C5 | approve (also needs `Sec-Fetch-Site: same-origin`) |

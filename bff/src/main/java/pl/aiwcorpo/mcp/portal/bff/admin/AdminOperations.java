@@ -260,7 +260,7 @@ class AdminOperations {
     private static Rejected rejected(UpstreamException e, boolean suppressMessage) {
         String message = e.upstreamMessage() == null || suppressMessage ? null
                 : TextHygiene.cutAtNotation(TextHygiene.neutralize(e.upstreamMessage()), 500);
-        return new Rejected(e.error(), e.reason(), e.manifestReason(), message);
+        return new Rejected(e.error(), e.reason(), e.manifestReason(), e.connectorReason(), message);
     }
 
     private static AuditLog.Outcome outcomeOf(ApiException e) {
@@ -323,6 +323,6 @@ class AdminOperations {
 
     /** {@code 422} body of C12: the code, the machine reason when the upstream gave a well-formed one, the safe message. */
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    record Rejected(String error, String reason, String manifestReason, String message) {
+    record Rejected(String error, String reason, String manifestReason, String connectorReason, String message) {
     }
 }

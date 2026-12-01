@@ -14,6 +14,7 @@ public class UpstreamException extends RuntimeException {
     private final String message;
     private final Integer retryAfterSeconds;
     private final String manifestReason;
+    private final String connectorReason;
 
     public UpstreamException(String upstream, int status, String error) {
         this(upstream, status, error, null, null, null);
@@ -26,6 +27,11 @@ public class UpstreamException extends RuntimeException {
 
     public UpstreamException(String upstream, int status, String error, String reason, String manifestReason,
                              String message, Integer retryAfterSeconds) {
+        this(upstream, status, error, reason, manifestReason, null, message, retryAfterSeconds);
+    }
+
+    public UpstreamException(String upstream, int status, String error, String reason, String manifestReason,
+                             String connectorReason, String message, Integer retryAfterSeconds) {
         super(upstream + " answered " + status + (error == null ? "" : " " + error), null, false, false);
         this.status = status;
         this.error = error;
@@ -33,6 +39,7 @@ public class UpstreamException extends RuntimeException {
         this.message = message;
         this.retryAfterSeconds = retryAfterSeconds;
         this.manifestReason = manifestReason;
+        this.connectorReason = connectorReason;
     }
 
     /** No usable answer. Only exception types are kept: messages of I/O errors may quote the request. */
@@ -46,6 +53,7 @@ public class UpstreamException extends RuntimeException {
         this.message = null;
         this.retryAfterSeconds = null;
         this.manifestReason = null;
+        this.connectorReason = null;
     }
 
     public int status() {
@@ -64,6 +72,11 @@ public class UpstreamException extends RuntimeException {
     /** {@code manifestReason} of a {@code server_rejected} body (same pattern as {@code reason}), or null. */
     public String manifestReason() {
         return manifestReason;
+    }
+
+    /** {@code connectorReason} of a {@code server_rejected} body with reason {@code config_rejected} (same pattern), or null. */
+    public String connectorReason() {
+        return connectorReason;
     }
 
     /** {@code message} of the upstream body, at most 500 characters, hidden characters not yet neutralized; or null. */
