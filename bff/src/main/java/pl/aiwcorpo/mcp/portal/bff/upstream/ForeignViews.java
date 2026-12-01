@@ -24,6 +24,8 @@ final class ForeignViews {
             "certificate_changed");
     private static final Set<String> CERTIFICATE_FIELDS = Set.of("fingerprint", "subject", "issuer", "sans", "notAfter",
             "validatesAsCa");
+    /** The gateway keeps the number of names it saw next to the (bounded) list; the closed ForeignCertificate of C12 has no such field. */
+    private static final String SAN_COUNT = "sanCount";
     private static final Set<String> CATALOG_STATUSES = Set.of("pending", "ready", "failed");
     private static final Pattern SERVER_URL = Pattern.compile("^https?://\\S{1,247}$");
     private static final Pattern CONFIG_ID = Pattern
@@ -51,7 +53,15 @@ final class ForeignViews {
                 && (node.get("lastPushAt").isNull() || ContractValues.isTimestamp(RegistryData.text(node.get("lastPushAt"))))
                 && (node.get("foreign").isNull() || foreignLeg(node.get("foreign")))
                 && (node.get("catalog").isNull() || catalog(node.get("catalog")));
-        return fits ? RegistryData.neutralized(node) : null;
+        if (!fits) {
+            return null;
+        }
+        JsonNode shown = RegistryData.neutralized(node);
+        JsonNode certificate = shown.path("foreign").path("certificate");
+        if (certificate instanceof tools.jackson.databind.node.ObjectNode object) {
+            object.remove(SAN_COUNT);
+        }
+        return shown;
     }
 
     /** {@code ConnectorConfigAck.foreign}: what the connector saw on the leg to the foreign server. */
@@ -63,7 +73,10 @@ final class ForeignViews {
     }
 
     private static boolean certificate(JsonNode node) {
-        return node.isObject() && RegistryData.onlyFields(node, CERTIFICATE_FIELDS) && node.size() == CERTIFICATE_FIELDS.size()
+        boolean counted = node.has(SAN_COUNT);
+        return node.isObject() && RegistryData.onlyFields(node, counted ? withSanCount() : CERTIFICATE_FIELDS)
+                && node.size() == CERTIFICATE_FIELDS.size() + (counted ? 1 : 0)
+                && (!counted || node.get(SAN_COUNT).isIntegralNumber() && node.get(SAN_COUNT).asLong(-1) >= 0)
                 && ContractValues.HASH.matcher(RegistryData.text(node.get("fingerprint"))).matches()
                 && bounded(node.get("subject"), 1024) && bounded(node.get("issuer"), 1024)
                 && node.get("sans").isArray() && node.get("sans").size() <= 100
@@ -78,6 +91,10 @@ final class ForeignViews {
                 && CATALOG_STATUSES.contains(RegistryData.text(node.get("status")))
                 && (node.get("builtAt").isNull() || ContractValues.isTimestamp(RegistryData.text(node.get("builtAt"))))
                 && node.get("skipped").isIntegralNumber() && node.get("skipped").asLong(-1) >= 0;
+    }
+
+    private static Set<String> withSanCount() {
+        return Set.of("fingerprint", "subject", "issuer", "sans", "notAfter", "validatesAsCa", SAN_COUNT);
     }
 
     private static boolean bounded(JsonNode node, int max) {

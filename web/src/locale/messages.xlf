@@ -1853,9 +1853,25 @@
         <source>The connection changed while you confirmed your identity: check it again.</source>
       </segment>
     </unit>
+    <unit id="connectionApproval.systemChosen">
+      <notes>
+        <note category="location">src/app/features/admin/connection-approval.html:28,30</note>
+      </notes>
+      <segment>
+        <source>System</source>
+      </segment>
+    </unit>
+    <unit id="connectionApproval.foreignHint">
+      <notes>
+        <note category="location">src/app/features/admin/connection-approval.html:34,38</note>
+      </notes>
+      <segment>
+        <source> A foreign server: you chose the system when you added it. This is the connection from the connector to the foreign server, and the certificate below is the one the connector saw. </source>
+      </segment>
+    </unit>
     <unit id="connectionApproval.system">
       <notes>
-        <note category="location">src/app/features/admin/connection-approval.html:27,29</note>
+        <note category="location">src/app/features/admin/connection-approval.html:39,41</note>
       </notes>
       <segment>
         <source>System claimed by the server</source>
@@ -1863,7 +1879,7 @@
     </unit>
     <unit id="connectionApproval.systemHint">
       <notes>
-        <note category="location">src/app/features/admin/connection-approval.html:33,36</note>
+        <note category="location">src/app/features/admin/connection-approval.html:45,49</note>
       </notes>
       <segment>
         <source> The server names its own system in its manifest. Approve only if this is the system you meant to add: the gateway sends the users&apos; credentials for that system to this server. </source>
@@ -1871,7 +1887,7 @@
     </unit>
     <unit id="connectionApproval.address">
       <notes>
-        <note category="location">src/app/features/admin/connection-approval.html:38,39</note>
+        <note category="location">src/app/features/admin/connection-approval.html:51,53</note>
       </notes>
       <segment>
         <source>Address</source>
@@ -1879,7 +1895,7 @@
     </unit>
     <unit id="connectionApproval.previous">
       <notes>
-        <note category="location">src/app/features/admin/connection-approval.html:46,47</note>
+        <note category="location">src/app/features/admin/connection-approval.html:61,62</note>
       </notes>
       <segment>
         <source>Approved so far:</source>
@@ -1887,7 +1903,7 @@
     </unit>
     <unit id="connectionApproval.mode">
       <notes>
-        <note category="location">src/app/features/admin/connection-approval.html:56,57</note>
+        <note category="location">src/app/features/admin/connection-approval.html:71,72</note>
       </notes>
       <segment>
         <source>How the gateway should trust this server</source>
@@ -1895,7 +1911,7 @@
     </unit>
     <unit id="connectionApproval.modeHint">
       <notes>
-        <note category="location">src/app/features/admin/connection-approval.html:71,76</note>
+        <note category="location">src/app/features/admin/connection-approval.html:86,91</note>
       </notes>
       <segment>
         <source> With a trusted CA a renewed certificate needs no approval. Pinning accepts only this exact certificate, and a new one has to be approved here again. </source>
@@ -1903,7 +1919,7 @@
     </unit>
     <unit id="connectionApproval.scope">
       <notes>
-        <note category="location">src/app/features/admin/connection-approval.html:77,80</note>
+        <note category="location">src/app/features/admin/connection-approval.html:92,95</note>
       </notes>
       <segment>
         <source> Approving the connection approves neither the policies nor the tools of the server: they wait below. It needs a fresh MFA. </source>
@@ -1911,7 +1927,7 @@
     </unit>
     <unit id="connectionApproval.approve">
       <notes>
-        <note category="location">src/app/features/admin/connection-approval.html:82,83</note>
+        <note category="location">src/app/features/admin/connection-approval.html:97,98</note>
       </notes>
       <segment>
         <source>Approve connection</source>

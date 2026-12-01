@@ -211,6 +211,26 @@ class ForeignServersTest extends PortalHarness {
     }
 
     @Test
+    void theNumberOfNamesThatTheGatewayKeepsNextToTheCertificateIsAcceptedAndNotPassedOn() {
+        ObjectNode view = reportedView();
+        ((ObjectNode) view.get("foreign").get("certificate")).put("sanCount", 3);
+        stub("GET", UPSTREAM_ONE, 200, view.toString());
+
+        HttpResponse<String> response = admin().get(ONE);
+
+        C12.assertResponse("GET", FOREIGN_SERVER, response);
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(JSON.readTree(response.body()).get("foreign").get("certificate").has("sanCount")).isFalse();
+
+        ((ObjectNode) view.get("foreign").get("certificate")).put("sanCount", "three");
+        stub("GET", UPSTREAM_ONE, 200, view.toString());
+        assertThat(admin().get(ONE).statusCode()).as("a count that is no number").isEqualTo(503);
+        ((ObjectNode) view.get("foreign").get("certificate")).put("sanCount", 3).put("other", true);
+        stub("GET", UPSTREAM_ONE, 200, view.toString());
+        assertThat(admin().get(ONE).statusCode()).as("any other extra field").isEqualTo(503);
+    }
+
+    @Test
     void beforeTheFirstPushTheConnectorBlocksAreNull() {
         ObjectNode view = reportedView();
         view.putNull("lastPushAt").putNull("foreign").putNull("catalog");

@@ -10346,5 +10346,23 @@
         <target>Podpowiedź z adnotacji i nazwy: <ph id="0" equiv="INTERPOLATION" disp="{{ riskName(hint) }}"/>. To tylko podpowiedź, a zatwierdzenie poniżej niej jest obniżeniem. Każda klasyfikacja narzędzia obcego wymaga potwierdzenia tożsamości (MFA).</target>
       </segment>
     </unit>
+    <unit id="connectionApproval.systemChosen">
+      <notes>
+        <note category="location">src/app/features/admin/connection-approval.html:28,30</note>
+      </notes>
+      <segment>
+        <source>System</source>
+        <target>System</target>
+      </segment>
+    </unit>
+    <unit id="connectionApproval.foreignHint">
+      <notes>
+        <note category="location">src/app/features/admin/connection-approval.html:34,38</note>
+      </notes>
+      <segment>
+        <source> A foreign server: you chose the system when you added it. This is the connection from the connector to the foreign server, and the certificate below is the one the connector saw. </source>
+        <target>Serwer obcy: system wybrałeś przy jego dodawaniu. To połączenie konektora z serwerem obcym, a certyfikat poniżej to ten, który zobaczył konektor.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

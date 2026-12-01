@@ -23,20 +23,35 @@
       </app-state>
     }
 
-    <p class="system">
-      <span class="label" i18n="@@connectionApproval.system">System claimed by the server</span>
-      <strong
-        ><code>{{ s.system | safeText }}</code></strong
-      >
-    </p>
-    <p class="muted hint" i18n="@@connectionApproval.systemHint">
-      The server names its own system in its manifest. Approve only if this is the system you meant
-      to add: the gateway sends the users' credentials for that system to this server.
-    </p>
+    @if (s.kind === 'foreign') {
+      <p class="system">
+        <span class="label" i18n="@@connectionApproval.systemChosen">System</span>
+        <strong
+          ><code>{{ s.system | safeText }}</code></strong
+        >
+      </p>
+      <p class="muted hint" i18n="@@connectionApproval.foreignHint">
+        A foreign server: you chose the system when you added it. This is the connection from the
+        connector to the foreign server, and the certificate below is the one the connector saw.
+      </p>
+    } @else {
+      <p class="system">
+        <span class="label" i18n="@@connectionApproval.system">System claimed by the server</span>
+        <strong
+          ><code>{{ s.system | safeText }}</code></strong
+        >
+      </p>
+      <p class="muted hint" i18n="@@connectionApproval.systemHint">
+        The server names its own system in its manifest. Approve only if this is the system you
+        meant to add: the gateway sends the users' credentials for that system to this server.
+      </p>
+    }
     <p class="reason">{{ reasonText() }}</p>
     <p class="address">
       <span class="label" i18n="@@connectionApproval.address">Address</span>
-      <code>{{ s.internalUrl | safeText }}</code>
+      <code>{{
+        (s.kind === 'foreign' && s.foreign ? s.foreign.foreignUrl : s.internalUrl) | safeText
+      }}</code>
     </p>
 
     <app-connection-facts [facts]="p" [validatesAsCa]="plain() ? null : p.validatesAsCa" />

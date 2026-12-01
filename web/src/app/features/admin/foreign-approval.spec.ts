@@ -88,6 +88,23 @@ describe('AdminPage: tools of a foreign server', () => {
     expect(row && text(row)).toContain('New · To classify');
   });
 
+  it('shows the connection card of a foreign server with the system you chose and the address of the foreign server', async () => {
+    configureTestApp();
+    await TestBed.inject(SessionService).load();
+    await openRoute('/admin');
+    await until(() => expect(text()).toContain('Connection of Wiki'));
+
+    const card = Array.from(document.querySelectorAll('section.card')).find((section) =>
+      text(section).includes('Connection of Wiki'),
+    );
+    expect(card && text(card)).toContain(
+      'A foreign server: you chose the system when you added it.',
+    );
+    expect(card && text(card)).not.toContain('System claimed by the server');
+    expect(card && text(card)).toContain('https://wiki.corp.local/mcp');
+    expect(card && text(card)).not.toContain('connector.platform.internal');
+  });
+
   it('shows the hint on the definition as a hint, without the risk-lowering banner', async () => {
     await openDifferences('wiki__delete_page');
 
