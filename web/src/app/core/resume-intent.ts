@@ -33,7 +33,7 @@ export const RESUME_TTL_MS = 5 * 60_000;
 
 const IDENTIFIER = /^[A-Za-z0-9._:-]{1,128}$/;
 const TIMESTAMP = /^[0-9TZ:.+-]{1,40}$/;
-const ADMIN_PAGE = /^\/admin(?:\/[a-z-]{1,40})?$/;
+const ADMIN_PAGE = /^\/admin(?:\/[a-z-]{1,40}){0,3}$/;
 /** An edit form of the administration without secrets; a bigger one is not kept and the user types it again. */
 export const DRAFT_MAX = 16_000;
 export const HASH = /^[A-Za-z0-9+/=_:-]{1,200}$/;

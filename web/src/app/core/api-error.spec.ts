@@ -146,6 +146,67 @@ describe('toApiFailure of the administrator writes', () => {
     ).toBeUndefined();
   });
 
+  it('keeps the connectorReason of a refused foreign server and explains it', () => {
+    const failure = toApiFailure(
+      httpError(422, {
+        error: 'server_rejected',
+        reason: 'config_rejected',
+        connectorReason: 'limits_over_budget',
+        message: 'the connector refused the limits',
+      }),
+    );
+
+    expect(failure.connectorReason).toBe('limits_over_budget');
+    expect(failureMessage(failure)).toContain('concurrent calls times the response size');
+    expect(failureMessage({ ...failure, connectorReason: 'something_new' })).toBe(
+      'The connector refused the settings of the foreign server. Nothing was added.',
+    );
+    expect(
+      toApiFailure(httpError(422, { error: 'server_rejected', connectorReason: 'Bad Value' }))
+        .connectorReason,
+    ).toBeUndefined();
+    expect(
+      toApiFailure(httpError(422, { error: 'override_rejected', connectorReason: 'x' }))
+        .connectorReason,
+    ).toBeUndefined();
+  });
+
+  it.each([
+    ['connector_not_configured', 'no connector configured'],
+    ['foreign_unreachable', 'could not reach the foreign server'],
+    ['foreign_tls_handshake_failed', 'TLS handshake with the foreign server'],
+    ['foreign_address_refused', 'refuses to connect to this address'],
+    ['foreign_catalog_pending', 'still reading the tools'],
+    ['connector_policy_mismatch', 'disagree about the authority'],
+    ['foreign_server_managed', 'Change it on its own screen'],
+    ['discovery_secret_missing', 'secret for listing the tools'],
+    ['variable_pattern_refused', 'pattern of a resource variable'],
+    ['credential_mode_not_configured', 'does not offer this authentication mode'],
+    ['header_name_not_allowed', 'This header name is not allowed'],
+    ['header_template_invalid', 'needs exactly one {credential}'],
+    ['header_required', 'needs the name of the header'],
+    ['header_not_applicable', 'there is no header to send'],
+    ['none_not_acknowledged', 'protected only by network isolation'],
+    ['adopt_not_applicable', 'Only an existing adapter server'],
+    ['internal_url_path_invalid', 'path that the gateway cannot use'],
+  ])('explains the refusal %s of a foreign server in plain words', (reason, words) => {
+    const failure = toApiFailure(httpError(422, { error: 'server_rejected', reason }));
+
+    expect(failureMessage(failure)).toContain(words);
+  });
+
+  it.each([
+    ['foreign_manifest_mismatch', 'does not match this foreign server'],
+    ['adapter_requires_foreign_registration', 'Add it as a foreign server instead'],
+    ['prompts_invalid', 'prompts, resources or resource templates'],
+  ])('explains the manifest reason %s', (manifestReason, words) => {
+    const failure = toApiFailure(
+      httpError(422, { error: 'server_rejected', reason: 'manifest_invalid', manifestReason }),
+    );
+
+    expect(failureMessage(failure)).toContain(words);
+  });
+
   it('passes the retry wait of a refresh that came too soon and the two connection conflicts', () => {
     const headers = new HttpHeaders({ 'Retry-After': '4' });
     const refresh = toApiFailure(

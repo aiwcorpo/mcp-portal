@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpResponse, http } from 'msw';
 import { SessionService } from '../../core/session.service';
+import { seedForeignServer } from '../../../mocks/dynamic-mock';
 import { useMockApi } from '../../../testing/mock-api';
 import { Recorded, dialog, field, fill, recordWrites, toggle } from '../../../testing/forms';
 import { button, configureTestApp, openRoute, text, until } from '../../../testing/test-app';
@@ -509,5 +510,51 @@ describe('ServersPage', () => {
     store.update({ scenario: 'default' });
     button('Refresh').click();
     await until(() => expect(text()).toContain('Servers of the gateway'));
+  });
+
+  describe('a foreign server', () => {
+    it('is marked as foreign, shows its authentication mode and leads to its own screen', async () => {
+      seedForeignServer(store, 'wiki');
+      await open();
+
+      const wiki = row('mcp-wiki');
+      expect(text(wiki)).toContain('Foreign server');
+      expect(text(wiki)).toContain('User secret');
+      expect(text(wiki)).toContain('Pending approval');
+      expect(wiki.querySelector('a[href="/admin/servers/foreign/mcp-wiki"]')).toBeTruthy();
+      expect(Array.from(wiki.querySelectorAll('button')).map((b) => text(b).trim())).not.toContain(
+        'Edit (mcp-wiki)',
+      );
+    });
+
+    it('shows a server without a credential as authenticated by nothing, not as an empty type', async () => {
+      seedForeignServer(store, 'wiki', 'https://wiki.corp.local/mcp', {
+        mode: 'none',
+        noneAcknowledged: true,
+      });
+      await open();
+
+      expect(text(row('mcp-wiki'))).toContain('None');
+    });
+
+    it('offers the add screen next to the add form of a native server', async () => {
+      await open();
+
+      const link = Array.from(document.querySelectorAll('a')).find(
+        (candidate) => text(candidate).trim() === 'Add foreign server',
+      );
+      expect(link?.getAttribute('href')).toBe('/admin/servers/foreign/new');
+    });
+
+    it('is disabled here without a step-up, and nothing else of it can be changed from this list', async () => {
+      seedForeignServer(store, 'wiki');
+      const { navigation } = await open();
+
+      button('Disable (mcp-wiki)').click();
+
+      await until(() => expect(text()).toContain('Disabled the server mcp-wiki.'));
+      expect(navigation.assign).not.toHaveBeenCalled();
+      expect(writes.find((write) => write.method === 'PATCH')?.body).toEqual({ enabled: false });
+    });
   });
 });

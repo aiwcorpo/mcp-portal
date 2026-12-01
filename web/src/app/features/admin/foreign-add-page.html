@@ -1,0 +1,293 @@
+<h1 class="visually-hidden" i18n="@@foreignAdd.title">Add foreign server</h1>
+
+<app-admin-nav />
+
+<p class="lead" i18n="@@foreignAdd.lead">
+  A foreign server is an MCP server that is not built on the platform starter. The connector reaches
+  it for the gateway: it checks the certificate, reads the list of tools and keeps the credential
+  out of the agents' sight. The server has no tools until you approve its connection and classify
+  each tool on the Approvals screen.
+</p>
+
+@let errs = errors();
+@let show = touched();
+@let f = form();
+<section class="editor" aria-labelledby="foreign-form-title">
+  <h2 id="foreign-form-title" i18n="@@foreignAdd.formTitle">Add foreign server</h2>
+  <form class="form" (ngSubmit)="save()" novalidate>
+    <h3 class="section-title" i18n="@@foreignAdd.secAddress">Address</h3>
+    <div class="field">
+      <label for="fs-system" i18n="@@foreignAdd.system">System identifier</label>
+      <input
+        id="fs-system"
+        name="system"
+        type="text"
+        autocomplete="off"
+        aria-describedby="fs-system-hint"
+        [attr.aria-invalid]="show && errs.system ? 'true' : null"
+        [ngModel]="f.system"
+        (ngModelChange)="change({ system: $event })"
+      />
+      <p id="fs-system-hint" class="muted hint" i18n="@@foreignAdd.systemHint">
+        The server becomes mcp-&lt;identifier&gt;, and its tools are named
+        &lt;identifier&gt;__&lt;tool&gt;.
+      </p>
+      @if (show && errs.system) {
+        <p class="problem">{{ errs.system }}</p>
+      }
+    </div>
+    <div class="field wide">
+      <label for="fs-url" i18n="@@foreignAdd.url">Address of the MCP endpoint</label>
+      <input
+        id="fs-url"
+        name="foreignUrl"
+        type="text"
+        autocomplete="off"
+        aria-describedby="fs-url-hint"
+        [attr.aria-invalid]="show && errs.foreignUrl ? 'true' : null"
+        [ngModel]="f.foreignUrl"
+        (ngModelChange)="change({ foreignUrl: $event })"
+      />
+      <p id="fs-url-hint" class="muted hint" i18n="@@foreignAdd.urlHint">
+        For example https://wiki.corp.local/mcp. The connector connects to this address, so it has
+        to be reachable from the connector's network.
+      </p>
+      @if (show && errs.foreignUrl) {
+        <p class="problem">{{ errs.foreignUrl }}</p>
+      }
+    </div>
+    <div class="field wide">
+      <label class="choice">
+        <input
+          id="fs-plain"
+          type="checkbox"
+          name="allowPlainHttp"
+          aria-describedby="fs-plain-hint"
+          [checked]="f.allowPlainHttp"
+          (change)="change({ allowPlainHttp: $any($event.target).checked })"
+        />
+        <span i18n="@@foreignAdd.allowPlain">Allow plain HTTP</span>
+      </label>
+      <p id="fs-plain-hint" class="muted hint" i18n="@@foreignAdd.plainHint">
+        Needed for an http address. Traffic to the server is then not encrypted and cannot be
+        changed later: to switch to https, remove the server and add it again.
+      </p>
+      @if (show && errs.plain) {
+        <p class="problem">{{ errs.plain }}</p>
+      }
+    </div>
+
+    <h3 class="section-title" i18n="@@foreignAdd.secAuth">Authentication to the server</h3>
+    <fieldset class="field wide" aria-describedby="fs-mode-hint">
+      <legend i18n="@@foreignAdd.mode">How the gateway authenticates</legend>
+      @for (option of modes; track option) {
+        <label class="choice">
+          <input
+            type="radio"
+            name="auth-mode"
+            [value]="option"
+            [checked]="f.mode === option"
+            (change)="chooseMode(option)"
+          />
+          <span
+            >{{ modeLabel(option) }} <code class="muted">{{ option }}</code></span
+          >
+        </label>
+      }
+      <p id="fs-mode-hint" class="muted hint" i18n="@@foreignAdd.modeHint">
+        Nothing is preselected. The mode has to match what the system supports in the credential
+        broker.
+      </p>
+      @if (show && errs.mode) {
+        <p class="problem">{{ errs.mode }}</p>
+      }
+    </fieldset>
+
+    @if (modeWarning(); as warning) {
+      <p class="muted hint wide">{{ warning }}</p>
+    }
+
+    @if (f.mode === 'none') {
+      <div class="mode-box none-box">
+        <app-state kind="warning">
+          <strong i18n="@@foreignAdd.noneTitle">No authentication.</strong>&ngsp;{{ noneWarning() }}
+        </app-state>
+        <label class="choice">
+          <input
+            id="fs-ack"
+            type="checkbox"
+            name="noneAcknowledged"
+            [checked]="f.noneAcknowledged"
+            [attr.aria-invalid]="show && errs.acknowledge ? 'true' : null"
+            (change)="change({ noneAcknowledged: $any($event.target).checked })"
+          />
+          <span i18n="@@foreignAdd.noneAck"
+            >I know that only network isolation protects this server</span
+          >
+        </label>
+        @if (show && errs.acknowledge) {
+          <p class="problem">{{ errs.acknowledge }}</p>
+        }
+        <label class="choice">
+          <input
+            type="checkbox"
+            name="noneAgentsAllowed"
+            aria-describedby="fs-agents-hint"
+            [checked]="f.noneAgentsAllowed"
+            (change)="change({ noneAgentsAllowed: $any($event.target).checked })"
+          />
+          <span i18n="@@foreignAdd.noneAgents">Let agents call this server too</span>
+        </label>
+        <p id="fs-agents-hint" class="muted hint" i18n="@@foreignAdd.noneAgentsHint">
+          By default only people can use a server without authentication. An agent acts without a
+          person looking at each call.
+        </p>
+      </div>
+    } @else if (f.mode !== '') {
+      <div class="field">
+        <label for="fs-header" i18n="@@foreignAdd.headerName">Header name</label>
+        <input
+          id="fs-header"
+          name="headerName"
+          type="text"
+          autocomplete="off"
+          class="code-input"
+          aria-describedby="fs-header-hint"
+          [attr.aria-invalid]="show && errs.headerName ? 'true' : null"
+          [ngModel]="f.headerName"
+          (ngModelChange)="change({ headerName: $event })"
+        />
+        <p id="fs-header-hint" class="muted hint" i18n="@@foreignAdd.headerNameHint">
+          Authorization, Api-Key, Private-Token or an X- name.
+        </p>
+        @if (show && errs.headerName) {
+          <p class="problem">{{ errs.headerName }}</p>
+        }
+      </div>
+      <div class="field">
+        <label for="fs-template" i18n="@@foreignAdd.headerTemplate">Value template</label>
+        <input
+          id="fs-template"
+          name="headerTemplate"
+          type="text"
+          autocomplete="off"
+          class="code-input"
+          aria-describedby="fs-template-hint"
+          [attr.aria-invalid]="show && errs.headerTemplate ? 'true' : null"
+          [ngModel]="f.headerTemplate"
+          (ngModelChange)="change({ headerTemplate: $event })"
+        />
+        <p id="fs-template-hint" class="muted hint" i18n="@@foreignAdd.headerTemplateHint">
+          For example Bearer {{ credentialToken }}. The credential goes where
+          {{ credentialToken }} stands.
+        </p>
+        @if (show && errs.headerTemplate) {
+          <p class="problem">{{ errs.headerTemplate }}</p>
+        }
+      </div>
+    }
+    @if (plainWithCredential(); as clear) {
+      <app-state kind="error">
+        <strong i18n="@@foreignAdd.plainCredentialTitle">Plain HTTP with a credential.</strong
+        >&ngsp;{{ clear }}
+      </app-state>
+    }
+
+    <h3 class="section-title" i18n="@@foreignAdd.secTls">Connection security (TLS)</h3>
+    <div class="field wide">
+      @if (plain()) {
+        <p class="hint" i18n="@@foreignAdd.tlsPlain">
+          This address is plain HTTP: there is no certificate to check and nothing is encrypted.
+        </p>
+      } @else {
+        <p class="hint" i18n="@@foreignAdd.tlsCa">
+          The connector checks the certificate of the server against the certificate authorities it
+          trusts. After you add the server, its detail screen shows the certificate the connector
+          saw, and you approve the connection on the Approvals screen. A certificate that no trusted
+          authority issued can be pinned there instead.
+        </p>
+      }
+    </div>
+
+    <h3 class="section-title" i18n="@@foreignAdd.secTools">Tools</h3>
+    <fieldset class="field wide">
+      <legend i18n="@@foreignAdd.toolsLegend">Which tools of the server are published</legend>
+      <label class="choice">
+        <input
+          type="radio"
+          name="tools-selection"
+          [checked]="f.allTools"
+          (change)="change({ allTools: true })"
+        />
+        <span i18n="@@foreignAdd.toolsAll">All tools the connector can bound</span>
+      </label>
+      <label class="choice">
+        <input
+          type="radio"
+          name="tools-selection"
+          [checked]="!f.allTools"
+          (change)="change({ allTools: false })"
+        />
+        <span i18n="@@foreignAdd.toolsInclude">Only the tools I list</span>
+      </label>
+    </fieldset>
+    @if (!f.allTools) {
+      <div class="field wide">
+        <label for="fs-include" i18n="@@foreignAdd.include">Tool names, one per line</label>
+        <textarea
+          id="fs-include"
+          name="include"
+          rows="5"
+          spellcheck="false"
+          aria-describedby="fs-include-hint"
+          [attr.aria-invalid]="show && errs.include ? 'true' : null"
+          [ngModel]="f.include"
+          (ngModelChange)="change({ include: $event })"
+        ></textarea>
+        <p id="fs-include-hint" class="muted hint" i18n="@@foreignAdd.includeHint">
+          The names the foreign server uses, before the prefix below is removed.
+        </p>
+        @if (show && errs.include) {
+          <p class="problem">{{ errs.include }}</p>
+        }
+      </div>
+    }
+    <div class="field">
+      <label for="fs-prefix" i18n="@@foreignAdd.prefix">Prefix to remove from tool names</label>
+      <input
+        id="fs-prefix"
+        name="stripPrefix"
+        type="text"
+        autocomplete="off"
+        class="code-input"
+        aria-describedby="fs-prefix-hint"
+        [attr.aria-invalid]="show && errs.stripPrefix ? 'true' : null"
+        [ngModel]="f.stripPrefix"
+        (ngModelChange)="change({ stripPrefix: $event })"
+      />
+      <p id="fs-prefix-hint" class="muted hint" i18n="@@foreignAdd.prefixHint">
+        Optional. A tool called wiki_search with the prefix wiki_ is published as search.
+      </p>
+      @if (show && errs.stripPrefix) {
+        <p class="problem">{{ errs.stripPrefix }}</p>
+      }
+    </div>
+
+    @if (refusal(); as why) {
+      <app-state kind="error" class="refusal">{{ why }}</app-state>
+    }
+
+    <p class="muted hint wide" i18n="@@foreignAdd.mfaHint">
+      Adding a server needs a fresh MFA. If it is needed, you go to the identity provider and come
+      back to this form.
+    </p>
+    <div class="actions">
+      <button mat-flat-button type="submit" [disabled]="busy()" i18n="@@foreignAdd.submit">
+        Add server
+      </button>
+      <a mat-flat-button class="quiet" routerLink="/admin/servers" i18n="@@foreignAdd.cancel"
+        >Cancel</a
+      >
+    </div>
+  </form>
+</section>

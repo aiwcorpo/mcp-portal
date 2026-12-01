@@ -25,6 +25,9 @@
     >
       Add server
     </button>
+    <a mat-flat-button routerLink="/admin/servers/foreign/new" i18n="@@adminServers.addForeign"
+      >Add foreign server</a
+    >
   </div>
 
   @if (rows().length) {
@@ -81,31 +84,44 @@
               } @else {
                 <span class="state-danger" i18n="@@adminServers.disabled">Disabled</span>
               }
-              @if (row.server.adapter) {
+              @if (row.foreign) {
+                <span class="muted block" i18n="@@adminServers.foreign">Foreign server</span>
+              } @else if (row.server.adapter) {
                 <span class="muted block" i18n="@@adminServers.adapter">Adapter</span>
               }
             </td>
             <td role="cell" class="c-actions">
-              <button
-                mat-flat-button
-                type="button"
-                class="quiet"
-                [disabled]="busy()"
-                (click)="openDetails(row.server)"
-              >
-                <ng-container i18n="@@adminServers.details">Details</ng-container
-                ><span class="visually-hidden"> ({{ row.server.serverId }})</span>
-              </button>
-              <button
-                mat-flat-button
-                type="button"
-                class="quiet"
-                [disabled]="busy()"
-                (click)="openEdit(row.server)"
-              >
-                <ng-container i18n="@@adminServers.edit">Edit</ng-container
-                ><span class="visually-hidden"> ({{ row.server.serverId }})</span>
-              </button>
+              @if (row.foreign) {
+                <a
+                  mat-flat-button
+                  class="quiet"
+                  [routerLink]="['/admin/servers/foreign', row.server.serverId]"
+                >
+                  <ng-container i18n="@@adminServers.details">Details</ng-container
+                  ><span class="visually-hidden"> ({{ row.server.serverId }})</span>
+                </a>
+              } @else {
+                <button
+                  mat-flat-button
+                  type="button"
+                  class="quiet"
+                  [disabled]="busy()"
+                  (click)="openDetails(row.server)"
+                >
+                  <ng-container i18n="@@adminServers.details">Details</ng-container
+                  ><span class="visually-hidden"> ({{ row.server.serverId }})</span>
+                </button>
+                <button
+                  mat-flat-button
+                  type="button"
+                  class="quiet"
+                  [disabled]="busy()"
+                  (click)="openEdit(row.server)"
+                >
+                  <ng-container i18n="@@adminServers.edit">Edit</ng-container
+                  ><span class="visually-hidden"> ({{ row.server.serverId }})</span>
+                </button>
+              }
               @if (row.server.enabled) {
                 <button
                   mat-flat-button

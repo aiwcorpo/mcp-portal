@@ -4,7 +4,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { Risk, ToolAction } from '../../api/generated';
 import { StateLine } from '../../shared/state-line';
 import { riskLabel } from '../../shared/labels';
-import { ALLOWED_ACTIONS, Classification, RISKS, allowedPair } from './classification';
+import {
+  Classification,
+  actionsFor,
+  allowedPair,
+  belowFloor,
+  knownFloor,
+  risksFor,
+} from './classification';
 
 export interface ClassifyDialogData {
   /** Gateway-prefixed name of the tool. */
@@ -13,6 +20,11 @@ export interface ClassifyDialogData {
   hints: readonly string[];
   /** The classification an administrator gave this tool earlier; shown as a suggestion, never applied by itself. */
   previous: Classification | null;
+  /**
+   * The hint of the gateway for a tool of a foreign server (from its annotations and its name); null for any other tool.
+   * It is a floor, not a default: nothing is preselected, and choosing below it needs a confirmation.
+   */
+  riskHint: Risk | null;
   /** The choice that was just refused, so that the dialog opens with it again, and why. */
   retry: { choice: Classification; message: string } | null;
 }
@@ -25,9 +37,9 @@ const ACTION_LABELS: Record<ToolAction, () => string> = {
 };
 
 /**
- * Classification of a tool of a foreign server (CC-193). The adapter does not say how dangerous a tool is, so the
- * administrator does, once, when approving it. Nothing is preselected: the hints of the server are text to read, and a
- * wrong READ_ONLY would let the tool change data without a code from the Authenticator.
+ * Classification of a tool that comes from an adapter or a foreign server. The source does not say how dangerous a tool
+ * is, so the administrator does, once, when approving it. Nothing is preselected: the hints of the server are text to
+ * read, and a wrong READ_ONLY would let the tool change data without a code from the Authenticator.
  */
 @Component({
   selector: 'app-classify-dialog',
@@ -40,7 +52,9 @@ export class ClassifyDialog {
   protected readonly data = inject<ClassifyDialogData>(MAT_DIALOG_DATA);
   private readonly dialogRef = inject<MatDialogRef<ClassifyDialog, Classification>>(MatDialogRef);
 
-  protected readonly risks = RISKS;
+  protected readonly foreign = this.data.riskHint !== null;
+  protected readonly risks = risksFor(this.foreign);
+  protected readonly floor = knownFloor(this.data.riskHint, this.data.previous?.risk ?? null);
   protected readonly riskLabel = riskLabel;
   protected readonly actionLabel = (action: ToolAction): string => ACTION_LABELS[action]();
   protected readonly previousText = this.data.previous
@@ -51,13 +65,19 @@ export class ClassifyDialog {
   protected readonly action = signal<ToolAction | null>(this.data.retry?.choice.action ?? null);
   protected readonly actions = computed(() => {
     const risk = this.risk();
-    return risk ? ALLOWED_ACTIONS[risk] : [];
+    return risk ? actionsFor(risk, this.foreign) : [];
   });
-  protected readonly ready = computed(() => allowedPair(this.risk(), this.action()));
+  protected readonly ready = computed(() => allowedPair(this.risk(), this.action(), this.foreign));
+  /** The choice is below the floor the portal knows: approving it is a lowering and needs a fresh MFA. */
+  protected readonly lowers = computed(() => {
+    const risk = this.risk();
+    return risk !== null && belowFloor(risk, this.floor);
+  });
+  protected readonly hintLabel = this.data.riskHint ? riskLabel(this.data.riskHint) : '';
 
   protected chooseRisk(risk: Risk): void {
     this.risk.set(risk);
-    const allowed = ALLOWED_ACTIONS[risk];
+    const allowed = actionsFor(risk, this.foreign);
     // A single possible action is no choice (READ_ONLY has only read); with two the administrator picks.
     this.action.set(
       allowed.length === 1 ? allowed[0] : allowed.includes(this.action()!) ? this.action() : null,
@@ -71,7 +91,7 @@ export class ClassifyDialog {
   protected confirm(): void {
     const risk = this.risk();
     const action = this.action();
-    if (risk && action && allowedPair(risk, action)) {
+    if (risk && action && allowedPair(risk, action, this.foreign)) {
       this.dialogRef.close({ risk, action });
     }
   }

@@ -63,6 +63,8 @@ export interface ApiFailure {
   reason?: string;
   /** `manifestReason` of a `server_rejected` with the reason `manifest_invalid` (CC-249), closed form like `reason`. */
   manifestReason?: string;
+  /** `connectorReason` of a `server_rejected` with the reason `config_rejected`: why the connector refused the settings. */
+  connectorReason?: string;
   /**
    * `message` of a 422 of an administrator write (server, scope mapping, override, system): the BFF has already
    * neutralised and shortened it, and the page shows it once more through neutraliseText as a detail under its own text.
@@ -157,6 +159,13 @@ export function toApiFailure(error: unknown): ApiFailure {
     /^[a-z][a-z0-9_]*$/.test(body['manifestReason'])
   ) {
     failure.manifestReason = body['manifestReason'];
+  }
+  if (
+    code === 'server_rejected' &&
+    typeof body['connectorReason'] === 'string' &&
+    /^[a-z][a-z0-9_]*$/.test(body['connectorReason'])
+  ) {
+    failure.connectorReason = body['connectorReason'];
   }
   if (
     ADMIN_REJECTION_CODES.has(code) &&

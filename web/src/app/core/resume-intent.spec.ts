@@ -24,6 +24,17 @@ describe('ResumeIntentStore admin drafts', () => {
     expect(store.take('admin-draft', 'anna')).toBeNull();
   });
 
+  it('keeps a draft of a page two levels below the administration, and refuses a deeper or odd one', () => {
+    const draft = '{"system":"wiki"}';
+    store.save({ kind: 'admin-draft', page: '/admin/servers/foreign/new', draft }, 'anna');
+    expect(store.take('admin-draft', 'anna')?.draft).toBe(draft);
+
+    for (const page of ['/admin/a/b/c/d', '/admin/Servers', '/admin//x', '/admin/servers/../x']) {
+      store.save({ kind: 'admin-draft', page, draft }, 'anna');
+      expect(store.take('admin-draft', 'anna'), page).toBeNull();
+    }
+  });
+
   it('takes whatever is kept with takeAny, and drops what is old, foreign or malformed', () => {
     const now = Date.now();
     store.save({ kind: 'admin-draft', page: '/admin', draft: '{}' }, 'anna', now);

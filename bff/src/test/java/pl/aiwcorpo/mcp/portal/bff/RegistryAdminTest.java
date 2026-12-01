@@ -580,7 +580,8 @@ class RegistryAdminTest extends PortalHarness {
         stubGet(GATEWAY_REGISTRY, 200, registryWith(adapter));
         HttpResponse<String> listed = browser.get(REGISTRY);
         assertThat(listed.statusCode()).isEqualTo(200);
-        assertThat(listed.body()).contains("\"riskHint\":\"DESTRUCTIVE\"");
+        C12.assertResponse("GET", REGISTRY, listed);
+        assertThat(listed.body()).as("the closed RegistryTool of C12 has no hint").doesNotContain("riskHint");
 
         adapter.put("riskHint", "dangerous");
         stubGet(GATEWAY_REGISTRY, 200, registryWith(adapter));

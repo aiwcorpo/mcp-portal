@@ -1,5 +1,6 @@
 import { http, HttpResponse, type HttpHandler, type JsonBodyType } from 'msw';
 import type {
+  ForeignServerView,
   Override,
   PendingConnection,
   PendingPolicies,
@@ -11,6 +12,7 @@ import type {
   SystemAdminView,
   TlsMode,
 } from '../app/api/generated';
+import { headerNameAllowed, headerTemplateValid } from '../app/features/admin/foreign-server';
 import type { MockContext } from './m3-mock';
 import type { MockStore } from './portal-mock';
 
@@ -61,6 +63,8 @@ interface Data {
   keys: Record<string, ServiceAccountKeyStatus>;
   mapping: Versioned<ScopeMappingEntry[]>;
   overrides: Versioned<Override>[];
+  /** The settings and the connector's report of each foreign server, by `serverId`; the version is the one of `servers`. */
+  foreign: Record<string, ForeignServerView>;
 }
 
 /** A value of the right shape that differs per input, as the other mock hashes do; it is the hash of nothing. */
@@ -295,6 +299,15 @@ function seedData(): Data {
           serviceAccountKey: { state: 'missing' },
         },
         {
+          system: 'wiki',
+          displayName: 'Wiki',
+          baseUrl: 'https://wiki.internal',
+          adapter: 'generic-rest',
+          supportedTypes: ['user-secret'],
+          defaultType: 'user-secret',
+          secretScheme: 'Bearer',
+        },
+        {
           system: 'opensearch',
           displayName: 'OpenSearch',
           baseUrl: 'https://opensearch.internal',
@@ -318,6 +331,7 @@ function seedData(): Data {
       ],
       version: 1,
     },
+    foreign: {},
     overrides: [
       {
         value: {
@@ -334,14 +348,40 @@ function seedData(): Data {
 }
 
 const registries = new WeakMap<MockStore, Data>();
+const foreignAdders = new WeakMap<
+  MockStore,
+  (
+    system: string,
+    foreignUrl: string,
+    allowPlain: boolean,
+    auth: ForeignServerView['auth'],
+    tools?: unknown,
+  ) => ServerConfig
+>();
+
+/** Test and demo hook: a foreign server that is already added, waiting for the approval of its connection and tools. */
+export function seedForeignServer(
+  store: MockStore,
+  system: string,
+  foreignUrl = `https://${system}.corp.local/mcp`,
+  auth: ForeignServerView['auth'] = {
+    mode: 'user-secret',
+    header: { name: 'Authorization', template: 'Bearer {credential}' },
+  },
+): ServerConfig {
+  const add = foreignAdders.get(store);
+  if (!add) {
+    throw new Error('the dynamic mock is not installed');
+  }
+  return add(system, foreignUrl, foreignUrl.startsWith('http:'), auth);
+}
 
 function load(): Data {
   try {
     const raw = typeof sessionStorage === 'undefined' ? null : sessionStorage.getItem(STORAGE_KEY);
     if (raw) {
       const stored = JSON.parse(raw) as Data;
-      stored.keys ??= {};
-      return stored;
+      return { ...stored, keys: stored.keys ?? {}, foreign: stored.foreign ?? {} };
     }
   } catch {
     // Storage blocked or damaged: start from the seed.
@@ -517,6 +557,109 @@ const DISPLAY_NAME = /^(?!.*[\p{Cc}\p{Cf}]).{1,64}$/su;
 
 const etagOf = (version: number): string => `"v${version}"`;
 
+const CONNECTOR_URL = 'https://connector.platform.internal:8443';
+const ADD_FIELDS = [
+  'system',
+  'foreignUrl',
+  'allowPlainHttp',
+  'auth',
+  'discovery',
+  'tools',
+  'resources',
+  'resourceTemplates',
+  'prompts',
+  'schemaLimits',
+  'limits',
+  'adoptServer',
+];
+const PATCH_FIELDS = [
+  'enabled',
+  'auth',
+  'discovery',
+  'tools',
+  'resources',
+  'resourceTemplates',
+  'prompts',
+  'schemaLimits',
+  'limits',
+];
+const FOREIGN_AUTH_MODES = ['none', 'user-secret', 'service-account', 'token-exchange'];
+
+/** The closed shape of a foreign add or patch body: null when it fits, else the 400 the gateway answers. */
+function foreignShape(
+  body: Record<string, unknown> | null,
+  allowed: readonly string[],
+  adding: boolean,
+): Response | undefined {
+  const bad = (): Response =>
+    new Response(JSON.stringify({ error: 'invalid_request' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  if (!body || Object.keys(body).some((key) => !allowed.includes(key))) {
+    return bad();
+  }
+  if (!adding && Object.keys(body).length === 0) {
+    return bad();
+  }
+  if ('enabled' in body && typeof body['enabled'] !== 'boolean') {
+    return bad();
+  }
+  if ('auth' in body || adding) {
+    const auth = body['auth'] as Record<string, unknown> | undefined;
+    if (
+      !auth ||
+      typeof auth !== 'object' ||
+      !FOREIGN_AUTH_MODES.includes(String(auth['mode'])) ||
+      Object.keys(auth).some(
+        (key) => !['mode', 'header', 'noneAcknowledged', 'noneAgentsAllowed'].includes(key),
+      )
+    ) {
+      return bad();
+    }
+  }
+  if (adding) {
+    const url = typeof body['foreignUrl'] === 'string' ? body['foreignUrl'] : '';
+    if (
+      !/^[a-z][a-z0-9]{1,30}$/.test(String(body['system'])) ||
+      !URL.canParse(url) ||
+      url.length > 255 ||
+      !/^https?:$/.test(new URL(url).protocol) ||
+      new URL(url).search !== '' ||
+      new URL(url).hash !== '' ||
+      new URL(url).username !== ''
+    ) {
+      return bad();
+    }
+  }
+  return undefined;
+}
+
+/** `ForeignAuth` rules of the gateway: none needs the acknowledgement and no header; the other modes need a header. */
+function foreignAuthProblem(auth: ForeignServerView['auth']): Response | undefined {
+  const reject = (reason: string): Response =>
+    HttpResponse.json({ error: 'server_rejected', reason, message: reason }, { status: 422 });
+  if (auth.mode === 'none') {
+    if (auth.header) {
+      return reject('header_not_applicable');
+    }
+    return auth.noneAcknowledged === true ? undefined : reject('none_not_acknowledged');
+  }
+  if (!auth.header) {
+    return reject('header_required');
+  }
+  if (!headerNameAllowed(auth.header.name)) {
+    return reject('header_name_not_allowed');
+  }
+  return headerTemplateValid(auth.header.template) ? undefined : reject('header_template_invalid');
+}
+
+function foreignCredential(mode: ForeignServerView['auth']['mode']): ServerConfig['credential'] {
+  return mode === 'none'
+    ? { required: false, acceptedTypes: [] }
+    : { required: true, acceptedTypes: [mode], type: mode };
+}
+
 /** Handlers of the administrator's registry screens; the registry view itself is in admin-mock. */
 export function createDynamicAdminHandlers(store: MockStore, ctx: MockContext): HttpHandler[] {
   const { at } = ctx;
@@ -593,6 +736,7 @@ export function createDynamicAdminHandlers(store: MockStore, ctx: MockContext): 
     const path = new URL(request.url).pathname;
     const checks: [RegExp, RegExp][] = [
       [/\/admin\/servers\/([^/]+)(?:\/connection\/approve|\/refresh)?$/, SERVER_PATTERN],
+      [/\/admin\/foreign-servers\/([^/]+)$/, SERVER_PATTERN],
       [/\/admin\/systems\/([^/]+)(?:\/service-account-key)?$/, SYSTEM_PATTERN],
       [/\/admin\/policy\/overrides\/([^/]+)$/, OVERRIDE_PATTERN],
       [/\/admin\/registry\/servers\/([^/]+)\/policies(?:\/pending|\/approve)?$/, SERVER_PATTERN],
@@ -644,6 +788,71 @@ export function createDynamicAdminHandlers(store: MockStore, ctx: MockContext): 
     }
     return undefined;
   };
+
+  /** Registers a foreign server the way the gateway does after the connector accepted it; the add handler and the tests use it. */
+  const addForeign = (
+    system: string,
+    foreignUrl: string,
+    allowPlain: boolean,
+    auth: ForeignServerView['auth'],
+    tools?: unknown,
+  ): ServerConfig => {
+    const serverId = `mcp-${system}`;
+    const url = new URL(foreignUrl);
+    const host = url.hostname.replace(/^\[|\]$/g, '');
+    const plain = url.protocol === 'http:';
+    const ca = !plain && host.endsWith('.corp.local');
+    const now = iso(Date.now());
+    const value = seedServer(serverId, system, {
+      internalUrl: `${CONNECTOR_URL}/s/${serverId}/mcp`,
+      allowPlainHttp: allowPlain,
+      adapter: true,
+      status: 'pending_approval',
+      lastCheckedAt: now,
+      connection: null,
+      pendingConnection: pendingConnectionOf(
+        plain ? 'plain' : ca ? 'ca' : 'pinned',
+        host,
+        'first_connection',
+        ca,
+      ),
+      credential: foreignCredential(auth.mode),
+      kind: 'foreign',
+      foreign: { foreignUrl, allowPlainHttp: allowPlain, authMode: auth.mode },
+    });
+    data.servers.push({ value, version: 1 });
+    data.foreign[serverId] = {
+      serverId,
+      system,
+      foreignUrl,
+      allowPlainHttp: allowPlain,
+      enabled: true,
+      auth,
+      tools: (tools as ForeignServerView['tools'] | undefined) ?? {},
+      resources: {},
+      resourceTemplates: {},
+      prompts: {},
+      schemaLimits: {},
+      limits: {},
+      configId: crypto.randomUUID(),
+      configRevision: 1,
+      lastPushAt: now,
+      foreign: {
+        status: 'ok',
+        checkedAt: now,
+        certificate: plain ? null : { ...mockCertificate(host, ca), validatesAsCa: ca },
+      },
+      catalog: {
+        status: host.includes('slowcatalog') ? 'pending' : 'ready',
+        builtAt: host.includes('slowcatalog') ? null : now,
+        skipped: 1,
+      },
+    };
+    store.update({ foreignServers: [...store.state.foreignServers, serverId] });
+    commit();
+    return value;
+  };
+  foreignAdders.set(store, addForeign);
 
   return [
     http.get(at('/api/v1/admin/servers'), ({ request, cookies }) => {
@@ -800,6 +1009,15 @@ export function createDynamicAdminHandlers(store: MockStore, ctx: MockContext): 
       }
       lastRefresh.set(id, now);
       entry.value = { ...entry.value, lastCheckedAt: iso(now) };
+      const reported = data.foreign[id];
+      if (reported) {
+        data.foreign[id] = {
+          ...reported,
+          lastPushAt: iso(now),
+          foreign: reported.foreign && { ...reported.foreign, checkedAt: iso(now) },
+          catalog: reported.catalog && { ...reported.catalog, status: 'ready', builtAt: iso(now) },
+        };
+      }
       entry.version += 1;
       commit();
       return json(entry.value, 200, entry.version);
@@ -832,6 +1050,13 @@ export function createDynamicAdminHandlers(store: MockStore, ctx: MockContext): 
       ) {
         return ctx.failure('invalid_request', 400);
       }
+      if (entry.value.kind === 'foreign' && Object.keys(patch).some((key) => key !== 'enabled')) {
+        return reject(
+          'server_rejected',
+          'foreign_server_managed',
+          'a foreign server is changed through updateAdminForeignServer',
+        );
+      }
       const onlyDisable = Object.keys(patch).length === 1 && patch['enabled'] === false;
       if (!onlyDisable) {
         const mfa = needsMfa('/admin/servers');
@@ -845,6 +1070,10 @@ export function createDynamicAdminHandlers(store: MockStore, ctx: MockContext): 
         return problem;
       }
       entry.value = value;
+      const reported = data.foreign[value.serverId];
+      if (reported) {
+        data.foreign[value.serverId] = { ...reported, enabled: value.enabled };
+      }
       entry.version += 1;
       commit();
       return json(value, 200, entry.version);
@@ -863,9 +1092,161 @@ export function createDynamicAdminHandlers(store: MockStore, ctx: MockContext): 
         return mfa;
       }
       data.servers = data.servers.filter((entry) => entry.value.serverId !== id);
+      delete data.foreign[id];
+      store.update({ foreignServers: store.state.foreignServers.filter((known) => known !== id) });
       commit();
       return new HttpResponse(null, { status: 204, headers: baseHeaders });
     }),
+
+    http.post(at('/api/v1/admin/foreign-servers'), async ({ request, cookies }) => {
+      const denied = guard(request, cookies, true);
+      if (denied) {
+        return denied;
+      }
+      // The gateway asks for the fresh MFA before it reads the body. The mock spends it only on success, so that a
+      // refused attempt does not send the administrator to the IdP again.
+      if (!store.state.mfaFresh) {
+        return stepUp('/admin/servers/foreign/new');
+      }
+      const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+      const shape = foreignShape(body, ADD_FIELDS, true);
+      if (!body || shape) {
+        return shape ?? ctx.failure('invalid_request', 400);
+      }
+      const system = String(body['system']);
+      const url = new URL(String(body['foreignUrl']));
+      const allowPlain = body['allowPlainHttp'] === true;
+      const auth = body['auth'] as ForeignServerView['auth'];
+      const host = url.hostname.replace(/^\[|\]$/g, '');
+      if (/^(127\.|0\.0\.0\.0$|169\.254\.|::1$|fe80:|localhost$)/i.test(host)) {
+        return reject(
+          'server_rejected',
+          'address_refused',
+          `${host} is a loopback or link-local address`,
+        );
+      }
+      const plain = url.protocol === 'http:';
+      if (plain && !allowPlain) {
+        return reject('server_rejected', 'plain_http_not_allowed', 'http needs allowPlainHttp');
+      }
+      const authProblem = foreignAuthProblem(auth);
+      if (authProblem) {
+        return authProblem;
+      }
+      if (RESERVED_SYSTEMS.includes(system)) {
+        return reject('server_rejected', 'system_reserved', `${system} is a reserved system id`);
+      }
+      if (auth.mode !== 'none') {
+        const brokered = data.systems.find((entry) => entry.value.system === system)?.value;
+        if (!brokered?.supportedTypes.includes(auth.mode)) {
+          return reject(
+            'server_rejected',
+            'credential_mode_not_configured',
+            `the broker has no system ${system} that supports ${auth.mode}`,
+          );
+        }
+      }
+      const serverId = `mcp-${system}`;
+      if (serverOf(serverId)) {
+        return ctx.failure('server_exists', 409);
+      }
+      if (host.includes('unreachable')) {
+        return reject('server_rejected', 'foreign_unreachable', 'the connector got no answer');
+      }
+      if (host.includes('refused')) {
+        return reject(
+          'server_rejected',
+          'foreign_address_refused',
+          'the connector refuses this address',
+        );
+      }
+      if (!plain && host.includes('notls')) {
+        return reject('server_rejected', 'foreign_tls_handshake_failed', 'no TLS on this port');
+      }
+      if (host.includes('badconfig')) {
+        return HttpResponse.json(
+          {
+            error: 'server_rejected',
+            reason: 'config_rejected',
+            connectorReason: 'limits_over_budget',
+            message: 'the connector refused the limits',
+          },
+          { status: 422, headers: baseHeaders },
+        );
+      }
+      store.update({ mfaFresh: false });
+      const value = addForeign(system, String(body['foreignUrl']), allowPlain, auth, body['tools']);
+      return json(value, 201, 1);
+    }),
+    http.get(at('/api/v1/admin/foreign-servers/:serverId'), ({ request, cookies, params }) => {
+      const denied = guard(request, cookies, false);
+      if (denied) {
+        return denied;
+      }
+      const id = String(params['serverId']);
+      const view = data.foreign[id];
+      const entry = serverOf(id);
+      return view && entry
+        ? json(view, 200, entry.version)
+        : ctx.failure('not_found_or_denied', 404);
+    }),
+    http.patch(
+      at('/api/v1/admin/foreign-servers/:serverId'),
+      async ({ request, cookies, params }) => {
+        const denied = guard(request, cookies, true);
+        if (denied) {
+          return denied;
+        }
+        const id = String(params['serverId']);
+        const entry = serverOf(id);
+        const view = data.foreign[id];
+        if (!entry || !view) {
+          return ctx.failure('not_found_or_denied', 404);
+        }
+        const missing = precondition(request, entry.version);
+        if (missing) {
+          return missing;
+        }
+        const patch = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+        const shape = foreignShape(patch, PATCH_FIELDS, false);
+        if (!patch || shape) {
+          return shape ?? ctx.failure('invalid_request', 400);
+        }
+        const onlyDisable = Object.keys(patch).length === 1 && patch['enabled'] === false;
+        if (!onlyDisable) {
+          const mfa = needsMfa(`/admin/servers/foreign/${id}`);
+          if (mfa) {
+            return mfa;
+          }
+        }
+        let next: ForeignServerView = { ...view };
+        if (typeof patch['enabled'] === 'boolean') {
+          next = { ...next, enabled: patch['enabled'] };
+        }
+        if (patch['auth']) {
+          const auth = patch['auth'] as ForeignServerView['auth'];
+          const authProblem = foreignAuthProblem(auth);
+          if (authProblem) {
+            return authProblem;
+          }
+          next = { ...next, auth };
+        }
+        if (patch['tools']) {
+          next = { ...next, tools: patch['tools'] as ForeignServerView['tools'] };
+        }
+        const now = iso(Date.now());
+        data.foreign[id] = { ...next, configRevision: view.configRevision + 1, lastPushAt: now };
+        entry.value = {
+          ...entry.value,
+          enabled: next.enabled,
+          credential: foreignCredential(next.auth.mode),
+          foreign: entry.value.foreign && { ...entry.value.foreign, authMode: next.auth.mode },
+        };
+        entry.version += 1;
+        commit();
+        return json(data.foreign[id], 200, entry.version);
+      },
+    ),
 
     http.get(at('/api/v1/admin/policy/scope-mapping'), ({ request, cookies }) => {
       const denied = guard(request, cookies, false);

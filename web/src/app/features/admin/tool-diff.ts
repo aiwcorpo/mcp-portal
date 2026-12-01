@@ -30,7 +30,7 @@ import { Loading } from '../../shared/loading';
 import { StateLine } from '../../shared/state-line';
 import { riskLabel, riskOrUnclassified } from '../../shared/labels';
 import { ADMIN_PATH } from './admin-path';
-import { Classification } from './classification';
+import { Classification, belowFloor, knownFloor } from './classification';
 import { ClassifyDialog, ClassifyDialogData } from './classify-dialog';
 import {
   RISK_ORDER,
@@ -111,12 +111,16 @@ export class ToolDiff {
     const { approvedEntry, pendingEntry } = state.value;
     const change = riskChange(approvedEntry, pendingEntry);
     const diff = diffDefinitions(approvedEntry, pendingEntry);
+    // Only an entry of a foreign server carries a hint. It is the floor of the classification, and the gateway reports
+    // riskLowered for any such entry whose floor is above READ_ONLY, so the flag says nothing the dialog does not.
+    const riskHint = state.value.riskHint ?? null;
     return {
       value: state.value,
       diff,
       riskText: riskChangeText(change, approvedEntry, pendingEntry),
       // The gateway's flag (the risk floor, CC-167) is the authority; the local comparison only adds to it.
-      riskLowered: state.value.riskLowered === true || change === 'lowered',
+      riskLowered: riskHint === null && (state.value.riskLowered === true || change === 'lowered'),
+      riskHint,
       riskFrom: approvedEntry?.risk ?? null,
       riskTo: pendingEntry.risk ?? null,
       // An adapter entry has no risk of its own: the administrator gives it in the dialog, before the approval.
@@ -214,8 +218,10 @@ export class ToolDiff {
       }
       // A lower classification than the one given earlier is a lowering like any other (CC-167): the fresh MFA comes first.
       const lowering =
-        view.riskLowered ||
-        (view.riskFrom !== null && RISK_ORDER[choice.risk] < RISK_ORDER[view.riskFrom]);
+        view.riskHint !== null
+          ? belowFloor(choice.risk, knownFloor(view.riskHint, view.previous?.risk ?? view.riskFrom))
+          : view.riskLowered ||
+            (view.riskFrom !== null && RISK_ORDER[choice.risk] < RISK_ORDER[view.riskFrom]);
       if (lowering && !(await this.confirmRiskLowering(view.riskFrom, choice.risk))) {
         return;
       }
@@ -242,7 +248,13 @@ export class ToolDiff {
     const chosen = await firstValueFrom(
       this.dialog
         .open<ClassifyDialog, ClassifyDialogData, Classification>(ClassifyDialog, {
-          data: { toolName: this.toolName(), hints: view.hints, previous: view.previous, retry },
+          data: {
+            toolName: this.toolName(),
+            hints: view.hints,
+            riskHint: view.riskHint,
+            previous: view.previous,
+            retry,
+          },
         })
         .afterClosed(),
     );

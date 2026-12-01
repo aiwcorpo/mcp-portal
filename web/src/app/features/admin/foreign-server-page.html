@@ -1,0 +1,263 @@
+<h1 class="visually-hidden" i18n="@@foreignDetail.title">Foreign server</h1>
+
+<app-admin-nav />
+
+@let current = state();
+@if (current.status === 'loading') {
+  <app-loading />
+} @else if (current.status === 'error') {
+  <app-load-error [failure]="current.failure" (retry)="load()" />
+} @else if (view(); as v) {
+  <section class="editor" aria-labelledby="foreign-detail-title">
+    <h2 id="foreign-detail-title">
+      <ng-container i18n="@@foreignDetail.heading">Foreign server {{ v.name }}</ng-container>
+      <code class="muted">{{ v.view.serverId | safeText }}</code>
+    </h2>
+
+    @if (v.server?.pendingConnection) {
+      <app-state kind="warning">
+        <ng-container i18n="@@foreignDetail.pending"
+          >The connection to this server waits for your approval.</ng-container
+        >&ngsp;
+        <a routerLink="/admin" i18n="@@foreignDetail.pendingLink"
+          >Review it on the Approvals screen</a
+        >.
+      </app-state>
+    }
+    @if (v.lastError; as problem) {
+      <app-state kind="error">
+        <strong i18n="@@foreignDetail.lastError">Last error.</strong>&ngsp;{{ problem | safeText }}
+      </app-state>
+    }
+    @if (v.mode === 'none') {
+      <app-state kind="warning">
+        <strong i18n="@@foreignDetail.noneTitle">No authentication.</strong>&ngsp;
+        <ng-container i18n="@@foreignDetail.noneText"
+          >Only network isolation protects this server. Anyone who can reach its address from the
+          connector's network is served.</ng-container
+        >
+      </app-state>
+    }
+    @if (v.plain) {
+      <app-state kind="warning">
+        <strong i18n="@@foreignDetail.plainTitle">Plain HTTP.</strong>&ngsp;
+        <ng-container i18n="@@foreignDetail.plainText"
+          >Traffic to this server is not encrypted.</ng-container
+        >
+      </app-state>
+    }
+
+    <h3 class="subtitle" i18n="@@foreignDetail.settings">Settings</h3>
+    <dl class="facts-list">
+      <div class="fact-row">
+        <dt i18n="@@foreignDetail.address">Address</dt>
+        <dd class="wrap">
+          <code>{{ v.view.foreignUrl | safeText }}</code>
+        </dd>
+      </div>
+      <div class="fact-row">
+        <dt i18n="@@foreignDetail.state">State</dt>
+        <dd>
+          @if (v.view.enabled) {
+            <span class="state-ok" i18n="@@foreignDetail.enabled">Enabled</span>
+          } @else {
+            <span class="state-danger" i18n="@@foreignDetail.disabled">Disabled</span>
+          }
+          @if (v.serverStatus; as status) {
+            ·
+            <span [class]="'state-' + v.serverTone">{{ status }}</span>
+          }
+        </dd>
+      </div>
+      <div class="fact-row">
+        <dt i18n="@@foreignDetail.auth">Authentication</dt>
+        <dd>
+          {{ modeName(v.mode) }}
+          @if (v.header; as header) {
+            <span class="muted block"
+              ><code>{{ header.name | safeText }}: {{ header.template | safeText }}</code></span
+            >
+          }
+          @if (v.mode === 'none' && v.view.auth.noneAgentsAllowed) {
+            <span class="muted block" i18n="@@foreignDetail.agentsAllowed"
+              >Agents may call this server.</span
+            >
+          }
+        </dd>
+      </div>
+      <div class="fact-row">
+        <dt i18n="@@foreignDetail.tools">Published tools</dt>
+        <dd>
+          @if (v.include; as names) {
+            <ng-container i18n="@@foreignDetail.toolsListed">Only the listed ones:</ng-container>
+            <code class="block wrap">{{ names.join(', ') | safeText }}</code>
+          } @else {
+            <ng-container i18n="@@foreignDetail.toolsAll"
+              >All tools the connector can bound</ng-container
+            >
+          }
+          @if (v.view.tools.stripPrefix; as prefix) {
+            <span class="muted block"
+              ><ng-container i18n="@@foreignDetail.prefix">Prefix removed:</ng-container>
+              <code>{{ prefix | safeText }}</code></span
+            >
+          }
+        </dd>
+      </div>
+      <div class="fact-row">
+        <dt i18n="@@foreignDetail.config">Settings sent to the connector</dt>
+        <dd>
+          <ng-container i18n="@@foreignDetail.revision"
+            >Revision {{ v.view.configRevision }}</ng-container
+          >
+          @if (v.view.lastPushAt; as pushed) {
+            <span class="muted block"
+              ><ng-container i18n="@@foreignDetail.pushedAt">Last sent</ng-container>
+              {{ pushed | date: 'dd.MM.yyyy HH:mm:ss' }}</span
+            >
+          } @else {
+            <span class="muted block" i18n="@@foreignDetail.neverPushed">Not sent yet</span>
+          }
+        </dd>
+      </div>
+    </dl>
+
+    <h3 class="subtitle" i18n="@@foreignDetail.report">What the connector reports</h3>
+    @if (v.view.foreign; as foreign) {
+      <dl class="facts-list">
+        <div class="fact-row">
+          <dt i18n="@@foreignDetail.leg">Connection to the server</dt>
+          <dd [class]="foreign.status === 'ok' ? 'state-ok' : 'state-danger'">
+            {{ connectorStatus(foreign.status) }}
+          </dd>
+        </div>
+        <div class="fact-row">
+          <dt i18n="@@foreignDetail.checked">Checked</dt>
+          <dd>{{ foreign.checkedAt | date: 'dd.MM.yyyy HH:mm:ss' }}</dd>
+        </div>
+        @if (v.certificate; as certificate) {
+          <div class="fact-row">
+            <dt i18n="@@foreignDetail.fingerprint">SHA-256 fingerprint</dt>
+            <dd class="wrap">
+              <code>{{ certificate.fingerprint | safeText }}</code>
+            </dd>
+          </div>
+          <div class="fact-row">
+            <dt i18n="@@foreignDetail.subject">Subject</dt>
+            <dd class="wrap">{{ certificate.subject | safeText }}</dd>
+          </div>
+          <div class="fact-row">
+            <dt i18n="@@foreignDetail.issuer">Issuer</dt>
+            <dd class="wrap">{{ certificate.issuer | safeText }}</dd>
+          </div>
+          <div class="fact-row">
+            <dt i18n="@@foreignDetail.sans">Names in the certificate</dt>
+            <dd>
+              @if (certificate.sans.length) {
+                <ul class="cert-sans">
+                  @for (name of certificate.sans; track $index) {
+                    <li class="wrap">{{ name | safeText }}</li>
+                  }
+                </ul>
+              } @else {
+                <span class="muted" i18n="@@foreignDetail.noSans">None</span>
+              }
+            </dd>
+          </div>
+          <div class="fact-row">
+            <dt i18n="@@foreignDetail.notAfter">Valid until</dt>
+            <dd>{{ certificate.notAfter | date: 'dd.MM.yyyy HH:mm' }}</dd>
+          </div>
+          <div class="fact-row">
+            <dt i18n="@@foreignDetail.ca">Issued by a trusted authority</dt>
+            <dd>
+              @if (certificate.validatesAsCa) {
+                <ng-container i18n="@@foreignDetail.caYes"
+                  >Yes: the connector can trust it by its authority</ng-container
+                >
+              } @else {
+                <ng-container i18n="@@foreignDetail.caNo">No: it can only be pinned</ng-container>
+              }
+            </dd>
+          </div>
+        } @else {
+          <div class="fact-row">
+            <dt i18n="@@foreignDetail.certificate">Certificate</dt>
+            <dd class="muted" i18n="@@foreignDetail.noCertificate">None reported.</dd>
+          </div>
+        }
+      </dl>
+    } @else {
+      <p class="muted" i18n="@@foreignDetail.noReport">The connector has not reported yet.</p>
+    }
+
+    <h3 class="subtitle" i18n="@@foreignDetail.catalogTitle">Tool list</h3>
+    @if (v.view.catalog; as catalog) {
+      <dl class="facts-list">
+        <div class="fact-row">
+          <dt i18n="@@foreignDetail.catalogStatus">Status</dt>
+          <dd
+            [class]="
+              catalog.status === 'ready'
+                ? 'state-ok'
+                : catalog.status === 'failed'
+                  ? 'state-danger'
+                  : ''
+            "
+          >
+            {{ catalogStatus(catalog.status) }}
+          </dd>
+        </div>
+        <div class="fact-row">
+          <dt i18n="@@foreignDetail.builtAt">Built</dt>
+          <dd>
+            @if (catalog.builtAt; as built) {
+              {{ built | date: 'dd.MM.yyyy HH:mm:ss' }}
+            } @else {
+              <span class="muted" i18n="@@foreignDetail.notBuilt">Not built yet</span>
+            }
+          </dd>
+        </div>
+        <div class="fact-row">
+          <dt i18n="@@foreignDetail.skipped">Entries left out</dt>
+          <dd>
+            {{ catalog.skipped }}
+            @if (v.skipped > 0) {
+              <span class="muted block" i18n="@@foreignDetail.skippedHint"
+                >The server offers entries that would break a rule of the manifest (for example a
+                schema that cannot be bounded). They are not published.</span
+              >
+            }
+          </dd>
+        </div>
+      </dl>
+    } @else {
+      <p class="muted" i18n="@@foreignDetail.noCatalog">
+        The connector has not reported a tool list yet.
+      </p>
+    }
+
+    <div class="actions">
+      <button
+        mat-flat-button
+        type="button"
+        [disabled]="refreshing()"
+        (click)="refresh()"
+        i18n="@@foreignDetail.refresh"
+      >
+        Refresh
+      </button>
+      <a mat-flat-button class="quiet" routerLink="/admin" i18n="@@foreignDetail.approvals"
+        >Approvals</a
+      >
+      <a mat-flat-button class="quiet" routerLink="/admin/servers" i18n="@@foreignDetail.back"
+        >All servers</a
+      >
+    </div>
+    <p class="muted hint" i18n="@@foreignDetail.refreshHint">
+      Refresh probes the server again and reads the report of the connector. It approves nothing and
+      needs no MFA. The address cannot be changed: remove the server and add it again to use another
+      one.
+    </p>
+  </section>
+}

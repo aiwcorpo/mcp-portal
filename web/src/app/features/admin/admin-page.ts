@@ -104,12 +104,20 @@ function changesText(created: number, changed: number): string {
   return parts.join(', ');
 }
 
-function toolRow(server: RegistryServer, tool: RegistryTool, switchedOff: boolean): ToolRow {
+function toolRow(
+  server: RegistryServer,
+  tool: RegistryTool,
+  switchedOff: boolean,
+  foreign: boolean,
+): ToolRow {
   const pending = tool.status === 'pending_approval';
   const risk = riskOrUnclassified(tool.risk);
+  // The gateway flags every waiting entry of a foreign server whose floor is above READ_ONLY, which a hint alone already
+  // makes true for most tools: there it is no lowering until the administrator chooses below the hint.
+  const lowered = tool.riskLowered === true && !(foreign && tool.source === 'adapter');
   const waiting = !pending
     ? $localize`:@@admin.toolApproved:Approved · ${risk}:risk:`
-    : tool.riskLowered
+    : lowered
       ? $localize`:@@admin.toolRiskLowered:Risk lowering · ${risk}:risk:`
       : tool.change === 'new'
         ? $localize`:@@admin.toolNew:New · ${risk}:risk:`
@@ -119,7 +127,9 @@ function toolRow(server: RegistryServer, tool: RegistryTool, switchedOff: boolea
     ? $localize`:@@admin.toolSwitchedOff:Switched off · ${risk}:risk:`
     : waiting;
   const name = neutraliseText(`${server.system}__${tool.name}`).text;
-  const exclusion = pending ? batchExclusion(tool) : null;
+  const exclusion = pending
+    ? batchExclusion(lowered ? tool : { ...tool, riskLowered: false })
+    : null;
   return {
     tool,
     key: `${server.serverId}/${tool.name}`,
@@ -127,7 +137,7 @@ function toolRow(server: RegistryServer, tool: RegistryTool, switchedOff: boolea
     title: neutraliseText(tool.definition.title).text,
     pending,
     state,
-    tone: switchedOff || tool.riskLowered ? 'error' : pending ? 'warn' : 'neutral',
+    tone: switchedOff || lowered ? 'error' : pending ? 'warn' : 'neutral',
     hash: tool.definitionHash,
     readOnly: tool.risk === 'READ_ONLY',
     selectable: pending && exclusion === null,
@@ -201,6 +211,11 @@ export class AdminPage implements OnInit {
       return [];
     }
     const switches = this.switches();
+    const foreignIds = new Set(
+      this.servers()
+        .filter((entry) => entry.kind === 'foreign')
+        .map((entry) => entry.serverId),
+    );
     return state.value.map((server) => {
       const serverOff = switches.some(
         (entry) => entry.serverId === server.serverId && entry.scope === 'server',
@@ -216,6 +231,7 @@ export class AdminPage implements OnInit {
                 entry.scope === 'tool' &&
                 entry.tool === tool.name,
             ),
+          foreignIds.has(server.serverId),
         ),
       );
       const pendingTools = server.tools.filter((tool) => tool.status === 'pending_approval');

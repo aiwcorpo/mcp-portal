@@ -52,7 +52,13 @@ public final class RegistryData {
             if (!validServer(server)) {
                 return null;
             }
-            checked.add(neutralized(server));
+            JsonNode shown = neutralized(server);
+            // The gateway also sets riskHint on the entries of this list, which the closed RegistryTool of C12 does not have:
+            // the hint is read from the PendingTool of the entry, where C12 has it.
+            for (JsonNode tool : shown.get("tools")) {
+                ((tools.jackson.databind.node.ObjectNode) tool).remove("riskHint");
+            }
+            checked.add(shown);
         }
         return checked.valueStream().toList();
     }

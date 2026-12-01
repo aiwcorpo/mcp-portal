@@ -44,6 +44,7 @@ import {
 } from './server-connection';
 import { AdminSystemNames } from './system-names';
 import { SYSTEM_ID, isHttpUrl } from './admin-validation';
+import { modeName } from './foreign-server';
 
 const PAGE = '/admin/servers';
 const USER_TYPES: readonly CredentialType[] = ['user-oauth', 'user-secret'];
@@ -260,10 +261,16 @@ export class ServersPage implements OnInit {
     return state.status === 'ready'
       ? state.value.map((server) => ({
           server,
+          foreign: server.kind === 'foreign',
           types: server.credential.acceptedTypes
             .map((type) => credentialTypeLabel(type))
             .join(', '),
-          typeInUse: server.credential.type ? credentialTypeLabel(server.credential.type) : '',
+          typeInUse:
+            server.kind === 'foreign' && server.foreign
+              ? modeName(server.foreign.authMode)
+              : server.credential.type
+                ? credentialTypeLabel(server.credential.type)
+                : '',
           status: statusLabel(server.status),
           tone: statusTone(server.status),
           tags: serverTags(server),

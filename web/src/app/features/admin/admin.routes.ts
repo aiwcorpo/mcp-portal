@@ -16,6 +16,16 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./servers-page').then((m) => m.ServersPage),
   },
   {
+    path: 'servers/foreign/new',
+    title: $localize`:@@route.adminForeignAdd:Add foreign server`,
+    loadComponent: () => import('./foreign-add-page').then((m) => m.ForeignAddPage),
+  },
+  {
+    path: 'servers/foreign/:serverId',
+    title: $localize`:@@route.adminForeignServer:Foreign server`,
+    loadComponent: () => import('./foreign-server-page').then((m) => m.ForeignServerPage),
+  },
+  {
     path: 'systems',
     title: $localize`:@@route.adminSystems:Systems`,
     loadComponent: () => import('./systems-page').then((m) => m.SystemsPage),
