@@ -3,10 +3,8 @@
 <app-admin-nav />
 
 <p class="lead" i18n="@@foreignAdd.lead">
-  A foreign server is an MCP server that is not built on the platform starter. The connector reaches
-  it for the gateway: it checks the certificate, reads the list of tools and keeps the credential
-  out of the agents' sight. The server has no tools until you approve its connection and classify
-  each tool on the Approvals screen.
+  An MCP server from outside the platform, for example a vendor's server. Its tools become available
+  after you approve the connection and each tool.
 </p>
 
 @let errs = errors();
@@ -49,8 +47,8 @@
         (ngModelChange)="change({ foreignUrl: $event })"
       />
       <p id="fs-url-hint" class="muted hint" i18n="@@foreignAdd.urlHint">
-        For example https://wiki.corp.local/mcp. The connector connects to this address, so it has
-        to be reachable from the connector's network.
+        For example https://wiki.corp.local/mcp. The connector connects to this address, so it must
+        be reachable from the connector's network.
       </p>
       @if (show && errs.foreignUrl) {
         <p class="problem">{{ errs.foreignUrl }}</p>
@@ -69,7 +67,7 @@
         <span i18n="@@foreignAdd.allowPlain">Allow plain HTTP</span>
       </label>
       <p id="fs-plain-hint" class="muted hint" i18n="@@foreignAdd.plainHint">
-        Needed for an http address. Traffic to the server is then not encrypted and cannot be
+        Needed for an http address. Traffic to the server is then unencrypted. This cannot be
         changed later: to switch to https, remove the server and add it again.
       </p>
       @if (show && errs.plain) {
@@ -95,8 +93,7 @@
         </label>
       }
       <p id="fs-mode-hint" class="muted hint" i18n="@@foreignAdd.modeHint">
-        Nothing is preselected. The mode has to match what the system supports in the credential
-        broker.
+        Must match the system's configuration in the credential broker.
       </p>
       @if (show && errs.mode) {
         <p class="problem">{{ errs.mode }}</p>
@@ -140,7 +137,7 @@
         </label>
         <p id="fs-agents-hint" class="muted hint" i18n="@@foreignAdd.noneAgentsHint">
           By default only people can use a server without authentication. An agent acts without a
-          person looking at each call.
+          person checking each call.
         </p>
       </div>
     } @else if (f.mode !== '') {
@@ -178,8 +175,7 @@
           (ngModelChange)="change({ headerTemplate: $event })"
         />
         <p id="fs-template-hint" class="muted hint" i18n="@@foreignAdd.headerTemplateHint">
-          For example Bearer {{ credentialToken }}. The credential goes where
-          {{ credentialToken }} stands.
+          For example Bearer {{ credentialToken }}. The credential replaces {{ credentialToken }}.
         </p>
         @if (show && errs.headerTemplate) {
           <p class="problem">{{ errs.headerTemplate }}</p>
@@ -197,14 +193,11 @@
     <div class="field wide">
       @if (plain()) {
         <p class="hint" i18n="@@foreignAdd.tlsPlain">
-          This address is plain HTTP: there is no certificate to check and nothing is encrypted.
+          This address uses plain HTTP: there is no certificate to check and nothing is encrypted.
         </p>
       } @else {
         <p class="hint" i18n="@@foreignAdd.tlsCa">
-          The connector checks the certificate of the server against the certificate authorities it
-          trusts. After you add the server, its detail screen shows the certificate the connector
-          saw, and you approve the connection on the Approvals screen. A certificate that no trusted
-          authority issued can be pinned there instead.
+          You will see the server certificate after adding it and approve it with the connection.
         </p>
       }
     </div>
@@ -219,8 +212,11 @@
           [checked]="f.allTools"
           (change)="change({ allTools: true })"
         />
-        <span i18n="@@foreignAdd.toolsAll">All tools the connector can bound</span>
+        <span i18n="@@foreignAdd.toolsAll">All tools</span>
       </label>
+      <p class="muted hint" i18n="@@foreignAdd.toolsAllHint">
+        Tools whose argument schema is not supported are skipped.
+      </p>
       <label class="choice">
         <input
           type="radio"
@@ -245,7 +241,7 @@
           (ngModelChange)="change({ include: $event })"
         ></textarea>
         <p id="fs-include-hint" class="muted hint" i18n="@@foreignAdd.includeHint">
-          The names the foreign server uses, before the prefix below is removed.
+          The names as the foreign server uses them, before the prefix below is removed.
         </p>
         @if (show && errs.include) {
           <p class="problem">{{ errs.include }}</p>
@@ -278,8 +274,8 @@
     }
 
     <p class="muted hint wide" i18n="@@foreignAdd.mfaHint">
-      Adding a server needs a fresh MFA. If it is needed, you go to the identity provider and come
-      back to this form.
+      Adding a server needs fresh MFA. If it is due, the portal redirects to the identity provider
+      and returns to this form.
     </p>
     <div class="actions">
       <button mat-flat-button type="submit" [disabled]="busy()" i18n="@@foreignAdd.submit">

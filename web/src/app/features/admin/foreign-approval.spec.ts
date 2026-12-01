@@ -99,9 +99,8 @@ describe('AdminPage: tools of a foreign server', () => {
     const card = Array.from(document.querySelectorAll('section.card')).find((section) =>
       text(section).includes('Connection of Wiki'),
     );
-    expect(card && text(card)).toContain(
-      'A foreign server: you chose the system when you added it.',
-    );
+    expect(card && text(card)).toContain('System chosen when adding the server');
+    expect(card && text(card)).toContain('The certificate the foreign server presented.');
     expect(card && text(card)).not.toContain('System claimed by the server');
     expect(card && text(card)).toContain('https://wiki.corp.local/mcp');
     expect(card && text(card)).not.toContain('connector.platform.internal');
@@ -112,7 +111,7 @@ describe('AdminPage: tools of a foreign server', () => {
 
     expect(text()).toContain('Source: foreign server adapter.');
     expect(text()).toContain('Hint from the annotations and the name: Delete.');
-    expect(text()).toContain('It is only a hint');
+    expect(text()).toContain('Only a hint.');
     expect(text()).not.toContain('Risk lowering.');
   });
 
@@ -127,7 +126,7 @@ describe('AdminPage: tools of a foreign server', () => {
     expect(dialog().querySelectorAll('input[name="classify-risk"]:checked').length).toBe(0);
     expect(text(dialog())).toContain('Hint from the annotations and the name:');
     expect(text(dialog())).toContain('Write UPDATE');
-    expect(text(dialog())).toContain('Confirming your identity (MFA) is needed');
+    expect(text(dialog())).toContain('Approving needs confirmation of your identity (MFA)');
     expect(confirmClassification().getAttribute('aria-disabled')).toBe('true');
 
     choose('classify-risk', 'UPDATE');

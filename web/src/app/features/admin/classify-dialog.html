@@ -5,9 +5,9 @@
   </p>
   @if (foreign) {
     <p i18n="@@classify.leadForeign">
-      This tool comes from a foreign server that does not say how dangerous the operation is. You
-      decide: the risk decides who may call the tool and whether a code from the Authenticator is
-      asked before each call. Confirming your identity (MFA) is needed to approve it.
+      This tool comes from a foreign server that does not say how dangerous it is. You decide. The
+      risk sets who may call the tool and whether a code from the Authenticator is asked before each
+      call. Approving needs confirmation of your identity (MFA).
     </p>
   } @else {
     <p i18n="@@classify.lead">
@@ -27,8 +27,7 @@
       {{ hintLabel }} <code class="muted">{{ data.riskHint }}</code
       >.
       <span class="muted" i18n="@@classify.riskHintNote"
-        >It is only a hint and is never applied by itself. It is also the floor: a lower choice than
-        the hint, or than an earlier classification, is a lowering that you have to confirm.</span
+        >Only a hint. Choosing a lower risk needs confirmation.</span
       >
     </p>
   }
@@ -70,9 +69,8 @@
     <app-state kind="warning">
       <strong i18n="@@classify.lowersTitle">Below the hint.</strong>&ngsp;
       <ng-container i18n="@@classify.lowersText"
-        >This choice is lower than the hint or an earlier classification. You will be asked to
-        confirm the lowering, and for a tool that changes data, a code from the Authenticator would
-        no longer be required.</ng-container
+        >Lower than the hint. For a tool that changes data, users will no longer enter an
+        Authenticator code.</ng-container
       >
     </app-state>
   }

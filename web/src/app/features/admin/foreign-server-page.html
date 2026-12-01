@@ -33,8 +33,7 @@
       <app-state kind="warning">
         <strong i18n="@@foreignDetail.noneTitle">No authentication.</strong>&ngsp;
         <ng-container i18n="@@foreignDetail.noneText"
-          >Only network isolation protects this server. Anyone who can reach its address from the
-          connector's network is served.</ng-container
+          >Anyone who can reach its address on the network is served.</ng-container
         >
       </app-state>
     }
@@ -92,31 +91,13 @@
             <ng-container i18n="@@foreignDetail.toolsListed">Only the listed ones:</ng-container>
             <code class="block wrap">{{ names.join(', ') | safeText }}</code>
           } @else {
-            <ng-container i18n="@@foreignDetail.toolsAll"
-              >All tools the connector can bound</ng-container
-            >
+            <ng-container i18n="@@foreignDetail.toolsAll">All tools</ng-container>
           }
           @if (v.view.tools.stripPrefix; as prefix) {
             <span class="muted block"
               ><ng-container i18n="@@foreignDetail.prefix">Prefix removed:</ng-container>
               <code>{{ prefix | safeText }}</code></span
             >
-          }
-        </dd>
-      </div>
-      <div class="fact-row">
-        <dt i18n="@@foreignDetail.config">Settings sent to the connector</dt>
-        <dd>
-          <ng-container i18n="@@foreignDetail.revision"
-            >Revision {{ v.view.configRevision }}</ng-container
-          >
-          @if (v.view.lastPushAt; as pushed) {
-            <span class="muted block"
-              ><ng-container i18n="@@foreignDetail.pushedAt">Last sent</ng-container>
-              {{ pushed | date: 'dd.MM.yyyy HH:mm:ss' }}</span
-            >
-          } @else {
-            <span class="muted block" i18n="@@foreignDetail.neverPushed">Not sent yet</span>
           }
         </dd>
       </div>
@@ -173,17 +154,19 @@
             <dd>
               @if (certificate.validatesAsCa) {
                 <ng-container i18n="@@foreignDetail.caYes"
-                  >Yes: the connector can trust it by its authority</ng-container
+                  >Yes, the connector trusts the issuer</ng-container
                 >
               } @else {
-                <ng-container i18n="@@foreignDetail.caNo">No: it can only be pinned</ng-container>
+                <ng-container i18n="@@foreignDetail.caNo">No, it can only be pinned</ng-container>
               }
             </dd>
           </div>
         } @else {
           <div class="fact-row">
             <dt i18n="@@foreignDetail.certificate">Certificate</dt>
-            <dd class="muted" i18n="@@foreignDetail.noCertificate">None reported.</dd>
+            <dd class="muted" i18n="@@foreignDetail.noCertificate">
+              The connector reported no certificate.
+            </dd>
           </div>
         }
       </dl>
@@ -219,13 +202,12 @@
           </dd>
         </div>
         <div class="fact-row">
-          <dt i18n="@@foreignDetail.skipped">Entries left out</dt>
+          <dt i18n="@@foreignDetail.skipped">Skipped tools</dt>
           <dd>
             {{ catalog.skipped }}
             @if (v.skipped > 0) {
               <span class="muted block" i18n="@@foreignDetail.skippedHint"
-                >The server offers entries that would break a rule of the manifest (for example a
-                schema that cannot be bounded). They are not published.</span
+                >The name or argument schema does not meet the platform rules.</span
               >
             }
           </dd>
@@ -266,9 +248,7 @@
       >
     </div>
     <p class="muted hint" i18n="@@foreignDetail.refreshHint">
-      Refresh probes the server again and reads the report of the connector. It approves nothing and
-      needs no MFA. The address cannot be changed: remove the server and add it again to use another
-      one.
+      The address cannot be changed. To use another one, remove the server and add it again.
     </p>
   </section>
 }

@@ -187,7 +187,7 @@ export function foreignErrors(form: ForeignForm): Partial<Record<ForeignErrorKey
   if (RESERVED_SYSTEMS.includes(system)) {
     found.system = $localize`:@@foreignAdd.errSystemReserved:This identifier is reserved for a component of the platform. Choose another one.`;
   } else if (!SYSTEM_ID.test(system)) {
-    found.system = $localize`:@@foreignAdd.errSystem:Enter a system identifier: lower-case letters and digits, starting with a letter, 2 to 31 characters (for example wiki).`;
+    found.system = $localize`:@@foreignAdd.errSystem:Enter a system identifier: lower-case letters and digits, 2 to 31 characters, starting with a letter (for example wiki).`;
   }
   const url = form.foreignUrl.trim();
   if (!foreignUrlValid(url)) {
@@ -199,7 +199,7 @@ export function foreignErrors(form: ForeignForm): Partial<Record<ForeignErrorKey
     found.mode = $localize`:@@foreignAdd.errMode:Choose how the gateway authenticates to this server.`;
   } else if (form.mode === 'none') {
     if (!form.noneAcknowledged) {
-      found.acknowledge = $localize`:@@foreignAdd.errAcknowledge:Confirm that you know that only network isolation protects this server.`;
+      found.acknowledge = $localize`:@@foreignAdd.errAcknowledge:Tick the box to confirm.`;
     }
   } else {
     if (!headerNameAllowed(form.headerName.trim())) {
@@ -285,18 +285,18 @@ export function modeName(mode: string): string {
 export function modeWarning(mode: ForeignMode | ''): string | null {
   switch (mode) {
     case 'service-account':
-      return $localize`:@@foreignWarn.serviceAccount:One account serves everyone who passes the policies, and the foreign server cannot tell the users apart: its own audit log shows only the account.`;
+      return $localize`:@@foreignWarn.serviceAccount:One account serves everyone who passes the policies. The foreign server cannot tell users apart: its audit log shows only the account.`;
     case 'user-secret':
-      return $localize`:@@foreignWarn.userSecret:Each user connects a secret of their own in the portal before the first call. The connector puts it into the header you name below.`;
+      return $localize`:@@foreignWarn.userSecret:Each user connects a secret of their own in the portal before the first call. The connector puts it into the header named below.`;
     case 'token-exchange':
-      return $localize`:@@foreignWarn.tokenExchange:The broker exchanges the token of the user for a token of the foreign server. The system has to be set up for it in the broker.`;
+      return $localize`:@@foreignWarn.tokenExchange:The broker exchanges the user's token for a token of the foreign server. The system must be set up for this in the broker.`;
     default:
       return null;
   }
 }
 
 export const NONE_WARNING = (): string =>
-  $localize`:@@foreignWarn.none:Without authentication nothing proves to the foreign server who calls it. Only network isolation protects it: anyone who can reach its address from the connector's network is served. Use this mode only for a server that is reachable from the connector alone.`;
+  $localize`:@@foreignWarn.none:The server serves anyone who can reach its address on the network. Use it only for a server that only the connector can reach.`;
 
 export const PLAIN_WITH_CREDENTIAL = (): string =>
-  $localize`:@@foreignWarn.plainCredential:With plain HTTP the credential in the header travels in clear text. Use it only inside a network that you trust completely.`;
+  $localize`:@@foreignWarn.plainCredential:With plain HTTP the credential in the header travels in clear text. Use it only in a network you fully trust.`;

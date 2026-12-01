@@ -114,9 +114,9 @@ function manifestInvalidMessage(manifestReason: string | undefined): string {
     case 'adapter_source_mismatch':
       return $localize`:@@error.manifest_invalid_adapter:The manifest source differs from the one the server was added with.`;
     case 'foreign_manifest_mismatch':
-      return $localize`:@@error.manifest_invalid_foreign:The connector presented a manifest that does not match this foreign server (another system or another kind of source).`;
+      return $localize`:@@error.manifest_invalid_foreign:The manifest the connector received does not match this foreign server (another system or kind of source).`;
     case 'adapter_requires_foreign_registration':
-      return $localize`:@@error.manifest_invalid_adapter_foreign:This address serves a foreign MCP server through an adapter. Add it as a foreign server instead.`;
+      return $localize`:@@error.manifest_invalid_adapter_foreign:This address is an adapter in front of a foreign MCP server. Add it as a foreign server.`;
     case 'prompts_invalid':
     case 'resources_invalid':
     case 'resource_templates_invalid':
@@ -155,41 +155,41 @@ function serverRejectedMessage(
     case 'credential_type_not_accepted':
       return $localize`:@@error.credential_type_not_accepted:The credential type in use has to be one of the accepted types.`;
     case 'internal_url_path_invalid':
-      return $localize`:@@error.internal_url_path_invalid:The address has a path that the gateway cannot use.`;
+      return $localize`:@@error.internal_url_path_invalid:The gateway cannot use the path in this address.`;
     case 'connector_not_configured':
-      return $localize`:@@error.connector_not_configured:The gateway has no connector configured, so it cannot serve a foreign server. Ask the platform administrators to set the connector address.`;
+      return $localize`:@@error.connector_not_configured:No connector is configured in the gateway, so it cannot serve a foreign server. Ask the platform administrators to set the connector address.`;
     case 'config_rejected':
       return configRejectedMessage(connectorReason);
     case 'foreign_unreachable':
-      return $localize`:@@error.foreign_unreachable:The connector could not reach the foreign server at this address. Nothing was added. Check the host, the port and the firewall between the connector and the server.`;
+      return $localize`:@@error.foreign_unreachable:The connector could not connect to the foreign server at this address. Nothing was added. Check the host, the port and the firewall between them.`;
     case 'foreign_tls_handshake_failed':
-      return $localize`:@@error.foreign_tls_handshake_failed:The connector could not complete a TLS handshake with the foreign server. Nothing was added. Check that the server speaks HTTPS on this port and that its certificate is issued by a CA the connector trusts.`;
+      return $localize`:@@error.foreign_tls_handshake_failed:The connector could not complete a TLS handshake with the foreign server. Nothing was added. Check that the server speaks HTTPS on this port and that a CA the connector trusts issued its certificate.`;
     case 'foreign_address_refused':
-      return $localize`:@@error.foreign_address_refused:The connector refuses to connect to this address (a loopback, link-local or otherwise forbidden range). Nothing was added.`;
+      return $localize`:@@error.foreign_address_refused:The connector refuses to connect to this address (loopback, link-local or another forbidden range). Nothing was added.`;
     case 'foreign_catalog_pending':
       return $localize`:@@error.foreign_catalog_pending:The connector is still reading the tools of the foreign server. Open the server in a moment and refresh it.`;
     case 'connector_policy_mismatch':
-      return $localize`:@@error.connector_policy_mismatch:The connector and the gateway disagree about the authority of the policies. The platform administrators have to align their configuration.`;
+      return $localize`:@@error.connector_policy_mismatch:The connector and gateway configuration do not match. Report it to the platform administrators.`;
     case 'foreign_server_managed':
-      return $localize`:@@error.foreign_server_managed:This is a foreign server. Change it on its own screen, not in the list of servers.`;
+      return $localize`:@@error.foreign_server_managed:This is a foreign server. Change it on its own screen, not in the server list.`;
     case 'discovery_secret_missing':
     case 'discovery_secret_invalid':
     case 'discovery_secret_unbound':
-      return $localize`:@@error.discovery_secret:The secret for listing the tools of the foreign server is missing, invalid or not bound to this server.`;
+      return $localize`:@@error.discovery_secret:The secret for listing the foreign server's tools is missing, invalid or not bound to this server.`;
     case 'variable_pattern_refused':
-      return $localize`:@@error.variable_pattern_refused:A pattern of a resource variable could match a path that leaves its place (for example "..") and was refused.`;
+      return $localize`:@@error.variable_pattern_refused:A resource variable pattern could match a path that leaves the allowed area (for example "..") and was refused.`;
     case 'credential_mode_not_configured':
-      return $localize`:@@error.credential_mode_not_configured:The credential broker does not offer this authentication mode for this system. Choose another mode, or ask the platform administrators to configure the system first.`;
+      return $localize`:@@error.credential_mode_not_configured:The credential broker has no such authentication mode for this system. Choose another one, or ask the platform administrators to configure the system first.`;
     case 'header_name_not_allowed':
       return $localize`:@@error.header_name_not_allowed:This header name is not allowed. Use Authorization, Api-Key, Private-Token or a name that starts with X- and is not reserved.`;
     case 'header_template_invalid':
-      return $localize`:@@error.header_template_invalid:The header value template is not valid. It needs exactly one ${TEMPLATE_CREDENTIAL}:credential: and at most one ${TEMPLATE_SCHEME}:scheme:, only printable ASCII, up to 256 characters.`;
+      return $localize`:@@error.header_template_invalid:The header value template is not valid. It needs exactly one ${TEMPLATE_CREDENTIAL}:credential: and at most one ${TEMPLATE_SCHEME}:scheme:, printable ASCII only, up to 256 characters.`;
     case 'header_required':
       return $localize`:@@error.header_required:This authentication mode needs the name of the header and a value template.`;
     case 'header_not_applicable':
       return $localize`:@@error.header_not_applicable:Without authentication there is no header to send. Remove the header settings.`;
     case 'none_not_acknowledged':
-      return $localize`:@@error.none_not_acknowledged:Without authentication the server is protected only by network isolation. Confirm that you know it.`;
+      return $localize`:@@error.none_not_acknowledged:Confirm that you know the server runs without authentication.`;
     case 'adopt_not_applicable':
       return $localize`:@@error.adopt_not_applicable:Only an existing adapter server can be taken over as a foreign server.`;
     default:
@@ -201,17 +201,17 @@ function serverRejectedMessage(
 function configRejectedMessage(connectorReason: string | undefined): string {
   switch (connectorReason) {
     case 'limits_over_budget':
-      return $localize`:@@error.config_limits_over_budget:The connector refused the limits: concurrent calls times the response size is over what it can hold in memory. Lower one of them. Nothing was added.`;
+      return $localize`:@@error.config_limits_over_budget:The connector refused the limits: concurrent calls times response size is more than it can hold in memory. Lower one of them. Nothing was added.`;
     case 'schema_invalid':
       return $localize`:@@error.config_schema_invalid:The connector refused the settings as not valid. Nothing was added.`;
     case 'variable_pattern_refused':
     case 'template_authority_variable':
-      return $localize`:@@error.config_pattern:The connector refused a resource pattern that could leave its place or change the host of the address. Nothing was added.`;
+      return $localize`:@@error.config_pattern:The connector refused a resource pattern that could leave the allowed area or change the host of the address. Nothing was added.`;
     case 'system_mismatch':
     case 'server_id_mismatch':
-      return $localize`:@@error.config_identity:The connector expected another system or server identifier. Nothing was added.`;
+      return $localize`:@@error.config_identity:The connector expected a different system or server identifier. Nothing was added.`;
     case 'revision_mismatch':
-      return $localize`:@@error.config_revision:The connector and the gateway disagree about the revision of the settings. Try again.`;
+      return $localize`:@@error.config_revision:The connector and the gateway have different revisions of the settings. Try again.`;
     default:
       return $localize`:@@error.config_rejected:The connector refused the settings of the foreign server. Nothing was added.`;
   }

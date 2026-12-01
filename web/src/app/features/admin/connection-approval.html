@@ -25,14 +25,15 @@
 
     @if (s.kind === 'foreign') {
       <p class="system">
-        <span class="label" i18n="@@connectionApproval.systemChosen">System</span>
+        <span class="label" i18n="@@connectionApproval.systemChosen"
+          >System chosen when adding the server</span
+        >
         <strong
           ><code>{{ s.system | safeText }}</code></strong
         >
       </p>
       <p class="muted hint" i18n="@@connectionApproval.foreignHint">
-        A foreign server: you chose the system when you added it. This is the connection from the
-        connector to the foreign server, and the certificate below is the one the connector saw.
+        The certificate the foreign server presented.
       </p>
     } @else {
       <p class="system">

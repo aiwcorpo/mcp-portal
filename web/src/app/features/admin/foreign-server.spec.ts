@@ -96,7 +96,7 @@ describe('foreign server form', () => {
 
   it('wants the acknowledgement for the mode none, and no header', () => {
     const none: ForeignForm = { ...FILLED, mode: 'none', headerName: 'Cookie' };
-    expect(foreignErrors(none).acknowledge).toContain('network isolation');
+    expect(foreignErrors(none).acknowledge).toContain('Tick the box');
     expect(foreignErrors(none).headerName).toBeUndefined();
     expect(foreignErrors({ ...none, noneAcknowledged: true })).toEqual({});
   });
@@ -196,7 +196,7 @@ describe('foreign server form', () => {
   });
 
   it('warns about a shared service account and says nothing for the mode none (that has its own box)', () => {
-    expect(modeWarning('service-account')).toContain('cannot tell the users apart');
+    expect(modeWarning('service-account')).toContain('cannot tell users apart');
     expect(modeWarning('none')).toBeNull();
     expect(modeWarning('')).toBeNull();
   });

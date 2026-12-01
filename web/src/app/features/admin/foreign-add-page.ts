@@ -125,7 +125,7 @@ export class ForeignAddPage implements OnInit {
       const added = await firstValueFrom(this.adminApi.createAdminForeignServer(foreignBody(form)));
       const id = added.serverId;
       this.notifications.success(
-        $localize`:@@foreignAdd.added:Added the foreign server ${id}:server:. It has no tools until you approve its connection and its tools on the Approvals screen.`,
+        $localize`:@@foreignAdd.added:Added the foreign server ${id}:server:. Its tools become available after you approve the connection and each tool on the Approvals screen.`,
       );
       await this.router.navigate(['/admin/servers/foreign', id]);
     } catch (error) {

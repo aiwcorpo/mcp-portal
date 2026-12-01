@@ -63,12 +63,12 @@ describe('ForeignAddPage', () => {
 
   it('explains the TLS check, and says so when the address is plain HTTP', async () => {
     await open();
-    expect(text()).toContain('The connector checks the certificate of the server');
-    expect(text()).toContain('can be pinned there instead');
+    expect(text()).toContain('You will see the server certificate after adding it');
+    expect(text()).toContain('approve it with the connection');
 
     fill('fs-url', 'http://wiki:8080/mcp');
     await until(() =>
-      expect(text()).toContain('This address is plain HTTP: there is no certificate'),
+      expect(text()).toContain('This address uses plain HTTP: there is no certificate'),
     );
   });
 
@@ -79,12 +79,12 @@ describe('ForeignAddPage', () => {
 
     chooseMode('none');
 
-    await until(() => expect(text()).toContain('Only network isolation protects it'));
+    await until(() =>
+      expect(text()).toContain('The server serves anyone who can reach its address'),
+    );
     expect(document.getElementById('fs-header')).toBeNull();
     submit().click();
-    await until(() =>
-      expect(text()).toContain('Confirm that you know that only network isolation'),
-    );
+    await until(() => expect(text()).toContain('Tick the box to confirm.'));
     expect(writes).toEqual([]);
     expect(document.getElementById('fs-ack')?.getAttribute('aria-invalid')).toBe('true');
   });
@@ -134,7 +134,7 @@ describe('ForeignAddPage', () => {
     await open();
     chooseMode('service-account');
 
-    await until(() => expect(text()).toContain('cannot tell the users apart'));
+    await until(() => expect(text()).toContain('cannot tell users apart'));
     expect((field('fs-header') as HTMLInputElement).value).toBe('Authorization');
     expect((field('fs-template') as HTMLInputElement).value).toBe('Bearer {credential}');
   });
@@ -256,13 +256,17 @@ describe('ForeignAddPage', () => {
     beforeEach(() => store.update({ mfaFresh: true }));
 
     it.each([
-      ['wiki', 'https://wiki.unreachable.corp.local/mcp', 'could not reach the foreign server'],
+      [
+        'wiki',
+        'https://wiki.unreachable.corp.local/mcp',
+        'could not connect to the foreign server',
+      ],
       ['wiki', 'https://wiki.notls.corp.local/mcp', 'could not complete a TLS handshake'],
       ['wiki', 'https://wiki.refused.corp.local/mcp', 'refuses to connect to this address'],
-      ['wiki', 'https://wiki.badconfig.corp.local/mcp', 'concurrent calls times the response size'],
+      ['wiki', 'https://wiki.badconfig.corp.local/mcp', 'concurrent calls times response size'],
       ['wiki', 'https://127.0.0.1/mcp', 'resolves to a loopback'],
       ['jira', 'https://jira.corp.local/mcp', 'already exists'],
-      ['newsystem', 'https://wiki.corp.local/mcp', 'does not offer this authentication mode'],
+      ['newsystem', 'https://wiki.corp.local/mcp', 'has no such authentication mode'],
     ])('explains the refusal of %s at %s', async (system, url, words) => {
       await open();
       fill('fs-system', system);

@@ -32,9 +32,9 @@
         @if (v.riskHint; as hint) {
           &ngsp;
           <ng-container i18n="@@admin.riskHintLine"
-            >Hint from the annotations and the name: {{ riskName(hint) }}. It is only a hint, and
-            approving below it is a lowering. Every classification of a foreign tool needs
-            confirmation of your identity (MFA).</ng-container
+            >Hint from the annotations and the name: {{ riskName(hint) }}. Only a hint. Choosing a
+            lower risk needs confirmation. Classifying a foreign tool needs identity confirmation
+            (MFA).</ng-container
           >
         }
       </app-state>

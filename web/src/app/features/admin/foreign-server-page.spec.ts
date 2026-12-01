@@ -36,8 +36,8 @@ describe('ForeignServerPage', () => {
     expect(text()).toContain('https://wiki.corp.local/mcp');
     expect(text()).toContain('User secret');
     expect(text()).toContain('Authorization: Bearer {credential}');
-    expect(text()).toContain('All tools the connector can bound');
-    expect(text()).toContain('Revision 1');
+    expect(text()).toContain('All tools');
+    expect(text()).not.toContain('Settings sent to the connector');
     expect(text()).toContain('The connection to this server waits for your approval');
   });
 
@@ -51,16 +51,16 @@ describe('ForeignServerPage', () => {
     expect(text()).toContain('CN=Corp Issuing CA 2');
     expect(text()).toContain('Names in the certificate');
     expect(text()).toContain('Valid until');
-    expect(text()).toContain('Yes: the connector can trust it by its authority');
+    expect(text()).toContain('Yes, the connector trusts the issuer');
     expect(text()).toContain('The tool list is ready.');
-    expect(text()).toMatch(/Entries left out 1/);
+    expect(text()).toMatch(/Skipped tools 1/);
   });
 
   it('says a certificate that no authority issued can only be pinned', async () => {
     seedForeignServer(store, 'wiki', 'https://wiki.example-host.net/mcp');
     await open();
 
-    expect(text()).toContain('No: it can only be pinned');
+    expect(text()).toContain('No, it can only be pinned');
   });
 
   it('shows no certificate for plain HTTP, with a warning', async () => {
@@ -68,7 +68,7 @@ describe('ForeignServerPage', () => {
     await open();
 
     expect(text()).toContain('Plain HTTP.');
-    expect(text()).toContain('None reported.');
+    expect(text()).toContain('The connector reported no certificate.');
   });
 
   it('refreshes: asks the gateway to probe again and reads the report anew, without a second factor', async () => {
@@ -115,7 +115,7 @@ describe('ForeignServerPage', () => {
     await open();
 
     expect(text()).toContain('No authentication.');
-    expect(text()).toContain('Only network isolation protects this server.');
+    expect(text()).toContain('Anyone who can reach its address on the network is served.');
     expect(text()).toContain('Agents may call this server.');
     expect(text()).not.toContain('Authorization:');
   });

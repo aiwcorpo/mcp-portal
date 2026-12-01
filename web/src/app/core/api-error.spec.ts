@@ -157,7 +157,7 @@ describe('toApiFailure of the administrator writes', () => {
     );
 
     expect(failure.connectorReason).toBe('limits_over_budget');
-    expect(failureMessage(failure)).toContain('concurrent calls times the response size');
+    expect(failureMessage(failure)).toContain('concurrent calls times response size');
     expect(failureMessage({ ...failure, connectorReason: 'something_new' })).toBe(
       'The connector refused the settings of the foreign server. Nothing was added.',
     );
@@ -172,23 +172,23 @@ describe('toApiFailure of the administrator writes', () => {
   });
 
   it.each([
-    ['connector_not_configured', 'no connector configured'],
-    ['foreign_unreachable', 'could not reach the foreign server'],
+    ['connector_not_configured', 'No connector is configured'],
+    ['foreign_unreachable', 'could not connect to the foreign server'],
     ['foreign_tls_handshake_failed', 'TLS handshake with the foreign server'],
     ['foreign_address_refused', 'refuses to connect to this address'],
     ['foreign_catalog_pending', 'still reading the tools'],
-    ['connector_policy_mismatch', 'disagree about the authority'],
+    ['connector_policy_mismatch', 'configuration do not match'],
     ['foreign_server_managed', 'Change it on its own screen'],
-    ['discovery_secret_missing', 'secret for listing the tools'],
-    ['variable_pattern_refused', 'pattern of a resource variable'],
-    ['credential_mode_not_configured', 'does not offer this authentication mode'],
+    ['discovery_secret_missing', 'secret for listing the foreign server'],
+    ['variable_pattern_refused', 'resource variable pattern'],
+    ['credential_mode_not_configured', 'has no such authentication mode'],
     ['header_name_not_allowed', 'This header name is not allowed'],
     ['header_template_invalid', 'needs exactly one {credential}'],
     ['header_required', 'needs the name of the header'],
     ['header_not_applicable', 'there is no header to send'],
-    ['none_not_acknowledged', 'protected only by network isolation'],
+    ['none_not_acknowledged', 'runs without authentication'],
     ['adopt_not_applicable', 'Only an existing adapter server'],
-    ['internal_url_path_invalid', 'path that the gateway cannot use'],
+    ['internal_url_path_invalid', 'cannot use the path in this address'],
   ])('explains the refusal %s of a foreign server in plain words', (reason, words) => {
     const failure = toApiFailure(httpError(422, { error: 'server_rejected', reason }));
 
@@ -197,7 +197,7 @@ describe('toApiFailure of the administrator writes', () => {
 
   it.each([
     ['foreign_manifest_mismatch', 'does not match this foreign server'],
-    ['adapter_requires_foreign_registration', 'Add it as a foreign server instead'],
+    ['adapter_requires_foreign_registration', 'Add it as a foreign server.'],
     ['prompts_invalid', 'prompts, resources or resource templates'],
   ])('explains the manifest reason %s', (manifestReason, words) => {
     const failure = toApiFailure(

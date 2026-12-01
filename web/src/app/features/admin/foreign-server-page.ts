@@ -49,7 +49,7 @@ export function connectorStatusText(status: Foreign['status']): string {
     case 'tls_handshake_failed':
       return $localize`:@@foreignStatus.handshake:The connector reached the server but could not complete the TLS handshake.`;
     case 'certificate_changed':
-      return $localize`:@@foreignStatus.changed:The server presents another certificate than the approved one. Calls are refused until you approve the new one on the Approvals screen.`;
+      return $localize`:@@foreignStatus.changed:The server presents a different certificate than the approved one. Calls are refused until the new one is approved on the Approvals screen.`;
   }
 }
 
