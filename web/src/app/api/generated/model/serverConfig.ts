@@ -8,8 +8,11 @@
  * Do not edit the class manually.
  */
 import { ServerCredentialConfig } from './serverCredentialConfig';
+import { WellKnownLocation } from './wellKnownLocation';
+import { ServerConfigForeign } from './serverConfigForeign';
 import { ServerStatus } from './serverStatus';
 import { ServerConnection } from './serverConnection';
+import { IntermediaryAuthView } from './intermediaryAuthView';
 import { PendingConnection } from './pendingConnection';
 
 
@@ -26,7 +29,7 @@ export interface ServerConfig {
      */
     system: string;
     /**
-     * The address of the MCP endpoint that the administrator gave; the well-known paths of C14 are at the origin of this address.
+     * The address of the MCP endpoint that the administrator gave; the well-known paths of C14 are at the origin of this address, or next to the MCP endpoint with `wellKnownLocation` `path`. For a foreign server the gateway computes it.
      */
     internalUrl: string;
     /**
@@ -45,7 +48,7 @@ export interface ServerConfig {
      */
     lastCheckedAt: string | null;
     /**
-     * Reason of the last failed check, null after a successful one. Known values are address_refused, tls_handshake_failed, certificate_changed, manifest_unreachable and manifest_invalid; show an unknown value as a generic message.
+     * Reason of the last failed check, null after a successful one. Known values are address_refused, tls_handshake_failed, certificate_changed, manifest_unreachable and manifest_invalid; since package 3 also intermediary_token_failed, intermediary_token_withheld_until_approval, connector_unreachable, config_missing (after a failed push again), config_rejected, catalog_pending, connector_policy_mismatch, foreign_unreachable, foreign_tls_handshake_failed and foreign_address_refused; show an unknown value as a generic message.
      */
     lastError: string | null;
     /**
@@ -56,6 +59,23 @@ export interface ServerConfig {
      * The connection that waits for approval; null when nothing waits.
      */
     pendingConnection: PendingConnection | null;
+    /**
+     * Present only when `path`; absent means `origin`, as in 8.0.0.
+     */
+    wellKnownLocation?: WellKnownLocation;
+    /**
+     * Name of the header that carries the internal JWT. Present only when it is not `Authorization`.
+     */
+    jwtHeader?: string;
+    /**
+     * Present only when an intermediary is set.
+     */
+    intermediary?: IntermediaryAuthView;
+    /**
+     * Present only for a foreign server (`foreign`); absent means a server that the gateway reached by its address. For `foreign`, `internalUrl` is computed from `MCP_CONNECTOR_URL`, `connection` and `pendingConnection` describe the leg from the connector to the foreign server, and `adapter` is true.
+     */
+    kind?: any | null;
+    foreign?: ServerConfigForeign;
 }
 export namespace ServerConfig {
 }

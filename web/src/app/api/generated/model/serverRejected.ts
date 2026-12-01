@@ -10,15 +10,19 @@
 
 
 /**
- * 422 of adding or changing a server, or of approving its connection. Known reasons: address_refused (the host resolves to a loopback, link-local, unspecified, multicast or metadata address, or to one that the operator refuses by configuration), plain_http_not_allowed (`http` without allowPlainHttp), tls_handshake_failed (no TLS handshake could be completed with the address), manifest_unreachable (no `200` from `/.well-known/mcp-manifest`), manifest_invalid (the manifest fails the checks of Manifest intake; `manifestReason` is the cause), system_mismatch (the add named an `expectedSystem` and the manifest claims another), system_reserved (the system of the manifest is one of the reserved ids), namespace_conflict (another server owns the namespace of its policies), tls_mode_not_allowed (`approveServerConnection` chose a mode the pending connection does not allow), credential_types_mixed (service-account next to a user type, CC-168) and credential_type_not_accepted (type is not in acceptedTypes). A client must show an unknown value as a generic message. 
+ * 422 of adding or changing a server, or of approving its connection. Known reasons: address_refused (the host resolves to a loopback, link-local, unspecified, multicast or metadata address, or to one that the operator refuses by configuration), plain_http_not_allowed (`http` without allowPlainHttp), tls_handshake_failed (no TLS handshake could be completed with the address), manifest_unreachable (no `200` from `/.well-known/mcp-manifest`), manifest_invalid (the manifest fails the checks of Manifest intake; `manifestReason` is the cause), system_mismatch (the add named an `expectedSystem` and the manifest claims another), system_reserved (the system of the manifest is one of the reserved ids), namespace_conflict (another server owns the namespace of its policies), tls_mode_not_allowed (`approveServerConnection` chose a mode the pending connection does not allow), credential_types_mixed (service-account next to a user type) and credential_type_not_accepted (type is not in acceptedTypes). Package 3 adds internal_url_path_invalid; jwt_header_not_allowed, jwt_header_conflict, intermediary_secret_missing, intermediary_secret_invalid, intermediary_secret_unbound and intermediary_requires_tls; connector_not_configured, config_rejected (with `connectorReason`), foreign_unreachable, foreign_tls_handshake_failed, foreign_address_refused, foreign_catalog_pending, connector_policy_mismatch, foreign_server_managed, discovery_secret_missing, discovery_secret_invalid and discovery_secret_unbound; variable_pattern_refused; credential_mode_not_configured, header_name_not_allowed, header_template_invalid, header_required, header_not_applicable and none_not_acknowledged; adopt_not_applicable. A client must show an unknown value as a generic message. 
  */
 export interface ServerRejected { 
     error: any | null;
     reason?: string;
     /**
-     * With reason manifest_invalid, why the manifest failed. Known values are environment_mismatch (CC-138), credential_type_mismatch (CC-159, CC-168), policies_invalid, resource_types_invalid, adapter_source_mismatch (a later manifest whose `source` differs from the first one) and hash_mismatch or absent for the other rules of the manifest.
+     * With reason manifest_invalid, why the manifest failed. Known values are environment_mismatch, credential_type_mismatch, policies_invalid, resource_types_invalid, adapter_source_mismatch (a later manifest whose `source` differs from the first one), prompts_invalid (`prompts-valid`, `prompt-placeholders-declared`), resources_invalid (`resources-valid`, `resource-uri-scheme`), resource_templates_invalid (`resource-templates-valid`, `uri-template-level1`, `uri-variables-bound`, `adapter-variable-pattern-traversal`, `adapter-template-authority-fixed`), foreign_manifest_mismatch, adapter_requires_foreign_registration and hash_mismatch or absent for the other rules of the manifest. The field is an open string: show an unknown value in general terms.
      */
     manifestReason?: string;
+    /**
+     * With reason config_rejected, the reason the connector gave in its `400` answer.
+     */
+    connectorReason?: string;
     message?: string;
 }
 

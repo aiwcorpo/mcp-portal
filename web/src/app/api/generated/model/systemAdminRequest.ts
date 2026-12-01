@@ -33,9 +33,17 @@ export interface SystemAdminRequest {
      */
     timeout?: string;
     /**
-     * Audience of the token the broker asks the identity provider for; token-exchange only, and required there. It must be allowed by the configuration of the broker (audience_not_allowed otherwise).
+     * Audience of the token the broker asks the identity provider for; token-exchange only, and required there. It must be allowed by the configuration of the broker (audience_not_allowed otherwise), must not be on `broker.token-exchange.reserved-audiences` (it holds the audience of the tokens of the gateway, `exchange_audience_reserved`) and must not be used by another system (`exchange_target_in_use`).
      */
     exchangeAudience?: string;
+    /**
+     * Resource indicator (RFC 8707) that the broker adds as `resource` to the token exchange next to `audience`; token-exchange only (otherwise `422`, reason `exchange_resource_not_applicable`). An absolute `https` URI of at most 255 characters without a fragment, on `broker.token-exchange.allowed-resources` (`resource_not_allowed`) and not used by another system (`exchange_target_in_use`). Absent when not set.
+     */
+    exchangeResource?: string;
+    /**
+     * Scope values the broker adds as `scope` to the token exchange; token-exchange only (a system without it is refused with `exchange_scope_not_applicable`). Each value must be on `broker.token-exchange.allowed-scopes` (`scope_not_allowed`). Absent when not set.
+     */
+    exchangeScope?: Array<string>;
     userSecretScheme?: SystemUserSecretScheme;
     whoami?: SystemWhoami;
     supportedTypes: Array<CredentialType>;
@@ -45,6 +53,10 @@ export interface SystemAdminRequest {
      */
     secretScheme: CredentialScheme;
     oauth?: SystemOauthClient;
+    /**
+     * True when an autonomous agent (`pty` agent in the internal JWT) may be handed the `service-account` credential of the system (CC-261). Only with `service-account` in `supportedTypes`.
+     */
+    agentsAllowed?: boolean;
 }
 export namespace SystemAdminRequest {
 }

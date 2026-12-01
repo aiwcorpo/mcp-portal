@@ -21,7 +21,7 @@ export interface ApproveRequest {
      */
     acceptRiskLowering?: boolean;
     /**
-     * Classification by the administrator (CC-193). Required for an entry with source adapter, which has no risk, and for such an entry only READ_ONLY is accepted (an adapter is read only, CC-227, any other value is 422 manifest_rejected, reason classification_not_allowed); forbidden for any other entry (the same 422). The classification is data of the registry, outside definitionHash; lowering a classification given earlier needs acceptRiskLowering like any lowering (CC-167).
+     * Classification by the administrator. Required for an entry with source adapter, which has no risk. For an entry of a server of kind `foreign` READ_ONLY, UPDATE and DESTRUCTIVE are accepted and every classification needs a fresh MFA; for an entry of a server of kind `server` in adapter mode (adapter 2.x) only READ_ONLY is accepted (any other value is 422 manifest_rejected, reason classification_not_allowed); forbidden for any other entry (the same 422). The classification is data of the registry, outside definitionHash; lowering a classification given earlier needs acceptRiskLowering like any lowering.
      */
     risk?: Risk;
     /**

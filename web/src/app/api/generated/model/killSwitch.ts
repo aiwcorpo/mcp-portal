@@ -10,6 +10,9 @@
 
 
 export interface KillSwitch { 
+    /**
+     * resource and prompt were added in 8.0.0 (CC-265); a client generated from an earlier contract does not know them, which is why the portal is released before the first emission of the new claims.
+     */
     scope: KillSwitch.ScopeEnum;
     /**
      * MCP server id; always mcp-<system>, one server per system (C5).
@@ -19,6 +22,14 @@ export interface KillSwitch {
      * Present exactly when scope is tool.
      */
     tool?: string;
+    /**
+     * Present exactly when scope is resource; the name of a static resource or of a resource template.
+     */
+    resource?: string;
+    /**
+     * Present exactly when scope is prompt.
+     */
+    prompt?: string;
     /**
      * sub of the administrator who put the switch.
      */
@@ -33,6 +44,8 @@ export namespace KillSwitch {
     export const ScopeEnum = {
         Server: 'server',
         Tool: 'tool',
+        Resource: 'resource',
+        Prompt: 'prompt',
     } as const;
     export type ScopeEnum = typeof ScopeEnum[keyof typeof ScopeEnum];
 }

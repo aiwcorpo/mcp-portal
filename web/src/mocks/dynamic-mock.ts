@@ -624,7 +624,7 @@ export function createDynamicAdminHandlers(store: MockStore, ctx: MockContext): 
   const overrideOf = (id: string) => data.overrides.find((entry) => entry.value.id === id);
 
   const credentialProblem = (credential: ServerConfig['credential']): Response | undefined => {
-    if (!credential.acceptedTypes.includes(credential.type)) {
+    if (credential.type !== undefined && !credential.acceptedTypes.includes(credential.type)) {
       return reject(
         'server_rejected',
         'credential_type_not_accepted',

@@ -115,7 +115,7 @@ const REACHED_SYSTEM: ReadonlySet<string> = new Set(['ok', 'confirmed', 'error']
  */
 export function reachedSystem(call: ActivityCall, system: string): boolean {
   return (
-    call.tool.startsWith(`${system}__`) &&
+    (call.tool ?? '').startsWith(`${system}__`) &&
     REACHED_SYSTEM.has(call.result) &&
     call.errorCode !== 'upstream_unavailable'
   );

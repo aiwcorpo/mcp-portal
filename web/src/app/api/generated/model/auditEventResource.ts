@@ -11,7 +11,7 @@
 
 export interface AuditEventResource { 
     /**
-     * Cedar entity type of a resource, declared by a server in the resourceTypes of its manifest (C6): <Namespace>::<Name>, where the namespace is the Cedar namespace of the server. No type is built in.
+     * Cedar entity type of a resource, declared by a server in the resourceTypes of its manifest (C6): <Namespace>::<Name>, where the namespace is the Cedar namespace of the server. No type is built in. The second part must not be a name of the base schema: User, UserGroup, ResourceScope, Tool, McpResource, McpPrompt or RequestContext (CC-262; the rule resource-type-name-reserved checks it, because a type of that name would shadow the base type).
      */
     type: string;
     /**

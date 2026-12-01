@@ -263,7 +263,7 @@ export class ServersPage implements OnInit {
           types: server.credential.acceptedTypes
             .map((type) => credentialTypeLabel(type))
             .join(', '),
-          typeInUse: credentialTypeLabel(server.credential.type),
+          typeInUse: server.credential.type ? credentialTypeLabel(server.credential.type) : '',
           status: statusLabel(server.status),
           tone: statusTone(server.status),
           tags: serverTags(server),
@@ -340,7 +340,7 @@ export class ServersPage implements OnInit {
           expectedSystem: '',
           required: current.credential.required,
           acceptedTypes: [...current.credential.acceptedTypes],
-          type: current.credential.type,
+          type: current.credential.type ?? current.credential.acceptedTypes[0] ?? 'user-oauth',
           enabled: current.enabled,
           adapter: current.adapter,
         },

@@ -35,6 +35,8 @@ export interface SystemAdminView {
      */
     timeout?: string;
     exchangeAudience?: string;
+    exchangeResource?: string;
+    exchangeScope?: Array<string>;
     userSecretScheme?: SystemUserSecretScheme;
     whoami?: SystemWhoami;
     supportedTypes: Array<CredentialType>;
@@ -42,6 +44,10 @@ export interface SystemAdminView {
     secretScheme: CredentialScheme;
     oauth?: SystemOauthClientView;
     serviceAccountKey?: ServiceAccountKeySummary;
+    /**
+     * True when an autonomous agent (`pty` agent in the internal JWT) may be handed the `service-account` credential of the system (CC-261). Only with `service-account` in `supportedTypes`.
+     */
+    agentsAllowed?: boolean;
 }
 export namespace SystemAdminView {
 }

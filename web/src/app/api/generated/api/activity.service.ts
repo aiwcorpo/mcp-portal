@@ -106,6 +106,7 @@ export class ActivityService extends BaseService {
 
     /**
      * My tool calls, one row per call, with filters (proxy to C5 GET /admin/v1/activity/calls; from gateway audit, without arguments).
+     * Since 8.0.0 a row can also be a read of a resource or a get of a prompt (&#x60;kind&#x60;, &#x60;prompt&#x60;, and no &#x60;tool&#x60;), CC-265.
      * @endpoint get /api/v1/activity/calls
      * @param limit 
      * @param from 

@@ -11,12 +11,12 @@ import { CredentialType } from './credentialType';
 
 
 /**
- * How the gateway gets the credential for the server (C3). `type` is the default type of the system that goes into `context.credentialType` (CC-136) and must be one of `acceptedTypes`; `acceptedTypes` never mixes service-account with user types (CC-168).
+ * How the gateway gets the credential for the server (C3). `type` is the default type of the system that goes into `context.credentialType` and must be one of `acceptedTypes`; `acceptedTypes` never mixes service-account with user types. Since package 3 a server without a credential (`required: false`, `acceptedTypes: []`, authentication mode `none` of a foreign server) has no `type`: `type` is required exactly when `acceptedTypes` is not empty, and `required: true` needs at least one type.
  */
 export interface ServerCredentialConfig { 
     required: boolean;
     acceptedTypes: Array<CredentialType>;
-    type: CredentialType;
+    type?: CredentialType;
 }
 export namespace ServerCredentialConfig {
 }
