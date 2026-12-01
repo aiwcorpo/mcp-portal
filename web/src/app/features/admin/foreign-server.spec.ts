@@ -51,7 +51,7 @@ describe('foreign server form', () => {
     ['Bearer {credential} }', false],
     ['Bearer {credential} {user}', false],
     ['Bearer {credential}\r\nX: y', false],
-    ['Bearer {credential} é', false],
+    ['Bearer {credential} \u00e9', false],
     [`${'a'.repeat(250)}{credential}`, false],
   ])('judges the template %j as the contracts do: %s', (template, valid) => {
     expect(headerTemplateValid(template)).toBe(valid);

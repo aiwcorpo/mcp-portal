@@ -937,7 +937,7 @@ export function createAdminHandlers(store: MockStore, ctx: MockContext): HttpHan
             ? RISK_ORDER[risk] < RISK_ORDER[hintFloor] ||
               (earlier !== undefined && RISK_ORDER[risk] < RISK_ORDER[earlier])
             : fromAdapter
-              ? // riskLowered: the stored classification was voided and stays the floor (CC-227).
+              ? // riskLowered: the stored classification was voided and stays the floor.
                 floorOf(admin(), serverId, toolName) !== undefined ||
                 (earlier !== undefined &&
                   risk !== undefined &&
