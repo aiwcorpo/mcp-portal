@@ -1391,7 +1391,7 @@
     </unit>
     <unit id="admin.noTools">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.html:314,315</note>
+        <note category="location">src/app/features/admin/admin-page.html:315,316</note>
       </notes>
       <segment>
         <source> The server has no registered tools. </source>
@@ -1399,7 +1399,7 @@
     </unit>
     <unit id="admin.empty">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.html:323,326</note>
+        <note category="location">src/app/features/admin/admin-page.html:324,327</note>
       </notes>
       <segment>
         <source>The registry has no servers.</source>
@@ -1407,7 +1407,7 @@
     </unit>
     <unit id="admin.batchExcludedLowering">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:88</note>
+        <note category="location">src/app/features/admin/admin-page.ts:90</note>
       </notes>
       <segment>
         <source>Lowers the risk: review and approve it on its own.</source>
@@ -1415,7 +1415,7 @@
     </unit>
     <unit id="admin.batchExcludedClassify">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:90</note>
+        <note category="location">src/app/features/admin/admin-page.ts:92</note>
       </notes>
       <segment>
         <source>Needs a classification: approve it on its own.</source>
@@ -1423,7 +1423,7 @@
     </unit>
     <unit id="admin.newCount">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:99</note>
+        <note category="location">src/app/features/admin/admin-page.ts:101</note>
       </notes>
       <segment>
         <source>new: <ph id="0" equiv="count" disp="created"/></source>
@@ -1431,7 +1431,7 @@
     </unit>
     <unit id="admin.changedCount">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:102</note>
+        <note category="location">src/app/features/admin/admin-page.ts:104</note>
       </notes>
       <segment>
         <source>changed: <ph id="0" equiv="count" disp="changed"/></source>
@@ -1439,7 +1439,7 @@
     </unit>
     <unit id="admin.toolApproved">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:119</note>
+        <note category="location">src/app/features/admin/admin-page.ts:121</note>
       </notes>
       <segment>
         <source>Approved · <ph id="0" equiv="risk" disp="risk"/></source>
@@ -1447,7 +1447,7 @@
     </unit>
     <unit id="admin.toolRiskLowered">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:121</note>
+        <note category="location">src/app/features/admin/admin-page.ts:123</note>
       </notes>
       <segment>
         <source>Risk lowering · <ph id="0" equiv="risk" disp="risk"/></source>
@@ -1455,7 +1455,7 @@
     </unit>
     <unit id="admin.toolNew">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:123</note>
+        <note category="location">src/app/features/admin/admin-page.ts:125</note>
       </notes>
       <segment>
         <source>New · <ph id="0" equiv="risk" disp="risk"/></source>
@@ -1463,7 +1463,7 @@
     </unit>
     <unit id="admin.toolChanged">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:124</note>
+        <note category="location">src/app/features/admin/admin-page.ts:126</note>
       </notes>
       <segment>
         <source>Changed · <ph id="0" equiv="risk" disp="risk"/></source>
@@ -1471,7 +1471,7 @@
     </unit>
     <unit id="admin.toolSwitchedOff">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:127</note>
+        <note category="location">src/app/features/admin/admin-page.ts:129</note>
       </notes>
       <segment>
         <source>Switched off · <ph id="0" equiv="risk" disp="risk"/></source>
@@ -1479,7 +1479,7 @@
     </unit>
     <unit id="admin.batchSelectTool">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:145</note>
+        <note category="location">src/app/features/admin/admin-page.ts:147</note>
       </notes>
       <segment>
         <source>Select <ph id="0" equiv="tool" disp="name"/> for approval</source>
@@ -1487,7 +1487,7 @@
     </unit>
     <unit id="admin.showTools">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:186</note>
+        <note category="location">src/app/features/admin/admin-page.ts:188</note>
       </notes>
       <segment>
         <source>Show tools</source>
@@ -1495,7 +1495,7 @@
     </unit>
     <unit id="admin.hideTools">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:187</note>
+        <note category="location">src/app/features/admin/admin-page.ts:189</note>
       </notes>
       <segment>
         <source>Hide tools</source>
@@ -1503,7 +1503,7 @@
     </unit>
     <unit id="admin.serverSwitchedOff">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:248</note>
+        <note category="location">src/app/features/admin/admin-page.ts:251</note>
       </notes>
       <segment>
         <source>Switched off</source>
@@ -1511,7 +1511,7 @@
     </unit>
     <unit id="admin.serverDisabled">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:250</note>
+        <note category="location">src/app/features/admin/admin-page.ts:253</note>
       </notes>
       <segment>
         <source>Disabled</source>
@@ -1519,7 +1519,7 @@
     </unit>
     <unit id="admin.serverPending">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:252</note>
+        <note category="location">src/app/features/admin/admin-page.ts:255</note>
       </notes>
       <segment>
         <source>Pending approval</source>
@@ -1527,7 +1527,7 @@
     </unit>
     <unit id="admin.serverActive">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:253</note>
+        <note category="location">src/app/features/admin/admin-page.ts:256</note>
       </notes>
       <segment>
         <source>Active</source>
@@ -1535,7 +1535,7 @@
     </unit>
     <unit id="admin.mfaResumed">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:299</note>
+        <note category="location">src/app/features/admin/admin-page.ts:302</note>
       </notes>
       <segment>
         <source>Identity confirmed. Approving what you picked before the confirmation.</source>
@@ -1543,7 +1543,7 @@
     </unit>
     <unit id="admin.mfaDone">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:300</note>
+        <note category="location">src/app/features/admin/admin-page.ts:303</note>
       </notes>
       <segment>
         <source>Identity confirmed. Open the differences and approve again.</source>
@@ -1551,7 +1551,7 @@
     </unit>
     <unit id="admin.connectionApproved">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:361</note>
+        <note category="location">src/app/features/admin/admin-page.ts:364</note>
       </notes>
       <segment>
         <source>Approved the connection of <ph id="0" equiv="server" disp="name"/>. Its policies and tools still need approval.</source>
@@ -1559,7 +1559,7 @@
     </unit>
     <unit id="admin.policiesApproved">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:378</note>
+        <note category="location">src/app/features/admin/admin-page.ts:381</note>
       </notes>
       <segment>
         <source>Approved the policies of <ph id="0" equiv="server" disp="name"/>.</source>
@@ -1567,7 +1567,7 @@
     </unit>
     <unit id="admin.approved">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:447</note>
+        <note category="location">src/app/features/admin/admin-page.ts:450</note>
       </notes>
       <segment>
         <source>Approved the definition of <ph id="0" equiv="tool" disp="tool.name"/>.</source>
@@ -1575,7 +1575,7 @@
     </unit>
     <unit id="admin.batchRunning">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:502</note>
+        <note category="location">src/app/features/admin/admin-page.ts:505</note>
       </notes>
       <segment>
         <source>Approving <ph id="0" equiv="done" disp="done"/>/<ph id="1" equiv="total" disp="total"/></source>
@@ -1583,7 +1583,7 @@
     </unit>
     <unit id="admin.batchApprove">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:505</note>
+        <note category="location">src/app/features/admin/admin-page.ts:508</note>
       </notes>
       <segment>
         <source>Approve selected (<ph id="0" equiv="count" disp="count"/>)</source>
@@ -1591,7 +1591,7 @@
     </unit>
     <unit id="admin.batchChanged">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:544</note>
+        <note category="location">src/app/features/admin/admin-page.ts:547</note>
       </notes>
       <segment>
         <source>The definition changed after you picked it, nothing was approved. Open the differences and review it again.</source>
@@ -1599,7 +1599,7 @@
     </unit>
     <unit id="admin.batchStepUp">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:563</note>
+        <note category="location">src/app/features/admin/admin-page.ts:566</note>
       </notes>
       <segment>
         <source>The gateway asks for a fresh identity confirmation, so the run stopped after <ph id="0" equiv="approved" disp="approved"/> of <ph id="1" equiv="total" disp="total"/> tools of <ph id="2" equiv="server" disp="name"/>. Approve the rest one by one.</source>
@@ -1607,7 +1607,7 @@
     </unit>
     <unit id="admin.batchDone">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:567</note>
+        <note category="location">src/app/features/admin/admin-page.ts:570</note>
       </notes>
       <segment>
         <source>Approved <ph id="0" equiv="approved" disp="approved"/> of <ph id="1" equiv="total" disp="total"/> tools of <ph id="2" equiv="server" disp="name"/>.</source>
@@ -1615,7 +1615,7 @@
     </unit>
     <unit id="admin.batchPartial">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:571</note>
+        <note category="location">src/app/features/admin/admin-page.ts:574</note>
       </notes>
       <segment>
         <source>Approved <ph id="0" equiv="approved" disp="approved"/> of <ph id="1" equiv="total" disp="total"/> tools of <ph id="2" equiv="server" disp="name"/>. The others are marked in the list.</source>
@@ -1623,7 +1623,7 @@
     </unit>
     <unit id="admin.batchConfirm.message">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:582</note>
+        <note category="location">src/app/features/admin/admin-page.ts:585</note>
       </notes>
       <segment>
         <source>The definitions of <ph id="0" equiv="count" disp="count"/> tools of <ph id="1" equiv="server" disp="name"/> are approved as the list shows them, without opening the differences. A definition that changes before its turn is refused.</source>
@@ -1631,7 +1631,7 @@
     </unit>
     <unit id="admin.batchConfirm.changed">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:586</note>
+        <note category="location">src/app/features/admin/admin-page.ts:589</note>
       </notes>
       <segment>
         <source>Changed definitions: <ph id="0" equiv="count" disp="changed"/>, their differences are not shown here.</source>
@@ -1639,7 +1639,7 @@
     </unit>
     <unit id="admin.batchConfirm.server">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:591</note>
+        <note category="location">src/app/features/admin/admin-page.ts:594</note>
       </notes>
       <segment>
         <source>Reported by the running server, not reviewed in code: <ph id="0" equiv="count" disp="fromServer"/>.</source>
@@ -1647,7 +1647,7 @@
     </unit>
     <unit id="admin.batchConfirm.title">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:598</note>
+        <note category="location">src/app/features/admin/admin-page.ts:601</note>
       </notes>
       <segment>
         <source>Approve the selected tools?</source>
@@ -1655,7 +1655,7 @@
     </unit>
     <unit id="admin.batchConfirm.confirm">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:600</note>
+        <note category="location">src/app/features/admin/admin-page.ts:603</note>
       </notes>
       <segment>
         <source>Approve <ph id="0" equiv="count" disp="count"/></source>
@@ -1839,7 +1839,7 @@
     </unit>
     <unit id="classify.action.read">
       <notes>
-        <note category="location">src/app/features/admin/classify-dialog.ts:33</note>
+        <note category="location">src/app/features/admin/classify-dialog.ts:35</note>
       </notes>
       <segment>
         <source>read: reads data</source>
@@ -1847,7 +1847,7 @@
     </unit>
     <unit id="classify.action.update">
       <notes>
-        <note category="location">src/app/features/admin/classify-dialog.ts:34</note>
+        <note category="location">src/app/features/admin/classify-dialog.ts:36</note>
       </notes>
       <segment>
         <source>update: changes data</source>
@@ -1855,7 +1855,7 @@
     </unit>
     <unit id="classify.action.delete">
       <notes>
-        <note category="location">src/app/features/admin/classify-dialog.ts:35</note>
+        <note category="location">src/app/features/admin/classify-dialog.ts:37</note>
       </notes>
       <segment>
         <source>delete: deletes data</source>
@@ -1863,7 +1863,7 @@
     </unit>
     <unit id="classify.action.admin">
       <notes>
-        <note category="location">src/app/features/admin/classify-dialog.ts:36</note>
+        <note category="location">src/app/features/admin/classify-dialog.ts:38</note>
       </notes>
       <segment>
         <source>admin: administrative operation</source>
@@ -2496,7 +2496,7 @@
     </unit>
     <unit id="foreignAdd.mfaDraft">
       <notes>
-        <note category="location">src/app/features/admin/foreign-add-page.ts:91</note>
+        <note category="location">src/app/features/admin/foreign-add-page.ts:92</note>
       </notes>
       <segment>
         <source>Identity confirmed. Check the form and add the server again.</source>
@@ -2504,7 +2504,7 @@
     </unit>
     <unit id="foreignAdd.mfaRepeat">
       <notes>
-        <note category="location">src/app/features/admin/foreign-add-page.ts:95</note>
+        <note category="location">src/app/features/admin/foreign-add-page.ts:96</note>
       </notes>
       <segment>
         <source>Identity confirmed. Repeat the operation.</source>
@@ -2512,7 +2512,7 @@
     </unit>
     <unit id="foreignAdd.added">
       <notes>
-        <note category="location">src/app/features/admin/foreign-add-page.ts:127</note>
+        <note category="location">src/app/features/admin/foreign-add-page.ts:128</note>
       </notes>
       <segment>
         <source>Added the foreign server <ph id="0" equiv="server" disp="id"/>. It has no tools until you approve its connection and its tools on the Approvals screen.</source>
@@ -2894,9 +2894,17 @@
         <source> Refresh </source>
       </segment>
     </unit>
+    <unit id="foreignDetail.enable">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:258,260</note>
+      </notes>
+      <segment>
+        <source> Enable </source>
+      </segment>
+    </unit>
     <unit id="foreignDetail.approvals">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server-page.html:251,253</note>
+        <note category="location">src/app/features/admin/foreign-server-page.html:262,264</note>
       </notes>
       <segment>
         <source>Approvals</source>
@@ -2904,7 +2912,7 @@
     </unit>
     <unit id="foreignDetail.back">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server-page.html:254,257</note>
+        <note category="location">src/app/features/admin/foreign-server-page.html:265,268</note>
       </notes>
       <segment>
         <source>All servers</source>
@@ -2912,7 +2920,7 @@
     </unit>
     <unit id="foreignDetail.refreshHint">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server-page.html:258,263</note>
+        <note category="location">src/app/features/admin/foreign-server-page.html:269,274</note>
       </notes>
       <segment>
         <source> Refresh probes the server again and reads the report of the connector. It approves nothing and needs no MFA. The address cannot be changed: remove the server and add it again to use another one. </source>
@@ -2920,7 +2928,7 @@
     </unit>
     <unit id="foreignStatus.ok">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server-page.ts:42</note>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:44</note>
       </notes>
       <segment>
         <source>The connector reached the server and completed the TLS handshake.</source>
@@ -2928,7 +2936,7 @@
     </unit>
     <unit id="foreignStatus.addressRefused">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server-page.ts:44</note>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:46</note>
       </notes>
       <segment>
         <source>The connector refuses to connect to this address.</source>
@@ -2936,7 +2944,7 @@
     </unit>
     <unit id="foreignStatus.unreachable">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server-page.ts:46</note>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:48</note>
       </notes>
       <segment>
         <source>The connector could not reach the server.</source>
@@ -2944,7 +2952,7 @@
     </unit>
     <unit id="foreignStatus.handshake">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server-page.ts:48</note>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:50</note>
       </notes>
       <segment>
         <source>The connector reached the server but could not complete the TLS handshake.</source>
@@ -2952,7 +2960,7 @@
     </unit>
     <unit id="foreignStatus.changed">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server-page.ts:50</note>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:52</note>
       </notes>
       <segment>
         <source>The server presents another certificate than the approved one. Calls are refused until you approve the new one on the Approvals screen.</source>
@@ -2960,7 +2968,7 @@
     </unit>
     <unit id="foreignCatalog.pending">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server-page.ts:57</note>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:59</note>
       </notes>
       <segment>
         <source>The connector is still reading the tools of the server.</source>
@@ -2968,7 +2976,7 @@
     </unit>
     <unit id="foreignCatalog.ready">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server-page.ts:59</note>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:61</note>
       </notes>
       <segment>
         <source>The tool list is ready.</source>
@@ -2976,15 +2984,31 @@
     </unit>
     <unit id="foreignCatalog.failed">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server-page.ts:61</note>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:63</note>
       </notes>
       <segment>
         <source>The connector could not build the tool list. It keeps the last good one, if there is one.</source>
       </segment>
     </unit>
+    <unit id="foreignDetail.mfaDone">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:137</note>
+      </notes>
+      <segment>
+        <source>Identity confirmed. Enable the server again.</source>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.enabledDone">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:203</note>
+      </notes>
+      <segment>
+        <source>Enabled the server <ph id="0" equiv="server" disp="id"/>.</source>
+      </segment>
+    </unit>
     <unit id="foreignAdd.errSystemReserved">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:157</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:188</note>
       </notes>
       <segment>
         <source>This identifier is reserved for a component of the platform. Choose another one.</source>
@@ -2992,7 +3016,7 @@
     </unit>
     <unit id="foreignAdd.errSystem">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:159</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:190</note>
       </notes>
       <segment>
         <source>Enter a system identifier: lower-case letters and digits, starting with a letter, 2 to 31 characters (for example wiki).</source>
@@ -3000,7 +3024,7 @@
     </unit>
     <unit id="foreignAdd.errUrl">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:163</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:194</note>
       </notes>
       <segment>
         <source>Enter the address of the MCP endpoint: https:// or http://, a host, no user name, no query and no fragment, at most 255 characters.</source>
@@ -3008,7 +3032,7 @@
     </unit>
     <unit id="foreignAdd.errPlain">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:165</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:196</note>
       </notes>
       <segment>
         <source>An http address needs the &quot;Allow plain HTTP&quot; option.</source>
@@ -3016,7 +3040,7 @@
     </unit>
     <unit id="foreignAdd.errMode">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:168</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:199</note>
       </notes>
       <segment>
         <source>Choose how the gateway authenticates to this server.</source>
@@ -3024,7 +3048,7 @@
     </unit>
     <unit id="foreignAdd.errAcknowledge">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:171</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:202</note>
       </notes>
       <segment>
         <source>Confirm that you know that only network isolation protects this server.</source>
@@ -3032,7 +3056,7 @@
     </unit>
     <unit id="foreignAdd.errHeaderName">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:175</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:206</note>
       </notes>
       <segment>
         <source>Use Authorization, Api-Key, Private-Token or a name that starts with X- and is not reserved.</source>
@@ -3040,7 +3064,7 @@
     </unit>
     <unit id="foreignAdd.errHeaderTemplate">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:178</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:209</note>
       </notes>
       <segment>
         <source>The template needs exactly one <ph id="0" equiv="credential" disp="TEMPLATE_CREDENTIAL"/> and at most one <ph id="1" equiv="scheme" disp="TEMPLATE_SCHEME"/>, printable ASCII only, up to 256 characters.</source>
@@ -3048,7 +3072,7 @@
     </unit>
     <unit id="foreignAdd.errIncludeEmpty">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:184</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:215</note>
       </notes>
       <segment>
         <source>List at least one tool, or publish all tools. An empty list would publish nothing.</source>
@@ -3056,7 +3080,7 @@
     </unit>
     <unit id="foreignAdd.errIncludeSize">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:186</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:217</note>
       </notes>
       <segment>
         <source>At most 200 names, each up to 128 characters.</source>
@@ -3064,7 +3088,7 @@
     </unit>
     <unit id="foreignAdd.errIncludeUnique">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:188</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:219</note>
       </notes>
       <segment>
         <source>Each tool can be listed once.</source>
@@ -3072,7 +3096,7 @@
     </unit>
     <unit id="foreignAdd.errPrefix">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:192</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:223</note>
       </notes>
       <segment>
         <source>Up to 32 letters, digits, hyphens and underscores.</source>
@@ -3080,7 +3104,7 @@
     </unit>
     <unit id="foreignMode.userSecret">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:228</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:259</note>
       </notes>
       <segment>
         <source>The user&apos;s own secret (each user stores a token for this system)</source>
@@ -3088,7 +3112,7 @@
     </unit>
     <unit id="foreignMode.serviceAccount">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:230</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:261</note>
       </notes>
       <segment>
         <source>A service account (one credential for everyone)</source>
@@ -3096,7 +3120,7 @@
     </unit>
     <unit id="foreignMode.tokenExchange">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:232</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:263</note>
       </notes>
       <segment>
         <source>Token exchange (the broker exchanges the user&apos;s token)</source>
@@ -3104,7 +3128,7 @@
     </unit>
     <unit id="foreignMode.none">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:234</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:265</note>
       </notes>
       <segment>
         <source>No authentication</source>
@@ -3112,7 +3136,7 @@
     </unit>
     <unit id="foreignModeName.userSecret">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:242</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:273</note>
       </notes>
       <segment>
         <source>User secret</source>
@@ -3120,7 +3144,7 @@
     </unit>
     <unit id="foreignModeName.serviceAccount">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:244</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:275</note>
       </notes>
       <segment>
         <source>Service account</source>
@@ -3128,7 +3152,7 @@
     </unit>
     <unit id="foreignModeName.tokenExchange">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:246</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:277</note>
       </notes>
       <segment>
         <source>Token exchange</source>
@@ -3136,7 +3160,7 @@
     </unit>
     <unit id="foreignModeName.none">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:248</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:279</note>
       </notes>
       <segment>
         <source>None</source>
@@ -3144,7 +3168,7 @@
     </unit>
     <unit id="foreignWarn.serviceAccount">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:257</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:288</note>
       </notes>
       <segment>
         <source>One account serves everyone who passes the policies, and the foreign server cannot tell the users apart: its own audit log shows only the account.</source>
@@ -3152,7 +3176,7 @@
     </unit>
     <unit id="foreignWarn.userSecret">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:259</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:290</note>
       </notes>
       <segment>
         <source>Each user connects a secret of their own in the portal before the first call. The connector puts it into the header you name below.</source>
@@ -3160,7 +3184,7 @@
     </unit>
     <unit id="foreignWarn.tokenExchange">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:261</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:292</note>
       </notes>
       <segment>
         <source>The broker exchanges the token of the user for a token of the foreign server. The system has to be set up for it in the broker.</source>
@@ -3168,7 +3192,7 @@
     </unit>
     <unit id="foreignWarn.none">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:268</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:299</note>
       </notes>
       <segment>
         <source>Without authentication nothing proves to the foreign server who calls it. Only network isolation protects it: anyone who can reach its address from the connector&apos;s network is served. Use this mode only for a server that is reachable from the connector alone.</source>
@@ -3176,7 +3200,7 @@
     </unit>
     <unit id="foreignWarn.plainCredential">
       <notes>
-        <note category="location">src/app/features/admin/foreign-server.ts:271</note>
+        <note category="location">src/app/features/admin/foreign-server.ts:302</note>
       </notes>
       <segment>
         <source>With plain HTTP the credential in the header travels in clear text. Use it only inside a network that you trust completely.</source>
@@ -6011,7 +6035,7 @@
     </unit>
     <unit id="admin.noVersion">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:96</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:98</note>
       </notes>
       <segment>
         <source>no version</source>
@@ -6019,7 +6043,7 @@
     </unit>
     <unit id="admin.riskLoweringConfirm.change">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:367</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:379</note>
       </notes>
       <segment>
         <source>from <ph id="0" equiv="from" disp="riskLabel(from)"/> to <ph id="1" equiv="to" disp="target"/></source>
@@ -6027,7 +6051,7 @@
     </unit>
     <unit id="admin.riskLoweringConfirm.floor">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:368</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:380</note>
       </notes>
       <segment>
         <source>below the highest level reported so far (now <ph id="0" equiv="to" disp="target"/>)</source>
@@ -6035,7 +6059,7 @@
     </unit>
     <unit id="admin.riskLoweringConfirm.title">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:373</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:385</note>
       </notes>
       <segment>
         <source>Approve risk lowering?</source>
@@ -6043,7 +6067,7 @@
     </unit>
     <unit id="admin.riskLoweringConfirm.message">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:374</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:386</note>
       </notes>
       <segment>
         <source>The tool <ph id="0" equiv="tool" disp="name"/> lowers its risk <ph id="1" equiv="change" disp="change"/>. After approval the new level takes effect, and for tools that were irreversible a code from the Authenticator is no longer required. Approve only if the change is intended.</source>
@@ -6051,7 +6075,7 @@
     </unit>
     <unit id="admin.riskLoweringConfirm.confirm">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:375</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:387</note>
       </notes>
       <segment>
         <source>Approve risk lowering</source>
@@ -6059,7 +6083,7 @@
     </unit>
     <unit id="admin.hiddenConfirm.title">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:389</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:401</note>
       </notes>
       <segment>
         <source>Approve a change you cannot see?</source>
@@ -6067,7 +6091,7 @@
     </unit>
     <unit id="admin.hiddenConfirm.message">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:390</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:402</note>
       </notes>
       <segment>
         <source>The definition hash is different, but no shown line changed. The change concerns an element outside the view, for example the server credential. Approve only if you know the reason.</source>
@@ -6075,7 +6099,7 @@
     </unit>
     <unit id="admin.hiddenConfirm.confirm">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:391</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:403</note>
       </notes>
       <segment>
         <source>Approve anyway</source>
@@ -6083,7 +6107,7 @@
     </unit>
     <unit id="admin.serverConfirm.title">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:406</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:418</note>
       </notes>
       <segment>
         <source>Approve a definition reported by the server?</source>
@@ -6091,7 +6115,7 @@
     </unit>
     <unit id="admin.serverConfirm.message">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:407</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:419</note>
       </notes>
       <segment>
         <source>A running server presented the definition of <ph id="0" equiv="tool" disp="name"/>, not the CI pipeline. Nobody reviewed it in code. Approve it only if the description and schema match what you expect.</source>
@@ -6099,7 +6123,7 @@
     </unit>
     <unit id="admin.serverConfirm.confirm">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:408</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:420</note>
       </notes>
       <segment>
         <source>Approve</source>

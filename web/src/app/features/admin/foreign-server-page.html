@@ -247,6 +247,17 @@
       >
         Refresh
       </button>
+      @if (!v.view.enabled) {
+        <button
+          mat-flat-button
+          type="button"
+          [disabled]="switching()"
+          (click)="enable()"
+          i18n="@@foreignDetail.enable"
+        >
+          Enable
+        </button>
+      }
       <a mat-flat-button class="quiet" routerLink="/admin" i18n="@@foreignDetail.approvals"
         >Approvals</a
       >

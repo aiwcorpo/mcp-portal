@@ -9986,6 +9986,33 @@
         <target> Konektor jeszcze nie zgłosił listy narzędzi. </target>
       </segment>
     </unit>
+    <unit id="foreignDetail.enable">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html</note>
+      </notes>
+      <segment>
+        <source> Enable </source>
+        <target> Włącz </target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.mfaDone">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.ts</note>
+      </notes>
+      <segment>
+        <source>Identity confirmed. Enable the server again.</source>
+        <target>Tożsamość potwierdzona. Włącz serwer ponownie.</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.enabledDone">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.ts</note>
+      </notes>
+      <segment>
+        <source>Enabled the server <ph id="0" equiv="server" disp="id"/>.</source>
+        <target>Włączono serwer <ph id="0" equiv="server" disp="id"/>.</target>
+      </segment>
+    </unit>
     <unit id="foreignDetail.refresh">
       <notes>
         <note category="location">src/app/features/admin/foreign-server-page.html:248,250</note>

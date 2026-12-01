@@ -9,7 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import {
   AdminService,
@@ -18,6 +18,8 @@ import {
   ForeignServerView,
   ServerConfig,
 } from '../../api/generated';
+import { etagOf } from '../../core/admin-etag';
+import { AdminStepUp } from '../../core/admin-step-up';
 import { toApiFailure } from '../../core/api-error';
 import { LOADING, LoadState } from '../../core/load-state';
 import { NotificationService } from '../../core/notification.service';
@@ -86,13 +88,20 @@ export function catalogStatusText(status: Catalog['status']): string {
 export class ForeignServerPage implements OnInit {
   private readonly adminApi = inject(AdminService);
   private readonly notifications = inject(NotificationService);
+  private readonly router = inject(Router);
+  private readonly stepUp = inject(AdminStepUp);
   protected readonly names = inject(AdminSystemNames);
 
   /** The route parameter. */
   readonly serverId = input.required<string>();
 
+  /** `mfa=ok` in the URL after the IdP returned from the fresh MFA that enabling needs. */
+  readonly mfa = input<string | undefined>();
+
   protected readonly state = signal<LoadState<Loaded>>(LOADING);
   protected readonly refreshing = signal(false);
+  protected readonly switching = signal(false);
+  private returnedAt = 0;
   protected readonly modeName = modeName;
   protected readonly connectorStatus = connectorStatusText;
   protected readonly catalogStatus = catalogStatusText;
@@ -121,6 +130,13 @@ export class ForeignServerPage implements OnInit {
   });
 
   ngOnInit(): void {
+    if (this.mfa() === 'ok') {
+      this.returnedAt = Date.now();
+      void this.router.navigate([], { queryParams: { mfa: null }, replaceUrl: true });
+      this.notifications.success(
+        $localize`:@@foreignDetail.mfaDone:Identity confirmed. Enable the server again.`,
+      );
+    }
     void this.names.load();
     void this.load();
   }
@@ -160,6 +176,50 @@ export class ForeignServerPage implements OnInit {
       this.notifications.failure(toApiFailure(error));
     } finally {
       this.refreshing.set(false);
+    }
+  }
+
+  /**
+   * Switches a disabled server back on. Only switching off goes without a fresh MFA, so this one may send the browser to
+   * the IdP; the page comes back with `mfa=ok` and the administrator presses the button again.
+   */
+  protected async enable(): Promise<void> {
+    const returned = Date.now() - this.returnedAt < 60_000;
+    this.returnedAt = 0;
+    if (this.switching()) {
+      return;
+    }
+    const id = this.serverId();
+    this.switching.set(true);
+    try {
+      const response = await firstValueFrom(this.adminApi.getAdminForeignServer(id, 'response'));
+      const etag = etagOf(response);
+      if (!etag) {
+        this.notifications.failure({ code: 'precondition_required', status: 428 });
+        return;
+      }
+      await firstValueFrom(this.adminApi.updateAdminForeignServer(etag, id, { enabled: true }));
+      this.notifications.success(
+        $localize`:@@foreignDetail.enabledDone:Enabled the server ${id}:server:.`,
+      );
+      await this.read();
+    } catch (error) {
+      const failure = toApiFailure(error);
+      if (
+        !this.stepUp.redirectIfRequired(
+          failure,
+          `/admin/servers/foreign/${id}`,
+          undefined,
+          returned,
+        )
+      ) {
+        this.notifications.failure(failure);
+        if (failure.code === 'precondition_failed') {
+          await this.read();
+        }
+      }
+    } finally {
+      this.switching.set(false);
     }
   }
 }

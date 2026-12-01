@@ -1,4 +1,7 @@
 import { TestBed } from '@angular/core/testing';
+import { firstValueFrom } from 'rxjs';
+import { AdminService } from '../../api/generated';
+import { etagOf } from '../../core/admin-etag';
 import { HttpResponse, http } from 'msw';
 import { SessionService } from '../../core/session.service';
 import { seedForeignServer } from '../../../mocks/dynamic-mock';
@@ -115,6 +118,57 @@ describe('ForeignServerPage', () => {
     expect(text()).toContain('Only network isolation protects this server.');
     expect(text()).toContain('Agents may call this server.');
     expect(text()).not.toContain('Authorization:');
+  });
+
+  describe('enabling a disabled server', () => {
+    async function openDisabled(): Promise<ReturnType<typeof configureTestApp>> {
+      seedForeignServer(store, 'wiki');
+      const navigation = configureTestApp();
+      await TestBed.inject(SessionService).load();
+      const api = TestBed.inject(AdminService);
+      const response = await firstValueFrom(api.getAdminForeignServer('mcp-wiki', 'response'));
+      await firstValueFrom(
+        api.updateAdminForeignServer(etagOf(response)!, 'mcp-wiki', { enabled: false }),
+      );
+      writes.length = 0;
+      await openRoute('/admin/servers/foreign/mcp-wiki');
+      await until(() => expect(text()).toContain('Disabled'));
+      return navigation;
+    }
+
+    it('offers Enable only while the server is disabled', async () => {
+      seedForeignServer(store, 'wiki');
+      await open();
+      expect(text()).not.toContain('Disabled');
+      expect(() => button('Enable')).toThrow();
+    });
+
+    it('sends only enabled: true with the tag of the server', async () => {
+      store.update({ mfaFresh: true });
+      await openDisabled();
+
+      button('Enable').click();
+
+      await until(() => expect(text()).toContain('Enabled the server mcp-wiki.'));
+      const patch = writes.find((write) => write.method === 'PATCH');
+      expect(patch?.url).toBe('/api/v1/admin/foreign-servers/mcp-wiki');
+      expect(patch?.body).toEqual({ enabled: true });
+      expect(patch?.headers['if-match']).toBeTruthy();
+      await until(() => expect(() => button('Enable')).toThrow());
+    });
+
+    it('goes to the IdP for a fresh MFA when the gateway asks for it', async () => {
+      store.update({ mfaFresh: false });
+      const navigation = await openDisabled();
+
+      button('Enable').click();
+
+      await until(() =>
+        expect(navigation.assign).toHaveBeenCalledWith(
+          '/api/v1/auth/login?stepUp=true&returnPath=%2Fadmin%2Fservers%2Fforeign%2Fmcp-wiki%3Fmfa%3Dok',
+        ),
+      );
+    });
   });
 
   it('shows a server that is not foreign as not found', async () => {
