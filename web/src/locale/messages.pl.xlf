@@ -8922,5 +8922,1429 @@
         <target>Tryb ciemny</target>
       </segment>
     </unit>
+    <unit id="error.manifest_invalid_foreign">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:115</note>
+      </notes>
+      <segment>
+        <source>The connector presented a manifest that does not match this foreign server (another system or another kind of source).</source>
+        <target>Konektor przedstawił manifest, który nie pasuje do tego serwera obcego (inny system albo inny rodzaj źródła).</target>
+      </segment>
+    </unit>
+    <unit id="error.manifest_invalid_adapter_foreign">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:117</note>
+      </notes>
+      <segment>
+        <source>This address serves a foreign MCP server through an adapter. Add it as a foreign server instead.</source>
+        <target>Ten adres obsługuje obcy serwer MCP przez adapter. Dodaj go jako serwer obcy.</target>
+      </segment>
+    </unit>
+    <unit id="error.manifest_invalid_primitives">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:121</note>
+      </notes>
+      <segment>
+        <source>The prompts, resources or resource templates in the manifest are not valid.</source>
+        <target>Prompty, zasoby lub szablony zasobów w manifeście są nieprawidłowe.</target>
+      </segment>
+    </unit>
+    <unit id="error.internal_url_path_invalid">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:156</note>
+      </notes>
+      <segment>
+        <source>The address has a path that the gateway cannot use.</source>
+        <target>Adres ma ścieżkę, której brama nie może użyć.</target>
+      </segment>
+    </unit>
+    <unit id="error.connector_not_configured">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:158</note>
+      </notes>
+      <segment>
+        <source>The gateway has no connector configured, so it cannot serve a foreign server. Ask the platform administrators to set the connector address.</source>
+        <target>Brama nie ma skonfigurowanego konektora, więc nie może obsługiwać serwera obcego. Poproś administratorów platformy o ustawienie adresu konektora.</target>
+      </segment>
+    </unit>
+    <unit id="error.foreign_unreachable">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:162</note>
+      </notes>
+      <segment>
+        <source>The connector could not reach the foreign server at this address. Nothing was added. Check the host, the port and the firewall between the connector and the server.</source>
+        <target>Konektor nie połączył się z serwerem obcym pod tym adresem. Nic nie dodano. Sprawdź host, port i zaporę między konektorem a serwerem.</target>
+      </segment>
+    </unit>
+    <unit id="error.foreign_tls_handshake_failed">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:164</note>
+      </notes>
+      <segment>
+        <source>The connector could not complete a TLS handshake with the foreign server. Nothing was added. Check that the server speaks HTTPS on this port and that its certificate is issued by a CA the connector trusts.</source>
+        <target>Konektor nie dokończył uzgadniania TLS z serwerem obcym. Nic nie dodano. Sprawdź, czy serwer mówi HTTPS na tym porcie i czy jego certyfikat wystawił urząd, któremu konektor ufa.</target>
+      </segment>
+    </unit>
+    <unit id="error.foreign_address_refused">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:166</note>
+      </notes>
+      <segment>
+        <source>The connector refuses to connect to this address (a loopback, link-local or otherwise forbidden range). Nothing was added.</source>
+        <target>Konektor odmawia połączenia z tym adresem (pętla zwrotna, adres link-local lub inny zakazany zakres). Nic nie dodano.</target>
+      </segment>
+    </unit>
+    <unit id="error.foreign_catalog_pending">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:168</note>
+      </notes>
+      <segment>
+        <source>The connector is still reading the tools of the foreign server. Open the server in a moment and refresh it.</source>
+        <target>Konektor wciąż czyta narzędzia serwera obcego. Otwórz serwer za chwilę i odśwież go.</target>
+      </segment>
+    </unit>
+    <unit id="error.connector_policy_mismatch">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:170</note>
+      </notes>
+      <segment>
+        <source>The connector and the gateway disagree about the authority of the policies. The platform administrators have to align their configuration.</source>
+        <target>Konektor i brama nie zgadzają się co do źródła polityk. Administratorzy platformy muszą ujednolicić konfigurację.</target>
+      </segment>
+    </unit>
+    <unit id="error.foreign_server_managed">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:172</note>
+      </notes>
+      <segment>
+        <source>This is a foreign server. Change it on its own screen, not in the list of servers.</source>
+        <target>To jest serwer obcy. Zmieniaj go na jego własnym ekranie, nie na liście serwerów.</target>
+      </segment>
+    </unit>
+    <unit id="error.discovery_secret">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:176</note>
+      </notes>
+      <segment>
+        <source>The secret for listing the tools of the foreign server is missing, invalid or not bound to this server.</source>
+        <target>Sekret do pobierania listy narzędzi serwera obcego jest brakujący, nieprawidłowy albo niepowiązany z tym serwerem.</target>
+      </segment>
+    </unit>
+    <unit id="error.variable_pattern_refused">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:178</note>
+      </notes>
+      <segment>
+        <source>A pattern of a resource variable could match a path that leaves its place (for example &quot;..&quot;) and was refused.</source>
+        <target>Wzorzec zmiennej zasobu mógłby pasować do ścieżki wychodzącej poza swoje miejsce (na przykład &quot;..&quot;) i został odrzucony.</target>
+      </segment>
+    </unit>
+    <unit id="error.credential_mode_not_configured">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:180</note>
+      </notes>
+      <segment>
+        <source>The credential broker does not offer this authentication mode for this system. Choose another mode, or ask the platform administrators to configure the system first.</source>
+        <target>Broker poświadczeń nie oferuje tego sposobu uwierzytelnienia dla tego systemu. Wybierz inny sposób albo poproś administratorów platformy o wcześniejszą konfigurację systemu.</target>
+      </segment>
+    </unit>
+    <unit id="error.header_name_not_allowed">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:182</note>
+      </notes>
+      <segment>
+        <source>This header name is not allowed. Use Authorization, Api-Key, Private-Token or a name that starts with X- and is not reserved.</source>
+        <target>Ta nazwa nagłówka jest niedozwolona. Użyj Authorization, Api-Key, Private-Token albo nazwy zaczynającej się od X-, która nie jest zarezerwowana.</target>
+      </segment>
+    </unit>
+    <unit id="error.header_template_invalid">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:184</note>
+      </notes>
+      <segment>
+        <source>The header value template is not valid. It needs exactly one <ph id="0" equiv="credential" disp="TEMPLATE_CREDENTIAL"/> and at most one <ph id="1" equiv="scheme" disp="TEMPLATE_SCHEME"/>, only printable ASCII, up to 256 characters.</source>
+        <target>Szablon wartości nagłówka jest nieprawidłowy. Potrzebuje dokładnie jednego <ph id="0" equiv="credential" disp="TEMPLATE_CREDENTIAL"/> i co najwyżej jednego <ph id="1" equiv="scheme" disp="TEMPLATE_SCHEME"/>, tylko drukowalnego ASCII, do 256 znaków.</target>
+      </segment>
+    </unit>
+    <unit id="error.header_required">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:186</note>
+      </notes>
+      <segment>
+        <source>This authentication mode needs the name of the header and a value template.</source>
+        <target>Ten sposób uwierzytelnienia wymaga nazwy nagłówka i szablonu wartości.</target>
+      </segment>
+    </unit>
+    <unit id="error.header_not_applicable">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:188</note>
+      </notes>
+      <segment>
+        <source>Without authentication there is no header to send. Remove the header settings.</source>
+        <target>Bez uwierzytelnienia nie ma nagłówka do wysłania. Usuń ustawienia nagłówka.</target>
+      </segment>
+    </unit>
+    <unit id="error.none_not_acknowledged">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:190</note>
+      </notes>
+      <segment>
+        <source>Without authentication the server is protected only by network isolation. Confirm that you know it.</source>
+        <target>Bez uwierzytelnienia serwer chroni tylko izolacja sieciowa. Potwierdź, że o tym wiesz.</target>
+      </segment>
+    </unit>
+    <unit id="error.adopt_not_applicable">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:192</note>
+      </notes>
+      <segment>
+        <source>Only an existing adapter server can be taken over as a foreign server.</source>
+        <target>Jako serwer obcy można przejąć tylko istniejący serwer z adapterem.</target>
+      </segment>
+    </unit>
+    <unit id="error.config_limits_over_budget">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:202</note>
+      </notes>
+      <segment>
+        <source>The connector refused the limits: concurrent calls times the response size is over what it can hold in memory. Lower one of them. Nothing was added.</source>
+        <target>Konektor odrzucił limity: liczba równoczesnych wywołań razy rozmiar odpowiedzi przekracza to, co zmieści w pamięci. Obniż jedno z nich. Nic nie dodano.</target>
+      </segment>
+    </unit>
+    <unit id="error.config_schema_invalid">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:204</note>
+      </notes>
+      <segment>
+        <source>The connector refused the settings as not valid. Nothing was added.</source>
+        <target>Konektor odrzucił ustawienia jako nieprawidłowe. Nic nie dodano.</target>
+      </segment>
+    </unit>
+    <unit id="error.config_pattern">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:207</note>
+      </notes>
+      <segment>
+        <source>The connector refused a resource pattern that could leave its place or change the host of the address. Nothing was added.</source>
+        <target>Konektor odrzucił wzorzec zasobu, który mógłby wyjść poza swoje miejsce albo zmienić host adresu. Nic nie dodano.</target>
+      </segment>
+    </unit>
+    <unit id="error.config_identity">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:210</note>
+      </notes>
+      <segment>
+        <source>The connector expected another system or server identifier. Nothing was added.</source>
+        <target>Konektor oczekiwał innego identyfikatora systemu lub serwera. Nic nie dodano.</target>
+      </segment>
+    </unit>
+    <unit id="error.config_revision">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:212</note>
+      </notes>
+      <segment>
+        <source>The connector and the gateway disagree about the revision of the settings. Try again.</source>
+        <target>Konektor i brama nie zgadzają się co do rewizji ustawień. Spróbuj ponownie.</target>
+      </segment>
+    </unit>
+    <unit id="error.config_rejected">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:214</note>
+      </notes>
+      <segment>
+        <source>The connector refused the settings of the foreign server. Nothing was added.</source>
+        <target>Konektor odrzucił ustawienia serwera obcego. Nic nie dodano.</target>
+      </segment>
+    </unit>
+    <unit id="route.adminForeignAdd">
+      <notes>
+        <note category="location">src/app/features/admin/admin.routes.ts:20</note>
+      </notes>
+      <segment>
+        <source>Add foreign server</source>
+        <target>Dodaj serwer obcy</target>
+      </segment>
+    </unit>
+    <unit id="route.adminForeignServer">
+      <notes>
+        <note category="location">src/app/features/admin/admin.routes.ts:25</note>
+      </notes>
+      <segment>
+        <source>Foreign server</source>
+        <target>Serwer obcy</target>
+      </segment>
+    </unit>
+    <unit id="classify.leadForeign">
+      <notes>
+        <note category="location">src/app/features/admin/classify-dialog.html:8,12</note>
+      </notes>
+      <segment>
+        <source> This tool comes from a foreign server that does not say how dangerous the operation is. You decide: the risk decides who may call the tool and whether a code from the Authenticator is asked before each call. Confirming your identity (MFA) is needed to approve it. </source>
+        <target> To narzędzie pochodzi z serwera obcego, który nie mówi, jak niebezpieczna jest operacja. Decydujesz Ty: ryzyko określa, kto może wywołać narzędzie i czy przed każdym wywołaniem pytamy o kod z aplikacji Authenticator. Zatwierdzenie wymaga potwierdzenia tożsamości (MFA). </target>
+      </segment>
+    </unit>
+    <unit id="classify.riskHint">
+      <notes>
+        <note category="location">src/app/features/admin/classify-dialog.html:26,27</note>
+      </notes>
+      <segment>
+        <source>Hint from the annotations and the name:</source>
+        <target>Podpowiedź z adnotacji i nazwy:</target>
+      </segment>
+    </unit>
+    <unit id="classify.riskHintNote">
+      <notes>
+        <note category="location">src/app/features/admin/classify-dialog.html:30,35</note>
+      </notes>
+      <segment>
+        <source>It is only a hint and is never applied by itself. It is also the floor: a lower choice than the hint, or than an earlier classification, is a lowering that you have to confirm.</source>
+        <target>To tylko podpowiedź i nigdy nie jest stosowana sama. Jest też dolną granicą: wybór niższy niż podpowiedź albo niż wcześniejsza klasyfikacja to obniżenie, które musisz potwierdzić.</target>
+      </segment>
+    </unit>
+    <unit id="classify.lowersTitle">
+      <notes>
+        <note category="location">src/app/features/admin/classify-dialog.html:71,72</note>
+      </notes>
+      <segment>
+        <source>Below the hint.</source>
+        <target>Poniżej podpowiedzi.</target>
+      </segment>
+    </unit>
+    <unit id="classify.lowersText">
+      <notes>
+        <note category="location">src/app/features/admin/classify-dialog.html:73,76</note>
+      </notes>
+      <segment>
+        <source>This choice is lower than the hint or an earlier classification. You will be asked to confirm the lowering, and for a tool that changes data, a code from the Authenticator would no longer be required.</source>
+        <target>Ten wybór jest niższy niż podpowiedź lub wcześniejsza klasyfikacja. Zostaniesz poproszony o potwierdzenie obniżenia, a dla narzędzia zmieniającego dane kod z aplikacji Authenticator przestałby być wymagany.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.title">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:1,5</note>
+      </notes>
+      <segment>
+        <source>Add foreign server</source>
+        <target>Dodaj serwer obcy</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.lead">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:6,12</note>
+      </notes>
+      <segment>
+        <source> A foreign server is an MCP server that is not built on the platform starter. The connector reaches it for the gateway: it checks the certificate, reads the list of tools and keeps the credential out of the agents&apos; sight. The server has no tools until you approve its connection and classify each tool on the Approvals screen.
+</source>
+        <target> Serwer obcy to serwer MCP, który nie jest zbudowany na starterze platformy. Konektor łączy się z nim w imieniu bramy: sprawdza certyfikat, czyta listę narzędzi i nie ujawnia poświadczenia agentom. Serwer nie ma narzędzi, dopóki nie zatwierdzisz jego połączenia i nie sklasyfikujesz każdego narzędzia na ekranie Zatwierdzenia.
+</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.formTitle">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:16,17</note>
+      </notes>
+      <segment>
+        <source>Add foreign server</source>
+        <target>Dodaj serwer obcy</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.secAddress">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:18,20</note>
+      </notes>
+      <segment>
+        <source>Address</source>
+        <target>Adres</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.system">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:20,22</note>
+      </notes>
+      <segment>
+        <source>System identifier</source>
+        <target>Identyfikator systemu</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.systemHint">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:32,34</note>
+      </notes>
+      <segment>
+        <source> The server becomes mcp-&lt;identifier&gt;, and its tools are named &lt;identifier&gt;__&lt;tool&gt;. </source>
+        <target> Serwer dostaje identyfikator mcp-&lt;identyfikator&gt;, a jego narzędzia nazywają się &lt;identyfikator&gt;__&lt;narzędzie&gt;. </target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.url">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:40,42</note>
+      </notes>
+      <segment>
+        <source>Address of the MCP endpoint</source>
+        <target>Adres punktu końcowego MCP</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.urlHint">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:52,55</note>
+      </notes>
+      <segment>
+        <source> For example https://wiki.corp.local/mcp. The connector connects to this address, so it has to be reachable from the connector&apos;s network. </source>
+        <target> Na przykład https://wiki.corp.local/mcp. Konektor łączy się z tym adresem, więc musi on być osiągalny z sieci konektora. </target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.allowPlain">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:69,71</note>
+      </notes>
+      <segment>
+        <source>Allow plain HTTP</source>
+        <target>Zezwól na zwykły HTTP</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.plainHint">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:72,75</note>
+      </notes>
+      <segment>
+        <source> Needed for an http address. Traffic to the server is then not encrypted and cannot be changed later: to switch to https, remove the server and add it again. </source>
+        <target> Potrzebne dla adresu http. Ruch do serwera nie jest wtedy szyfrowany i nie można tego później zmienić: aby przejść na https, usuń serwer i dodaj go ponownie. </target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.secAuth">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:80,81</note>
+      </notes>
+      <segment>
+        <source>Authentication to the server</source>
+        <target>Uwierzytelnienie do serwera</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.mode">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:82,83</note>
+      </notes>
+      <segment>
+        <source>How the gateway authenticates</source>
+        <target>Jak brama się uwierzytelnia</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.modeHint">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:98,101</note>
+      </notes>
+      <segment>
+        <source> Nothing is preselected. The mode has to match what the system supports in the credential broker. </source>
+        <target> Nic nie jest wstępnie wybrane. Sposób musi odpowiadać temu, co system obsługuje w brokerze poświadczeń. </target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.noneTitle">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:113,114</note>
+      </notes>
+      <segment>
+        <source>No authentication.</source>
+        <target>Brak uwierzytelnienia.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.noneAck">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:125,127</note>
+      </notes>
+      <segment>
+        <source>I know that only network isolation protects this server</source>
+        <target>Wiem, że ten serwer chroni tylko izolacja sieciowa</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.noneAgents">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:139,141</note>
+      </notes>
+      <segment>
+        <source>Let agents call this server too</source>
+        <target>Pozwól też agentom wywoływać ten serwer</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.noneAgentsHint">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:142,145</note>
+      </notes>
+      <segment>
+        <source> By default only people can use a server without authentication. An agent acts without a person looking at each call. </source>
+        <target> Domyślnie serwer bez uwierzytelnienia mogą używać tylko ludzie. Agent działa bez człowieka, który patrzy na każde wywołanie. </target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.headerName">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:148,150</note>
+      </notes>
+      <segment>
+        <source>Header name</source>
+        <target>Nazwa nagłówka</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.headerNameHint">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:161,163</note>
+      </notes>
+      <segment>
+        <source> Authorization, Api-Key, Private-Token or an X- name. </source>
+        <target> Authorization, Api-Key, Private-Token albo nazwa z X-. </target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.headerTemplate">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:168,170</note>
+      </notes>
+      <segment>
+        <source>Value template</source>
+        <target>Szablon wartości</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.headerTemplateHint">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:181,184</note>
+      </notes>
+      <segment>
+        <source> For example Bearer <ph id="0" equiv="INTERPOLATION" disp="{{ credentialToken }}"/>. The credential goes where <ph id="1" equiv="INTERPOLATION" disp="{{ credentialToken }}"/> stands. </source>
+        <target> Na przykład Bearer <ph id="0" equiv="INTERPOLATION" disp="{{ credentialToken }}"/>. Poświadczenie trafia tam, gdzie stoi <ph id="1" equiv="INTERPOLATION" disp="{{ credentialToken }}"/>. </target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.plainCredentialTitle">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:191,193</note>
+      </notes>
+      <segment>
+        <source>Plain HTTP with a credential.</source>
+        <target>Zwykły HTTP z poświadczeniem.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.secTls">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:196,197</note>
+      </notes>
+      <segment>
+        <source>Connection security (TLS)</source>
+        <target>Bezpieczeństwo połączenia (TLS)</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.tlsPlain">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:200,202</note>
+      </notes>
+      <segment>
+        <source> This address is plain HTTP: there is no certificate to check and nothing is encrypted. </source>
+        <target> Ten adres to zwykły HTTP: nie ma certyfikatu do sprawdzenia i nic nie jest szyfrowane. </target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.tlsCa">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:204,207</note>
+      </notes>
+      <segment>
+        <source> The connector checks the certificate of the server against the certificate authorities it trusts. After you add the server, its detail screen shows the certificate the connector saw, and you approve the connection on the Approvals screen. A certificate that no trusted authority issued can be pinned there instead. </source>
+        <target> Konektor sprawdza certyfikat serwera względem urzędów certyfikacji, którym ufa. Po dodaniu serwera jego ekran szczegółów pokazuje certyfikat, który zobaczył konektor, a połączenie zatwierdzasz na ekranie Zatwierdzenia. Certyfikat, którego nie wystawił zaufany urząd, można tam zamiast tego przypiąć. </target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.secTools">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:212,213</note>
+      </notes>
+      <segment>
+        <source>Tools</source>
+        <target>Narzędzia</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.toolsLegend">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:214,215</note>
+      </notes>
+      <segment>
+        <source>Which tools of the server are published</source>
+        <target>Które narzędzia serwera są publikowane</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.toolsAll">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:222,224</note>
+      </notes>
+      <segment>
+        <source>All tools the connector can bound</source>
+        <target>Wszystkie narzędzia, które konektor potrafi ograniczyć</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.toolsInclude">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:231,233</note>
+      </notes>
+      <segment>
+        <source>Only the tools I list</source>
+        <target>Tylko narzędzia z mojej listy</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.include">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:236,238</note>
+      </notes>
+      <segment>
+        <source>Tool names, one per line</source>
+        <target>Nazwy narzędzi, po jednej w wierszu</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.includeHint">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:248,250</note>
+      </notes>
+      <segment>
+        <source> The names the foreign server uses, before the prefix below is removed. </source>
+        <target> Nazwy używane przez serwer obcy, zanim odetnie się poniższy prefiks. </target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.prefix">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:256,258</note>
+      </notes>
+      <segment>
+        <source>Prefix to remove from tool names</source>
+        <target>Prefiks do odcięcia z nazw narzędzi</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.prefixHint">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:269,271</note>
+      </notes>
+      <segment>
+        <source> Optional. A tool called wiki_search with the prefix wiki_ is published as search. </source>
+        <target> Opcjonalnie. Narzędzie wiki_search z prefiksem wiki_ jest publikowane jako search. </target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.mfaHint">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:281,284</note>
+      </notes>
+      <segment>
+        <source> Adding a server needs a fresh MFA. If it is needed, you go to the identity provider and come back to this form. </source>
+        <target> Dodanie serwera wymaga świeżego MFA. Jeśli jest potrzebne, przechodzisz do dostawcy tożsamości i wracasz do tego formularza. </target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.submit">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:286,288</note>
+      </notes>
+      <segment>
+        <source> Add server </source>
+        <target> Dodaj serwer </target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.cancel">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.html:289,292</note>
+      </notes>
+      <segment>
+        <source>Cancel</source>
+        <target>Anuluj</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.mfaDraft">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.ts:91</note>
+      </notes>
+      <segment>
+        <source>Identity confirmed. Check the form and add the server again.</source>
+        <target>Tożsamość potwierdzona. Sprawdź formularz i dodaj serwer ponownie.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.mfaRepeat">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.ts:95</note>
+      </notes>
+      <segment>
+        <source>Identity confirmed. Repeat the operation.</source>
+        <target>Tożsamość potwierdzona. Powtórz operację.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.added">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-add-page.ts:127</note>
+      </notes>
+      <segment>
+        <source>Added the foreign server <ph id="0" equiv="server" disp="id"/>. It has no tools until you approve its connection and its tools on the Approvals screen.</source>
+        <target>Dodano serwer obcy <ph id="0" equiv="server" disp="id"/>. Nie ma narzędzi, dopóki nie zatwierdzisz jego połączenia i narzędzi na ekranie Zatwierdzenia.</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.title">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:1,5</note>
+      </notes>
+      <segment>
+        <source>Foreign server</source>
+        <target>Serwer obcy</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.heading">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:13,14</note>
+      </notes>
+      <segment>
+        <source>Foreign server <ph id="0" equiv="INTERPOLATION" disp="{{ v.name }}"/></source>
+        <target>Serwer obcy <ph id="0" equiv="INTERPOLATION" disp="{{ v.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.pending">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:20,22</note>
+      </notes>
+      <segment>
+        <source>The connection to this server waits for your approval.</source>
+        <target>Połączenie z tym serwerem czeka na Twoje zatwierdzenie.</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.pendingLink">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:23,27</note>
+      </notes>
+      <segment>
+        <source>Review it on the Approvals screen</source>
+        <target>Sprawdź je na ekranie Zatwierdzenia</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.lastError">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:29</note>
+      </notes>
+      <segment>
+        <source>Last error.</source>
+        <target>Ostatni błąd.</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.noneTitle">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:34,35</note>
+      </notes>
+      <segment>
+        <source>No authentication.</source>
+        <target>Brak uwierzytelnienia.</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.noneText">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:36,39</note>
+      </notes>
+      <segment>
+        <source>Only network isolation protects this server. Anyone who can reach its address from the connector&apos;s network is served.</source>
+        <target>Ten serwer chroni tylko izolacja sieciowa. Obsłużony zostanie każdy, kto dosięgnie jego adresu z sieci konektora.</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.plainTitle">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:43,44</note>
+      </notes>
+      <segment>
+        <source>Plain HTTP.</source>
+        <target>Zwykły HTTP.</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.plainText">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:45,47</note>
+      </notes>
+      <segment>
+        <source>Traffic to this server is not encrypted.</source>
+        <target>Ruch do tego serwera nie jest szyfrowany.</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.settings">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:50,52</note>
+      </notes>
+      <segment>
+        <source>Settings</source>
+        <target>Ustawienia</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.address">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:53,55</note>
+      </notes>
+      <segment>
+        <source>Address</source>
+        <target>Adres</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.state">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:59,61</note>
+      </notes>
+      <segment>
+        <source>State</source>
+        <target>Stan</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.enabled">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:62,64</note>
+      </notes>
+      <segment>
+        <source>Enabled</source>
+        <target>Włączony</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.disabled">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:64,66</note>
+      </notes>
+      <segment>
+        <source>Disabled</source>
+        <target>Wyłączony</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.auth">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:73,75</note>
+      </notes>
+      <segment>
+        <source>Authentication</source>
+        <target>Uwierzytelnienie</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.agentsAllowed">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:83,86</note>
+      </notes>
+      <segment>
+        <source>Agents may call this server.</source>
+        <target>Agenci mogą wywoływać ten serwer.</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.tools">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:89,91</note>
+      </notes>
+      <segment>
+        <source>Published tools</source>
+        <target>Publikowane narzędzia</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.toolsListed">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:92,93</note>
+      </notes>
+      <segment>
+        <source>Only the listed ones:</source>
+        <target>Tylko wymienione:</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.toolsAll">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:96,98</note>
+      </notes>
+      <segment>
+        <source>All tools the connector can bound</source>
+        <target>Wszystkie narzędzia, które konektor potrafi ograniczyć</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.prefix">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:101,102</note>
+      </notes>
+      <segment>
+        <source>Prefix removed:</source>
+        <target>Odcięty prefiks:</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.config">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:108,110</note>
+      </notes>
+      <segment>
+        <source>Settings sent to the connector</source>
+        <target>Ustawienia wysłane do konektora</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.revision">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:111,112</note>
+      </notes>
+      <segment>
+        <source>Revision <ph id="0" equiv="INTERPOLATION" disp="{{ v.view.configRevision }}"/></source>
+        <target>Rewizja <ph id="0" equiv="INTERPOLATION" disp="{{ v.view.configRevision }}"/></target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.pushedAt">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:115,116</note>
+      </notes>
+      <segment>
+        <source>Last sent</source>
+        <target>Ostatnio wysłane</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.neverPushed">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:119,122</note>
+      </notes>
+      <segment>
+        <source>Not sent yet</source>
+        <target>Jeszcze nie wysłane</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.report">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:125,126</note>
+      </notes>
+      <segment>
+        <source>What the connector reports</source>
+        <target>Co zgłasza konektor</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.leg">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:129,130</note>
+      </notes>
+      <segment>
+        <source>Connection to the server</source>
+        <target>Połączenie z serwerem</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.checked">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:135,136</note>
+      </notes>
+      <segment>
+        <source>Checked</source>
+        <target>Sprawdzono</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.fingerprint">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:140,142</note>
+      </notes>
+      <segment>
+        <source>SHA-256 fingerprint</source>
+        <target>Odcisk SHA-256</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.subject">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:146,147</note>
+      </notes>
+      <segment>
+        <source>Subject</source>
+        <target>Podmiot</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.issuer">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:150,151</note>
+      </notes>
+      <segment>
+        <source>Issuer</source>
+        <target>Wystawca</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.sans">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:154,156</note>
+      </notes>
+      <segment>
+        <source>Names in the certificate</source>
+        <target>Nazwy w certyfikacie</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.noSans">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:163,165</note>
+      </notes>
+      <segment>
+        <source>None</source>
+        <target>Brak</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.notAfter">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:168,169</note>
+      </notes>
+      <segment>
+        <source>Valid until</source>
+        <target>Ważny do</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.ca">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:172,174</note>
+      </notes>
+      <segment>
+        <source>Issued by a trusted authority</source>
+        <target>Wystawiony przez zaufany urząd</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.caYes">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:176,178</note>
+      </notes>
+      <segment>
+        <source>Yes: the connector can trust it by its authority</source>
+        <target>Tak: konektor może mu zaufać na podstawie urzędu</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.caNo">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:179,181</note>
+      </notes>
+      <segment>
+        <source>No: it can only be pinned</source>
+        <target>Nie: można go tylko przypiąć</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.certificate">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:185,186</note>
+      </notes>
+      <segment>
+        <source>Certificate</source>
+        <target>Certyfikat</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.noCertificate">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:186,189</note>
+      </notes>
+      <segment>
+        <source>None reported.</source>
+        <target>Nic nie zgłoszono.</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.noReport">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:191,194</note>
+      </notes>
+      <segment>
+        <source>The connector has not reported yet.</source>
+        <target>Konektor jeszcze nic nie zgłosił.</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.catalogTitle">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:194,195</note>
+      </notes>
+      <segment>
+        <source>Tool list</source>
+        <target>Lista narzędzi</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.catalogStatus">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:198,201</note>
+      </notes>
+      <segment>
+        <source>Status</source>
+        <target>Status</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.builtAt">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:212,214</note>
+      </notes>
+      <segment>
+        <source>Built</source>
+        <target>Zbudowana</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.notBuilt">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:217,219</note>
+      </notes>
+      <segment>
+        <source>Not built yet</source>
+        <target>Jeszcze nie zbudowana</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.skipped">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:222,224</note>
+      </notes>
+      <segment>
+        <source>Entries left out</source>
+        <target>Pominięte wpisy</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.skippedHint">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:227,230</note>
+      </notes>
+      <segment>
+        <source>The server offers entries that would break a rule of the manifest (for example a schema that cannot be bounded). They are not published.</source>
+        <target>Serwer oferuje wpisy, które łamałyby regułę manifestu (na przykład schemat, którego nie da się ograniczyć). Nie są publikowane.</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.noCatalog">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:236,240</note>
+      </notes>
+      <segment>
+        <source> The connector has not reported a tool list yet. </source>
+        <target> Konektor jeszcze nie zgłosił listy narzędzi. </target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.refresh">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:248,250</note>
+      </notes>
+      <segment>
+        <source> Refresh </source>
+        <target> Odśwież </target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.approvals">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:251,253</note>
+      </notes>
+      <segment>
+        <source>Approvals</source>
+        <target>Zatwierdzenia</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.back">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:254,257</note>
+      </notes>
+      <segment>
+        <source>All servers</source>
+        <target>Wszystkie serwery</target>
+      </segment>
+    </unit>
+    <unit id="foreignDetail.refreshHint">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.html:258,263</note>
+      </notes>
+      <segment>
+        <source> Refresh probes the server again and reads the report of the connector. It approves nothing and needs no MFA. The address cannot be changed: remove the server and add it again to use another one. </source>
+        <target> Odświeżenie ponownie sprawdza serwer i czyta raport konektora. Niczego nie zatwierdza i nie wymaga MFA. Adresu nie można zmienić: aby użyć innego, usuń serwer i dodaj go ponownie. </target>
+      </segment>
+    </unit>
+    <unit id="foreignStatus.ok">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:42</note>
+      </notes>
+      <segment>
+        <source>The connector reached the server and completed the TLS handshake.</source>
+        <target>Konektor połączył się z serwerem i dokończył uzgadnianie TLS.</target>
+      </segment>
+    </unit>
+    <unit id="foreignStatus.addressRefused">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:44</note>
+      </notes>
+      <segment>
+        <source>The connector refuses to connect to this address.</source>
+        <target>Konektor odmawia połączenia z tym adresem.</target>
+      </segment>
+    </unit>
+    <unit id="foreignStatus.unreachable">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:46</note>
+      </notes>
+      <segment>
+        <source>The connector could not reach the server.</source>
+        <target>Konektor nie połączył się z serwerem.</target>
+      </segment>
+    </unit>
+    <unit id="foreignStatus.handshake">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:48</note>
+      </notes>
+      <segment>
+        <source>The connector reached the server but could not complete the TLS handshake.</source>
+        <target>Konektor połączył się z serwerem, ale nie dokończył uzgadniania TLS.</target>
+      </segment>
+    </unit>
+    <unit id="foreignStatus.changed">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:50</note>
+      </notes>
+      <segment>
+        <source>The server presents another certificate than the approved one. Calls are refused until you approve the new one on the Approvals screen.</source>
+        <target>Serwer przedstawia inny certyfikat niż zatwierdzony. Wywołania są odrzucane, dopóki nie zatwierdzisz nowego na ekranie Zatwierdzenia.</target>
+      </segment>
+    </unit>
+    <unit id="foreignCatalog.pending">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:57</note>
+      </notes>
+      <segment>
+        <source>The connector is still reading the tools of the server.</source>
+        <target>Konektor wciąż czyta narzędzia serwera.</target>
+      </segment>
+    </unit>
+    <unit id="foreignCatalog.ready">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:59</note>
+      </notes>
+      <segment>
+        <source>The tool list is ready.</source>
+        <target>Lista narzędzi jest gotowa.</target>
+      </segment>
+    </unit>
+    <unit id="foreignCatalog.failed">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server-page.ts:61</note>
+      </notes>
+      <segment>
+        <source>The connector could not build the tool list. It keeps the last good one, if there is one.</source>
+        <target>Konektor nie zbudował listy narzędzi. Zachowuje ostatnią dobrą, jeśli jakąś ma.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.errSystemReserved">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:157</note>
+      </notes>
+      <segment>
+        <source>This identifier is reserved for a component of the platform. Choose another one.</source>
+        <target>Ten identyfikator jest zarezerwowany dla składnika platformy. Wybierz inny.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.errSystem">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:159</note>
+      </notes>
+      <segment>
+        <source>Enter a system identifier: lower-case letters and digits, starting with a letter, 2 to 31 characters (for example wiki).</source>
+        <target>Podaj identyfikator systemu: małe litery i cyfry, zaczynający się od litery, od 2 do 31 znaków (na przykład wiki).</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.errUrl">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:163</note>
+      </notes>
+      <segment>
+        <source>Enter the address of the MCP endpoint: https:// or http://, a host, no user name, no query and no fragment, at most 255 characters.</source>
+        <target>Podaj adres punktu końcowego MCP: https:// lub http://, host, bez nazwy użytkownika, bez zapytania i bez fragmentu, najwyżej 255 znaków.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.errPlain">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:165</note>
+      </notes>
+      <segment>
+        <source>An http address needs the &quot;Allow plain HTTP&quot; option.</source>
+        <target>Adres http wymaga opcji &quot;Zezwól na zwykły HTTP&quot;.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.errMode">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:168</note>
+      </notes>
+      <segment>
+        <source>Choose how the gateway authenticates to this server.</source>
+        <target>Wybierz, jak brama uwierzytelnia się do tego serwera.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.errAcknowledge">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:171</note>
+      </notes>
+      <segment>
+        <source>Confirm that you know that only network isolation protects this server.</source>
+        <target>Potwierdź, że wiesz, iż ten serwer chroni tylko izolacja sieciowa.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.errHeaderName">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:175</note>
+      </notes>
+      <segment>
+        <source>Use Authorization, Api-Key, Private-Token or a name that starts with X- and is not reserved.</source>
+        <target>Użyj Authorization, Api-Key, Private-Token albo nazwy zaczynającej się od X-, która nie jest zarezerwowana.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.errHeaderTemplate">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:178</note>
+      </notes>
+      <segment>
+        <source>The template needs exactly one <ph id="0" equiv="credential" disp="TEMPLATE_CREDENTIAL"/> and at most one <ph id="1" equiv="scheme" disp="TEMPLATE_SCHEME"/>, printable ASCII only, up to 256 characters.</source>
+        <target>Szablon wymaga dokładnie jednego <ph id="0" equiv="credential" disp="TEMPLATE_CREDENTIAL"/> i co najwyżej jednego <ph id="1" equiv="scheme" disp="TEMPLATE_SCHEME"/>, tylko drukowalnego ASCII, do 256 znaków.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.errIncludeEmpty">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:184</note>
+      </notes>
+      <segment>
+        <source>List at least one tool, or publish all tools. An empty list would publish nothing.</source>
+        <target>Wypisz co najmniej jedno narzędzie albo publikuj wszystkie. Pusta lista nie opublikowałaby niczego.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.errIncludeSize">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:186</note>
+      </notes>
+      <segment>
+        <source>At most 200 names, each up to 128 characters.</source>
+        <target>Najwyżej 200 nazw, każda do 128 znaków.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.errIncludeUnique">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:188</note>
+      </notes>
+      <segment>
+        <source>Each tool can be listed once.</source>
+        <target>Każde narzędzie można wymienić raz.</target>
+      </segment>
+    </unit>
+    <unit id="foreignAdd.errPrefix">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:192</note>
+      </notes>
+      <segment>
+        <source>Up to 32 letters, digits, hyphens and underscores.</source>
+        <target>Do 32 liter, cyfr, myślników i podkreślników.</target>
+      </segment>
+    </unit>
+    <unit id="foreignMode.userSecret">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:228</note>
+      </notes>
+      <segment>
+        <source>The user&apos;s own secret (each user stores a token for this system)</source>
+        <target>Własny sekret użytkownika (każdy użytkownik zapisuje token dla tego systemu)</target>
+      </segment>
+    </unit>
+    <unit id="foreignMode.serviceAccount">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:230</note>
+      </notes>
+      <segment>
+        <source>A service account (one credential for everyone)</source>
+        <target>Konto serwisowe (jedno poświadczenie dla wszystkich)</target>
+      </segment>
+    </unit>
+    <unit id="foreignMode.tokenExchange">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:232</note>
+      </notes>
+      <segment>
+        <source>Token exchange (the broker exchanges the user&apos;s token)</source>
+        <target>Wymiana tokenu (broker wymienia token użytkownika)</target>
+      </segment>
+    </unit>
+    <unit id="foreignMode.none">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:234</note>
+      </notes>
+      <segment>
+        <source>No authentication</source>
+        <target>Bez uwierzytelnienia</target>
+      </segment>
+    </unit>
+    <unit id="foreignModeName.userSecret">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:242</note>
+      </notes>
+      <segment>
+        <source>User secret</source>
+        <target>Sekret użytkownika</target>
+      </segment>
+    </unit>
+    <unit id="foreignModeName.serviceAccount">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:244</note>
+      </notes>
+      <segment>
+        <source>Service account</source>
+        <target>Konto serwisowe</target>
+      </segment>
+    </unit>
+    <unit id="foreignModeName.tokenExchange">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:246</note>
+      </notes>
+      <segment>
+        <source>Token exchange</source>
+        <target>Wymiana tokenu</target>
+      </segment>
+    </unit>
+    <unit id="foreignModeName.none">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:248</note>
+      </notes>
+      <segment>
+        <source>None</source>
+        <target>Brak</target>
+      </segment>
+    </unit>
+    <unit id="foreignWarn.serviceAccount">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:257</note>
+      </notes>
+      <segment>
+        <source>One account serves everyone who passes the policies, and the foreign server cannot tell the users apart: its own audit log shows only the account.</source>
+        <target>Jedno konto obsługuje wszystkich, którzy przejdą polityki, a serwer obcy nie odróżni użytkowników: jego własny dziennik zdarzeń pokazuje tylko to konto.</target>
+      </segment>
+    </unit>
+    <unit id="foreignWarn.userSecret">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:259</note>
+      </notes>
+      <segment>
+        <source>Each user connects a secret of their own in the portal before the first call. The connector puts it into the header you name below.</source>
+        <target>Każdy użytkownik podłącza w portalu własny sekret przed pierwszym wywołaniem. Konektor wstawia go do nagłówka, który nazwiesz poniżej.</target>
+      </segment>
+    </unit>
+    <unit id="foreignWarn.tokenExchange">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:261</note>
+      </notes>
+      <segment>
+        <source>The broker exchanges the token of the user for a token of the foreign server. The system has to be set up for it in the broker.</source>
+        <target>Broker wymienia token użytkownika na token serwera obcego. System musi być do tego skonfigurowany w brokerze.</target>
+      </segment>
+    </unit>
+    <unit id="foreignWarn.none">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:268</note>
+      </notes>
+      <segment>
+        <source>Without authentication nothing proves to the foreign server who calls it. Only network isolation protects it: anyone who can reach its address from the connector&apos;s network is served. Use this mode only for a server that is reachable from the connector alone.</source>
+        <target>Bez uwierzytelnienia nic nie dowodzi serwerowi obcemu, kto go wywołuje. Chroni go tylko izolacja sieciowa: obsłużony zostanie każdy, kto dosięgnie jego adresu z sieci konektora. Używaj tego sposobu tylko dla serwera osiągalnego wyłącznie z konektora.</target>
+      </segment>
+    </unit>
+    <unit id="foreignWarn.plainCredential">
+      <notes>
+        <note category="location">src/app/features/admin/foreign-server.ts:271</note>
+      </notes>
+      <segment>
+        <source>With plain HTTP the credential in the header travels in clear text. Use it only inside a network that you trust completely.</source>
+        <target>Przy zwykłym HTTP poświadczenie w nagłówku płynie otwartym tekstem. Używaj tego tylko w sieci, której w pełni ufasz.</target>
+      </segment>
+    </unit>
+    <unit id="adminServers.addForeign">
+      <notes>
+        <note category="location">src/app/features/admin/servers-page.html:29,33</note>
+      </notes>
+      <segment>
+        <source>Add foreign server</source>
+        <target>Dodaj serwer obcy</target>
+      </segment>
+    </unit>
+    <unit id="adminServers.foreign">
+      <notes>
+        <note category="location">src/app/features/admin/servers-page.html:88,89</note>
+      </notes>
+      <segment>
+        <source>Foreign server</source>
+        <target>Serwer obcy</target>
+      </segment>
+    </unit>
+    <unit id="admin.riskHintLine">
+      <notes>
+        <note category="location">src/app/features/admin/tool-diff.html:35,37</note>
+      </notes>
+      <segment>
+        <source>Hint from the annotations and the name: <ph id="0" equiv="INTERPOLATION" disp="{{ riskName(hint) }}"/>. It is only a hint, and approving below it is a lowering. Every classification of a foreign tool needs confirmation of your identity (MFA).</source>
+        <target>Podpowiedź z adnotacji i nazwy: <ph id="0" equiv="INTERPOLATION" disp="{{ riskName(hint) }}"/>. To tylko podpowiedź, a zatwierdzenie poniżej niej jest obniżeniem. Każda klasyfikacja narzędzia obcego wymaga potwierdzenia tożsamości (MFA).</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

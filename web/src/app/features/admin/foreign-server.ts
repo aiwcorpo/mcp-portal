@@ -41,6 +41,10 @@ export const FOREIGN_MODES: readonly ForeignMode[] = [
   'none',
 ];
 
+/** Written as values because a brace in the text of a message cannot be translated. */
+const TEMPLATE_CREDENTIAL = '{credential}';
+const TEMPLATE_SCHEME = '{scheme}';
+
 /** Names the connector may send next to Authorization and the X- names (header-name rule of the contracts). */
 const FOREIGN_EXTRA_HEADERS = ['api-key', 'private-token'];
 const RESERVED_HEADERS = [
@@ -171,7 +175,7 @@ export function foreignErrors(form: ForeignForm): Partial<Record<ForeignErrorKey
       found.headerName = $localize`:@@foreignAdd.errHeaderName:Use Authorization, Api-Key, Private-Token or a name that starts with X- and is not reserved.`;
     }
     if (!headerTemplateValid(form.headerTemplate)) {
-      found.headerTemplate = $localize`:@@foreignAdd.errHeaderTemplate:The template needs exactly one {credential} and at most one {scheme}, printable ASCII only, up to 256 characters.`;
+      found.headerTemplate = $localize`:@@foreignAdd.errHeaderTemplate:The template needs exactly one ${TEMPLATE_CREDENTIAL}:credential: and at most one ${TEMPLATE_SCHEME}:scheme:, printable ASCII only, up to 256 characters.`;
     }
   }
   if (!form.allTools) {

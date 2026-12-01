@@ -1,5 +1,9 @@
 import { ApiFailure, PortalErrorCode } from './api-error';
 
+/** Written as values because a brace in the text of a message cannot be translated. */
+const TEMPLATE_CREDENTIAL = '{credential}';
+const TEMPLATE_SCHEME = '{scheme}';
+
 const MESSAGES: Record<PortalErrorCode, () => string> = {
   unauthenticated: () => $localize`:@@error.unauthenticated:Session expired. Sign in again.`,
   access_denied: () =>
@@ -179,7 +183,7 @@ function serverRejectedMessage(
     case 'header_name_not_allowed':
       return $localize`:@@error.header_name_not_allowed:This header name is not allowed. Use Authorization, Api-Key, Private-Token or a name that starts with X- and is not reserved.`;
     case 'header_template_invalid':
-      return $localize`:@@error.header_template_invalid:The header value template is not valid. It needs exactly one {credential} and at most one {scheme}, only printable ASCII, up to 256 characters.`;
+      return $localize`:@@error.header_template_invalid:The header value template is not valid. It needs exactly one ${TEMPLATE_CREDENTIAL}:credential: and at most one ${TEMPLATE_SCHEME}:scheme:, only printable ASCII, up to 256 characters.`;
     case 'header_required':
       return $localize`:@@error.header_required:This authentication mode needs the name of the header and a value template.`;
     case 'header_not_applicable':
