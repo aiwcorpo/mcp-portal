@@ -418,9 +418,17 @@
         <source>The credential broker did not accept the system settings.</source>
       </segment>
     </unit>
-    <unit id="error.server_exists">
+    <unit id="error.service_account_key_rejected">
       <notes>
         <note category="location">src/app/core/error-messages.ts:59</note>
+      </notes>
+      <segment>
+        <source>The credential broker did not accept the service account key. Nothing was saved.</source>
+      </segment>
+    </unit>
+    <unit id="error.server_exists">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:61</note>
       </notes>
       <segment>
         <source>A server with this identifier already exists.</source>
@@ -428,7 +436,7 @@
     </unit>
     <unit id="error.connection_changed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:61</note>
+        <note category="location">src/app/core/error-messages.ts:63</note>
       </notes>
       <segment>
         <source>The certificate presented by the server changed since you opened the card. Check the new one and approve again.</source>
@@ -436,7 +444,7 @@
     </unit>
     <unit id="error.no_pending_connection">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:63</note>
+        <note category="location">src/app/core/error-messages.ts:65</note>
       </notes>
       <segment>
         <source>No connection of this server is waiting for approval. Refresh the view.</source>
@@ -444,7 +452,7 @@
     </unit>
     <unit id="error.refresh_too_frequent">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:65</note>
+        <note category="location">src/app/core/error-messages.ts:67</note>
       </notes>
       <segment>
         <source>The server was checked a moment ago. Wait a few seconds and try again.</source>
@@ -452,7 +460,7 @@
     </unit>
     <unit id="error.precondition_failed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:67</note>
+        <note category="location">src/app/core/error-messages.ts:69</note>
       </notes>
       <segment>
         <source>Someone changed this in the meantime. Reload the data and make your change again.</source>
@@ -460,7 +468,7 @@
     </unit>
     <unit id="error.precondition_required">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:69</note>
+        <note category="location">src/app/core/error-messages.ts:71</note>
       </notes>
       <segment>
         <source>The data has to be loaded before it can be changed. Reload the page.</source>
@@ -468,7 +476,7 @@
     </unit>
     <unit id="error.flow_invalid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:71</note>
+        <note category="location">src/app/core/error-messages.ts:73</note>
       </notes>
       <segment>
         <source>The connection link expired or was already used. Start again.</source>
@@ -476,7 +484,7 @@
     </unit>
     <unit id="error.provider_error">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:73</note>
+        <note category="location">src/app/core/error-messages.ts:75</note>
       </notes>
       <segment>
         <source>The system did not respond correctly. Try again in a moment.</source>
@@ -484,7 +492,7 @@
     </unit>
     <unit id="error.cancelled">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:74</note>
+        <note category="location">src/app/core/error-messages.ts:76</note>
       </notes>
       <segment>
         <source>Connection cancelled.</source>
@@ -492,7 +500,7 @@
     </unit>
     <unit id="error.risk_lowered">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:84</note>
+        <note category="location">src/app/core/error-messages.ts:86</note>
       </notes>
       <segment>
         <source>The new definition lowers the tool&apos;s risk level, so it will not be approved. Fix the risk in the manifest and redeploy the server.</source>
@@ -500,7 +508,7 @@
     </unit>
     <unit id="error.environment_mismatch">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:86</note>
+        <note category="location">src/app/core/error-messages.ts:88</note>
       </notes>
       <segment>
         <source>The manifest is meant for a different environment and was rejected.</source>
@@ -508,7 +516,7 @@
     </unit>
     <unit id="error.credential_type_mismatch">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:88</note>
+        <note category="location">src/app/core/error-messages.ts:90</note>
       </notes>
       <segment>
         <source>The manifest does not match the credential type configured for the system and was rejected.</source>
@@ -516,7 +524,7 @@
     </unit>
     <unit id="error.classification_inconsistent">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:90</note>
+        <note category="location">src/app/core/error-messages.ts:92</note>
       </notes>
       <segment>
         <source>Risk and action do not match. Read pairs with the read action, write with update or admin, delete with delete or admin.</source>
@@ -524,7 +532,7 @@
     </unit>
     <unit id="error.classification_required">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:92</note>
+        <note category="location">src/app/core/error-messages.ts:94</note>
       </notes>
       <segment>
         <source>This tool comes from an adapter and needs classification: choose a risk and an action.</source>
@@ -532,7 +540,7 @@
     </unit>
     <unit id="error.classification_not_allowed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:94</note>
+        <note category="location">src/app/core/error-messages.ts:96</note>
       </notes>
       <segment>
         <source>The gateway does not accept this classification. The adapter is read-only: its tool can only be approved as Read (read), and definitions from other sources are not classified.</source>
@@ -540,7 +548,7 @@
     </unit>
     <unit id="error.adapter_mode_mismatch">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:96</note>
+        <note category="location">src/app/core/error-messages.ts:98</note>
       </notes>
       <segment>
         <source>The server mode in the gateway does not match the manifest source. Check the adapter configuration.</source>
@@ -548,7 +556,7 @@
     </unit>
     <unit id="error.manifest_invalid_environment">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:105</note>
+        <note category="location">src/app/core/error-messages.ts:107</note>
       </notes>
       <segment>
         <source>The manifest of the server is meant for a different environment and was rejected.</source>
@@ -556,7 +564,7 @@
     </unit>
     <unit id="error.manifest_invalid_credential">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:107</note>
+        <note category="location">src/app/core/error-messages.ts:109</note>
       </notes>
       <segment>
         <source>The manifest does not match the credential type of the system and was rejected.</source>
@@ -564,7 +572,7 @@
     </unit>
     <unit id="error.manifest_invalid_policies">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:109</note>
+        <note category="location">src/app/core/error-messages.ts:111</note>
       </notes>
       <segment>
         <source>The policies in the manifest of the server are not valid.</source>
@@ -572,7 +580,7 @@
     </unit>
     <unit id="error.manifest_invalid_types">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:111</note>
+        <note category="location">src/app/core/error-messages.ts:113</note>
       </notes>
       <segment>
         <source>The resource type declarations in the manifest of the server are not valid.</source>
@@ -580,7 +588,7 @@
     </unit>
     <unit id="error.manifest_invalid_adapter">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:113</note>
+        <note category="location">src/app/core/error-messages.ts:115</note>
       </notes>
       <segment>
         <source>The manifest source differs from the one the server was added with.</source>
@@ -588,7 +596,7 @@
     </unit>
     <unit id="error.manifest_invalid_foreign">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:115</note>
+        <note category="location">src/app/core/error-messages.ts:117</note>
       </notes>
       <segment>
         <source>The connector presented a manifest that does not match this foreign server (another system or another kind of source).</source>
@@ -596,7 +604,7 @@
     </unit>
     <unit id="error.manifest_invalid_adapter_foreign">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:117</note>
+        <note category="location">src/app/core/error-messages.ts:119</note>
       </notes>
       <segment>
         <source>This address serves a foreign MCP server through an adapter. Add it as a foreign server instead.</source>
@@ -604,7 +612,7 @@
     </unit>
     <unit id="error.manifest_invalid_primitives">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:121</note>
+        <note category="location">src/app/core/error-messages.ts:123</note>
       </notes>
       <segment>
         <source>The prompts, resources or resource templates in the manifest are not valid.</source>
@@ -612,7 +620,7 @@
     </unit>
     <unit id="error.manifest_invalid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:123</note>
+        <note category="location">src/app/core/error-messages.ts:125</note>
       </notes>
       <segment>
         <source>The manifest of the server failed the checks of the gateway.</source>
@@ -620,7 +628,7 @@
     </unit>
     <unit id="error.address_refused">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:134</note>
+        <note category="location">src/app/core/error-messages.ts:136</note>
       </notes>
       <segment>
         <source>The gateway does not connect to this address: it resolves to a loopback, link-local, unspecified or multicast address.</source>
@@ -628,7 +636,7 @@
     </unit>
     <unit id="error.plain_http_not_allowed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:136</note>
+        <note category="location">src/app/core/error-messages.ts:138</note>
       </notes>
       <segment>
         <source>An http address needs the &quot;Allow plain HTTP&quot; option.</source>
@@ -636,7 +644,7 @@
     </unit>
     <unit id="error.tls_handshake_failed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:138</note>
+        <note category="location">src/app/core/error-messages.ts:140</note>
       </notes>
       <segment>
         <source>The gateway could not complete a TLS handshake with this address. Check the host, the port and that the server speaks HTTPS.</source>
@@ -644,7 +652,7 @@
     </unit>
     <unit id="error.manifest_unreachable">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:140</note>
+        <note category="location">src/app/core/error-messages.ts:142</note>
       </notes>
       <segment>
         <source>The gateway reached the server but could not read its manifest at /.well-known/mcp-manifest. Check that the server runs the current starter and trusts the gateway keys.</source>
@@ -652,7 +660,7 @@
     </unit>
     <unit id="error.namespace_conflict">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:144</note>
+        <note category="location">src/app/core/error-messages.ts:146</note>
       </notes>
       <segment>
         <source>Another server already owns the policy namespace of this server.</source>
@@ -660,7 +668,7 @@
     </unit>
     <unit id="error.tls_mode_not_allowed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:146</note>
+        <note category="location">src/app/core/error-messages.ts:148</note>
       </notes>
       <segment>
         <source>The certificate does not allow this trust mode. Choose pinned, or fix the certificate for the host.</source>
@@ -668,7 +676,7 @@
     </unit>
     <unit id="error.system_mismatch">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:148</note>
+        <note category="location">src/app/core/error-messages.ts:150</note>
       </notes>
       <segment>
         <source>The server claims another system than the one you entered, so it was not added. Check the address, or clear the System field.</source>
@@ -676,7 +684,7 @@
     </unit>
     <unit id="error.system_reserved">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:150</note>
+        <note category="location">src/app/core/error-messages.ts:152</note>
       </notes>
       <segment>
         <source>This system identifier is reserved for a component of the platform.</source>
@@ -684,7 +692,7 @@
     </unit>
     <unit id="error.credential_types_mixed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:152</note>
+        <note category="location">src/app/core/error-messages.ts:154</note>
       </notes>
       <segment>
         <source>A service account cannot be combined with a user credential type.</source>
@@ -692,7 +700,7 @@
     </unit>
     <unit id="error.credential_type_not_accepted">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:154</note>
+        <note category="location">src/app/core/error-messages.ts:156</note>
       </notes>
       <segment>
         <source>The credential type in use has to be one of the accepted types.</source>
@@ -700,7 +708,7 @@
     </unit>
     <unit id="error.internal_url_path_invalid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:156</note>
+        <note category="location">src/app/core/error-messages.ts:158</note>
       </notes>
       <segment>
         <source>The address has a path that the gateway cannot use.</source>
@@ -708,7 +716,7 @@
     </unit>
     <unit id="error.connector_not_configured">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:158</note>
+        <note category="location">src/app/core/error-messages.ts:160</note>
       </notes>
       <segment>
         <source>The gateway has no connector configured, so it cannot serve a foreign server. Ask the platform administrators to set the connector address.</source>
@@ -716,7 +724,7 @@
     </unit>
     <unit id="error.foreign_unreachable">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:162</note>
+        <note category="location">src/app/core/error-messages.ts:164</note>
       </notes>
       <segment>
         <source>The connector could not reach the foreign server at this address. Nothing was added. Check the host, the port and the firewall between the connector and the server.</source>
@@ -724,7 +732,7 @@
     </unit>
     <unit id="error.foreign_tls_handshake_failed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:164</note>
+        <note category="location">src/app/core/error-messages.ts:166</note>
       </notes>
       <segment>
         <source>The connector could not complete a TLS handshake with the foreign server. Nothing was added. Check that the server speaks HTTPS on this port and that its certificate is issued by a CA the connector trusts.</source>
@@ -732,7 +740,7 @@
     </unit>
     <unit id="error.foreign_address_refused">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:166</note>
+        <note category="location">src/app/core/error-messages.ts:168</note>
       </notes>
       <segment>
         <source>The connector refuses to connect to this address (a loopback, link-local or otherwise forbidden range). Nothing was added.</source>
@@ -740,7 +748,7 @@
     </unit>
     <unit id="error.foreign_catalog_pending">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:168</note>
+        <note category="location">src/app/core/error-messages.ts:170</note>
       </notes>
       <segment>
         <source>The connector is still reading the tools of the foreign server. Open the server in a moment and refresh it.</source>
@@ -748,7 +756,7 @@
     </unit>
     <unit id="error.connector_policy_mismatch">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:170</note>
+        <note category="location">src/app/core/error-messages.ts:172</note>
       </notes>
       <segment>
         <source>The connector and the gateway disagree about the authority of the policies. The platform administrators have to align their configuration.</source>
@@ -756,7 +764,7 @@
     </unit>
     <unit id="error.foreign_server_managed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:172</note>
+        <note category="location">src/app/core/error-messages.ts:174</note>
       </notes>
       <segment>
         <source>This is a foreign server. Change it on its own screen, not in the list of servers.</source>
@@ -764,7 +772,7 @@
     </unit>
     <unit id="error.discovery_secret">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:176</note>
+        <note category="location">src/app/core/error-messages.ts:178</note>
       </notes>
       <segment>
         <source>The secret for listing the tools of the foreign server is missing, invalid or not bound to this server.</source>
@@ -772,7 +780,7 @@
     </unit>
     <unit id="error.variable_pattern_refused">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:178</note>
+        <note category="location">src/app/core/error-messages.ts:180</note>
       </notes>
       <segment>
         <source>A pattern of a resource variable could match a path that leaves its place (for example &quot;..&quot;) and was refused.</source>
@@ -780,7 +788,7 @@
     </unit>
     <unit id="error.credential_mode_not_configured">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:180</note>
+        <note category="location">src/app/core/error-messages.ts:182</note>
       </notes>
       <segment>
         <source>The credential broker does not offer this authentication mode for this system. Choose another mode, or ask the platform administrators to configure the system first.</source>
@@ -788,7 +796,7 @@
     </unit>
     <unit id="error.header_name_not_allowed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:182</note>
+        <note category="location">src/app/core/error-messages.ts:184</note>
       </notes>
       <segment>
         <source>This header name is not allowed. Use Authorization, Api-Key, Private-Token or a name that starts with X- and is not reserved.</source>
@@ -796,7 +804,7 @@
     </unit>
     <unit id="error.header_template_invalid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:184</note>
+        <note category="location">src/app/core/error-messages.ts:186</note>
       </notes>
       <segment>
         <source>The header value template is not valid. It needs exactly one <ph id="0" equiv="credential" disp="TEMPLATE_CREDENTIAL"/> and at most one <ph id="1" equiv="scheme" disp="TEMPLATE_SCHEME"/>, only printable ASCII, up to 256 characters.</source>
@@ -804,7 +812,7 @@
     </unit>
     <unit id="error.header_required">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:186</note>
+        <note category="location">src/app/core/error-messages.ts:188</note>
       </notes>
       <segment>
         <source>This authentication mode needs the name of the header and a value template.</source>
@@ -812,7 +820,7 @@
     </unit>
     <unit id="error.header_not_applicable">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:188</note>
+        <note category="location">src/app/core/error-messages.ts:190</note>
       </notes>
       <segment>
         <source>Without authentication there is no header to send. Remove the header settings.</source>
@@ -820,7 +828,7 @@
     </unit>
     <unit id="error.none_not_acknowledged">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:190</note>
+        <note category="location">src/app/core/error-messages.ts:192</note>
       </notes>
       <segment>
         <source>Without authentication the server is protected only by network isolation. Confirm that you know it.</source>
@@ -828,7 +836,7 @@
     </unit>
     <unit id="error.adopt_not_applicable">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:192</note>
+        <note category="location">src/app/core/error-messages.ts:194</note>
       </notes>
       <segment>
         <source>Only an existing adapter server can be taken over as a foreign server.</source>
@@ -836,7 +844,7 @@
     </unit>
     <unit id="error.config_limits_over_budget">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:202</note>
+        <note category="location">src/app/core/error-messages.ts:204</note>
       </notes>
       <segment>
         <source>The connector refused the limits: concurrent calls times the response size is over what it can hold in memory. Lower one of them. Nothing was added.</source>
@@ -844,7 +852,7 @@
     </unit>
     <unit id="error.config_schema_invalid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:204</note>
+        <note category="location">src/app/core/error-messages.ts:206</note>
       </notes>
       <segment>
         <source>The connector refused the settings as not valid. Nothing was added.</source>
@@ -852,7 +860,7 @@
     </unit>
     <unit id="error.config_pattern">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:207</note>
+        <note category="location">src/app/core/error-messages.ts:209</note>
       </notes>
       <segment>
         <source>The connector refused a resource pattern that could leave its place or change the host of the address. Nothing was added.</source>
@@ -860,7 +868,7 @@
     </unit>
     <unit id="error.config_identity">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:210</note>
+        <note category="location">src/app/core/error-messages.ts:212</note>
       </notes>
       <segment>
         <source>The connector expected another system or server identifier. Nothing was added.</source>
@@ -868,7 +876,7 @@
     </unit>
     <unit id="error.config_revision">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:212</note>
+        <note category="location">src/app/core/error-messages.ts:214</note>
       </notes>
       <segment>
         <source>The connector and the gateway disagree about the revision of the settings. Try again.</source>
@@ -876,7 +884,7 @@
     </unit>
     <unit id="error.config_rejected">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:214</note>
+        <note category="location">src/app/core/error-messages.ts:216</note>
       </notes>
       <segment>
         <source>The connector refused the settings of the foreign server. Nothing was added.</source>
@@ -884,7 +892,7 @@
     </unit>
     <unit id="error.unknown_resource_type">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:221</note>
+        <note category="location">src/app/core/error-messages.ts:223</note>
       </notes>
       <segment>
         <source>No registered server declares the resource type of one of the scopes. Nothing was saved.</source>
@@ -892,7 +900,7 @@
     </unit>
     <unit id="error.scope_not_grantable">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:223</note>
+        <note category="location">src/app/core/error-messages.ts:225</note>
       </notes>
       <segment>
         <source>The server declares no scope pattern for the type of one of the scopes, so it cannot be granted. Nothing was saved.</source>
@@ -900,7 +908,7 @@
     </unit>
     <unit id="error.scope_invalid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:225</note>
+        <note category="location">src/app/core/error-messages.ts:227</note>
       </notes>
       <segment>
         <source>The part after the slash does not match the scope pattern of its type. Nothing was saved.</source>
@@ -908,7 +916,7 @@
     </unit>
     <unit id="error.group_duplicate">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:227</note>
+        <note category="location">src/app/core/error-messages.ts:229</note>
       </notes>
       <segment>
         <source>A group appears twice. Nothing was saved.</source>
@@ -916,7 +924,7 @@
     </unit>
     <unit id="error.not_forbid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:236</note>
+        <note category="location">src/app/core/error-messages.ts:238</note>
       </notes>
       <segment>
         <source>An override can only forbid. Use a forbid policy.</source>
@@ -924,7 +932,7 @@
     </unit>
     <unit id="error.not_one_policy">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:238</note>
+        <note category="location">src/app/core/error-messages.ts:240</note>
       </notes>
       <segment>
         <source>The text has to hold exactly one policy.</source>
@@ -932,7 +940,7 @@
     </unit>
     <unit id="error.id_invalid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:240</note>
+        <note category="location">src/app/core/error-messages.ts:242</note>
       </notes>
       <segment>
         <source>The identifier has to look like override- followed by a name.</source>
@@ -940,7 +948,7 @@
     </unit>
     <unit id="error.target_mismatch">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:242</note>
+        <note category="location">src/app/core/error-messages.ts:244</note>
       </notes>
       <segment>
         <source>The policy does not fit the target: for the gateway it has to decide the call action on a tool, for a server it must not mention the tool or the call action.</source>
@@ -948,7 +956,7 @@
     </unit>
     <unit id="error.invalid_policy">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:244</note>
+        <note category="location">src/app/core/error-messages.ts:246</note>
       </notes>
       <segment>
         <source>The policy does not parse or does not validate against the schema of its target.</source>
@@ -956,7 +964,7 @@
     </unit>
     <unit id="error.id_mismatch">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:246</note>
+        <note category="location">src/app/core/error-messages.ts:248</note>
       </notes>
       <segment>
         <source>The @id annotation in the text has to equal the identifier of the override.</source>
@@ -964,7 +972,7 @@
     </unit>
     <unit id="error.target_unknown">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:248</note>
+        <note category="location">src/app/core/error-messages.ts:250</note>
       </notes>
       <segment>
         <source>There is no server with this identifier in the registry.</source>
@@ -972,7 +980,7 @@
     </unit>
     <unit id="error.client_secret_required">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:257</note>
+        <note category="location">src/app/core/error-messages.ts:259</note>
       </notes>
       <segment>
         <source>The client secret has to be entered again when the base address, the authorization or token address or the client identifier changes.</source>
@@ -980,7 +988,7 @@
     </unit>
     <unit id="error.token_url_not_settable">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:259</note>
+        <note category="location">src/app/core/error-messages.ts:261</note>
       </notes>
       <segment>
         <source>A token exchange system takes no token address: the broker uses the one of its identity provider.</source>
@@ -988,7 +996,7 @@
     </unit>
     <unit id="error.credential_type_not_supported_by_adapter">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:261</note>
+        <note category="location">src/app/core/error-messages.ts:263</note>
       </notes>
       <segment>
         <source>A generic REST system takes user secrets or a service account, not both, and no OAuth.</source>
@@ -996,7 +1004,7 @@
     </unit>
     <unit id="error.audience_not_allowed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:263</note>
+        <note category="location">src/app/core/error-messages.ts:265</note>
       </notes>
       <segment>
         <source>This audience is not on the list of audiences that the operator allowed in the broker configuration.</source>
@@ -1004,7 +1012,7 @@
     </unit>
     <unit id="error.product_required">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:265</note>
+        <note category="location">src/app/core/error-messages.ts:267</note>
       </notes>
       <segment>
         <source>This adapter needs the product (Jira or Confluence).</source>
@@ -1012,7 +1020,7 @@
     </unit>
     <unit id="error.exchange_audience_required">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:267</note>
+        <note category="location">src/app/core/error-messages.ts:269</note>
       </notes>
       <segment>
         <source>A token exchange system needs the audience of the token.</source>
@@ -1020,7 +1028,7 @@
     </unit>
     <unit id="error.system_reserved_system">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:269</note>
+        <note category="location">src/app/core/error-messages.ts:271</note>
       </notes>
       <segment>
         <source>This system identifier is reserved for a component of the platform.</source>
@@ -1028,7 +1036,7 @@
     </unit>
     <unit id="error.default_type_not_supported">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:271</note>
+        <note category="location">src/app/core/error-messages.ts:273</note>
       </notes>
       <segment>
         <source>The default credential type has to be one of the supported types.</source>
@@ -1036,7 +1044,7 @@
     </unit>
     <unit id="error.credential_types_mixed_system">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:273</note>
+        <note category="location">src/app/core/error-messages.ts:275</note>
       </notes>
       <segment>
         <source>A service account cannot be combined with a user credential type.</source>
@@ -1044,15 +1052,47 @@
     </unit>
     <unit id="error.oauth_required">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:275</note>
+        <note category="location">src/app/core/error-messages.ts:277</note>
       </notes>
       <segment>
         <source>OAuth needs the client settings: identifier, secret and the authorization and token addresses.</source>
       </segment>
     </unit>
+    <unit id="error.system_not_service_account">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:286</note>
+      </notes>
+      <segment>
+        <source>This system does not take a service account. Add the credential type service account to it first.</source>
+      </segment>
+    </unit>
+    <unit id="error.basic_scheme_required">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:288</note>
+      </notes>
+      <segment>
+        <source>A login and password can only be saved for a system in the Basic scheme. Enter the key as a single value instead.</source>
+      </segment>
+    </unit>
+    <unit id="error.value_not_basic_credential">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:290</note>
+      </notes>
+      <segment>
+        <source>A value for a system in the Basic scheme has to be the base64 of login:password. Enter the login and the password instead.</source>
+      </segment>
+    </unit>
+    <unit id="error.expires_at_in_past">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:292</note>
+      </notes>
+      <segment>
+        <source>The expiry has to be in the future.</source>
+      </segment>
+    </unit>
     <unit id="error.invalid_filter">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:298</note>
+        <note category="location">src/app/core/error-messages.ts:318</note>
       </notes>
       <segment>
         <source>This filter cannot be saved in the address. Change the selection.</source>
@@ -1060,7 +1100,7 @@
     </unit>
     <unit id="error.rate_limited_retry">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:301</note>
+        <note category="location">src/app/core/error-messages.ts:321</note>
       </notes>
       <segment>
         <source>Too many requests. Try again in <ph id="0" equiv="seconds" disp="failure.retryAfterSeconds"/> s.</source>
@@ -1151,7 +1191,7 @@
         <note category="location">src/app/features/admin/admin-page.html:6,9</note>
       </notes>
       <segment>
-        <source>The approval made these scope mapping entries invalid, and evaluation ignores them until you correct the mapping:</source>
+        <source>The approval removed these scope mapping entries, because the approved declarations no longer accept them:</source>
       </segment>
     </unit>
     <unit id="admin.lead">
@@ -2055,7 +2095,7 @@
     </unit>
     <unit id="admin.diff.entryName">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:125</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:149</note>
       </notes>
       <segment>
         <source>entry: <ph id="0" equiv="name" disp="quoted(entry.name)"/></source>
@@ -2063,7 +2103,7 @@
     </unit>
     <unit id="admin.diff.defName">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:126</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:150</note>
       </notes>
       <segment>
         <source>name: <ph id="0" equiv="name" disp="quoted(entry.definition.name)"/></source>
@@ -2071,7 +2111,7 @@
     </unit>
     <unit id="admin.diff.title">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:127</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:151</note>
       </notes>
       <segment>
         <source>title: <ph id="0" equiv="title" disp="quoted(entry.definition.title)"/></source>
@@ -2079,7 +2119,7 @@
     </unit>
     <unit id="admin.diff.description">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:128</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:152</note>
       </notes>
       <segment>
         <source>description: <ph id="0" equiv="description" disp="quoted(entry.definition.description)"/></source>
@@ -2087,7 +2127,7 @@
     </unit>
     <unit id="admin.diff.risk">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:131</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:155</note>
       </notes>
       <segment>
         <source>risk: <ph id="0" equiv="label" disp="riskLabel(entry.risk)"/> (<ph id="1" equiv="risk" disp="quoted(entry.risk)"/>)</source>
@@ -2095,7 +2135,7 @@
     </unit>
     <unit id="admin.diff.action">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:132</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:156</note>
       </notes>
       <segment>
         <source>action: <ph id="0" equiv="action" disp="quoted(entry.action)"/></source>
@@ -2103,7 +2143,7 @@
     </unit>
     <unit id="admin.diff.unclassified">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:134</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:158</note>
       </notes>
       <segment>
         <source>risk and action: to be assigned by an administrator</source>
@@ -2111,7 +2151,7 @@
     </unit>
     <unit id="admin.diff.additionalGroup">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:137</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:161</note>
       </notes>
       <segment>
         <source>additional group: <ph id="0" equiv="group" disp="quoted(entry.additionalGroup)"/></source>
@@ -2119,7 +2159,7 @@
     </unit>
     <unit id="admin.diff.resource">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:142</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:166</note>
       </notes>
       <segment>
         <source>resource: argument <ph id="0" equiv="argument" disp="quoted(ref.argument)"/> (<ph id="1" equiv="type" disp="quoted(ref.type)"/>)</source>
@@ -2127,7 +2167,7 @@
     </unit>
     <unit id="admin.diff.schema">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:147</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:171</note>
       </notes>
       <segment>
         <source>schema.<ph id="0" equiv="line" disp="line"/></source>
@@ -2135,7 +2175,7 @@
     </unit>
     <unit id="admin.diff.outputSchema">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:152</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:176</note>
       </notes>
       <segment>
         <source>output schema.<ph id="0" equiv="line" disp="line"/></source>
@@ -2143,7 +2183,7 @@
     </unit>
     <unit id="admin.diff.annotations">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:159</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:183</note>
       </notes>
       <segment>
         <source>hints.<ph id="0" equiv="line" disp="line"/></source>
@@ -2151,7 +2191,7 @@
     </unit>
     <unit id="admin.riskRaised">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:243</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:274</note>
       </notes>
       <segment>
         <source>Risk goes up: <ph id="0" equiv="from" disp="from"/> to <ph id="1" equiv="to" disp="to"/>.</source>
@@ -2159,7 +2199,7 @@
     </unit>
     <unit id="admin.riskLowered">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:244</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:275</note>
       </notes>
       <segment>
         <source>Risk goes down: <ph id="0" equiv="from" disp="from"/> to <ph id="1" equiv="to" disp="to"/>. The gateway does not approve risk lowering.</source>
@@ -3799,15 +3839,15 @@
     </unit>
     <unit id="policies.truncated">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:52,55</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:52,54</note>
       </notes>
       <segment>
-        <source> A very long text is cut in this view, and the hash covers all of it. </source>
+        <source> A very long text is cut in this view, so it cannot be approved here: the hash covers all of it. </source>
       </segment>
     </unit>
     <unit id="policies.typesTitle">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:56,57</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:57,58</note>
       </notes>
       <segment>
         <source>Resource types</source>
@@ -3815,7 +3855,7 @@
     </unit>
     <unit id="policies.typesSame">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:58,60</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:59,61</note>
       </notes>
       <segment>
         <source>The declarations did not change.</source>
@@ -3823,7 +3863,7 @@
     </unit>
     <unit id="policies.beforeNone">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:64,65</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:65,66</note>
       </notes>
       <segment>
         <source>Before (none)</source>
@@ -3831,7 +3871,7 @@
     </unit>
     <unit id="policies.typesBefore">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:66,68</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:67,69</note>
       </notes>
       <segment>
         <source>Approved</source>
@@ -3839,7 +3879,7 @@
     </unit>
     <unit id="policies.removedLine">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:73,74</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:74,75</note>
       </notes>
       <segment>
         <source>Removed: </source>
@@ -3847,7 +3887,7 @@
     </unit>
     <unit id="policies.nothingBefore">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:74,75</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:75,76</note>
       </notes>
       <segment>
         <source>Nothing approved.</source>
@@ -3855,7 +3895,7 @@
     </unit>
     <unit id="policies.after">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:79,80</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:80,81</note>
       </notes>
       <segment>
         <source>Pending (<ph id="0" equiv="INTERPOLATION" disp="{{ v.value.pendingVersion | safeText }}"/>)</source>
@@ -3863,7 +3903,7 @@
     </unit>
     <unit id="policies.addedLine">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:86,87</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:87,88</note>
       </notes>
       <segment>
         <source>Added: </source>
@@ -3871,7 +3911,7 @@
     </unit>
     <unit id="policies.noTypes">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:87,88</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:88,89</note>
       </notes>
       <segment>
         <source>No declarations.</source>
@@ -3879,7 +3919,7 @@
     </unit>
     <unit id="policies.policiesTitle">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:91,92</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:92,93</note>
       </notes>
       <segment>
         <source>Policies and schema</source>
@@ -3887,7 +3927,7 @@
     </unit>
     <unit id="policies.policiesSame">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:93,95</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:94,96</note>
       </notes>
       <segment>
         <source>The policies did not change.</source>
@@ -3895,7 +3935,7 @@
     </unit>
     <unit id="policies.beforeNone2">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:99,100</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:100,101</note>
       </notes>
       <segment>
         <source>Before (none)</source>
@@ -3903,7 +3943,7 @@
     </unit>
     <unit id="policies.polBefore">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:101,103</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:102,104</note>
       </notes>
       <segment>
         <source>Approved</source>
@@ -3911,7 +3951,7 @@
     </unit>
     <unit id="policies.removedLine2">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:108,109</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:109,110</note>
       </notes>
       <segment>
         <source>Removed: </source>
@@ -3919,7 +3959,7 @@
     </unit>
     <unit id="policies.nothingBefore2">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:109,110</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:110,111</note>
       </notes>
       <segment>
         <source>Nothing approved.</source>
@@ -3927,7 +3967,7 @@
     </unit>
     <unit id="policies.after2">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:114,115</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:115,116</note>
       </notes>
       <segment>
         <source>Pending (<ph id="0" equiv="INTERPOLATION" disp="{{ v.value.pendingVersion | safeText }}"/>)</source>
@@ -3935,7 +3975,7 @@
     </unit>
     <unit id="policies.addedLine2">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:121,122</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:122,123</note>
       </notes>
       <segment>
         <source>Added: </source>
@@ -3943,7 +3983,7 @@
     </unit>
     <unit id="policies.approve">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:128,129</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:134,135</note>
       </notes>
       <segment>
         <source>Approve policies</source>
@@ -3951,7 +3991,7 @@
     </unit>
     <unit id="policies.approveHint">
       <notes>
-        <note category="location">src/app/features/admin/policy-diff-view.html:132,135</note>
+        <note category="location">src/app/features/admin/policy-diff-view.html:138,141</note>
       </notes>
       <segment>
         <source> Not approving breaks nothing that works today: the tools of the server stay blocked. Needs a fresh MFA. </source>
@@ -4967,9 +5007,33 @@
         <source>default</source>
       </segment>
     </unit>
+    <unit id="adminSystems.keyReplace">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:91,92</note>
+      </notes>
+      <segment>
+        <source>Replace key</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keySet">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:93,94</note>
+      </notes>
+      <segment>
+        <source>Set key</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyDelete">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:105,106</note>
+      </notes>
+      <segment>
+        <source>Delete key</source>
+      </segment>
+    </unit>
     <unit id="adminSystems.edit">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:89,90</note>
+        <note category="location">src/app/features/admin/systems-page.html:120,121</note>
       </notes>
       <segment>
         <source>Edit</source>
@@ -4977,7 +5041,7 @@
     </unit>
     <unit id="adminSystems.remove">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:99,100</note>
+        <note category="location">src/app/features/admin/systems-page.html:130,131</note>
       </notes>
       <segment>
         <source>Remove</source>
@@ -4985,7 +5049,7 @@
     </unit>
     <unit id="adminSystems.none">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:108,111</note>
+        <note category="location">src/app/features/admin/systems-page.html:139,142</note>
       </notes>
       <segment>
         <source>The broker has no systems.</source>
@@ -4993,7 +5057,7 @@
     </unit>
     <unit id="adminSystems.formAdd">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:117,119</note>
+        <note category="location">src/app/features/admin/systems-page.html:148,150</note>
       </notes>
       <segment>
         <source>Add system</source>
@@ -5001,7 +5065,7 @@
     </unit>
     <unit id="adminSystems.formEdit">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:119,121</note>
+        <note category="location">src/app/features/admin/systems-page.html:150,152</note>
       </notes>
       <segment>
         <source>Edit system</source>
@@ -5009,15 +5073,23 @@
     </unit>
     <unit id="adminSystems.invalidates">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:125,128</note>
+        <note category="location">src/app/features/admin/systems-page.html:156,159</note>
       </notes>
       <segment>
         <source>Saving deletes the connections of all users to this system, and they must connect again. Changed now:</source>
       </segment>
     </unit>
+    <unit id="adminSystems.keyDropped">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:165,167</note>
+      </notes>
+      <segment>
+        <source>Without the credential type service account the broker removes the service account key of this system when you save. Setting the type again later needs a new key.</source>
+      </segment>
+    </unit>
     <unit id="adminSystems.id">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:133,134</note>
+        <note category="location">src/app/features/admin/systems-page.html:173,174</note>
       </notes>
       <segment>
         <source>System identifier</source>
@@ -5025,7 +5097,7 @@
     </unit>
     <unit id="adminSystems.displayName">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:154,156</note>
+        <note category="location">src/app/features/admin/systems-page.html:194,196</note>
       </notes>
       <segment>
         <source>Display name (optional)</source>
@@ -5033,7 +5105,7 @@
     </unit>
     <unit id="adminSystems.adapter">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:169,171</note>
+        <note category="location">src/app/features/admin/systems-page.html:209,211</note>
       </notes>
       <segment>
         <source>Adapter</source>
@@ -5041,7 +5113,7 @@
     </unit>
     <unit id="adminSystems.base">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:182,184</note>
+        <note category="location">src/app/features/admin/systems-page.html:222,224</note>
       </notes>
       <segment>
         <source>Base address</source>
@@ -5049,7 +5121,7 @@
     </unit>
     <unit id="adminSystems.product">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:198,200</note>
+        <note category="location">src/app/features/admin/systems-page.html:238,240</note>
       </notes>
       <segment>
         <source>Product</source>
@@ -5057,7 +5129,7 @@
     </unit>
     <unit id="adminSystems.productPlaceholder">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:206,207</note>
+        <note category="location">src/app/features/admin/systems-page.html:246,247</note>
       </notes>
       <segment>
         <source>Choose a product</source>
@@ -5065,7 +5137,7 @@
     </unit>
     <unit id="adminSystems.genericTypes">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:217,218</note>
+        <note category="location">src/app/features/admin/systems-page.html:257,258</note>
       </notes>
       <segment>
         <source>Credential type of this system</source>
@@ -5073,7 +5145,7 @@
     </unit>
     <unit id="adminSystems.genericHint">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:232,234</note>
+        <note category="location">src/app/features/admin/systems-page.html:272,274</note>
       </notes>
       <segment>
         <source> A generic REST system takes either the tokens of its users or one service account, not both, and no OAuth. </source>
@@ -5081,7 +5153,7 @@
     </unit>
     <unit id="adminSystems.whoamiPath">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:239,241</note>
+        <note category="location">src/app/features/admin/systems-page.html:279,281</note>
       </notes>
       <segment>
         <source>Check path (optional)</source>
@@ -5089,7 +5161,7 @@
     </unit>
     <unit id="adminSystems.whoamiField">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:257,259</note>
+        <note category="location">src/app/features/admin/systems-page.html:297,299</note>
       </notes>
       <segment>
         <source>User name field of the answer</source>
@@ -5097,7 +5169,7 @@
     </unit>
     <unit id="adminSystems.whoamiHint">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:274,276</note>
+        <note category="location">src/app/features/admin/systems-page.html:314,316</note>
       </notes>
       <segment>
         <source> The broker calls this path on the base address with the token a user enters and reads the user name from the answer. Without it the token is stored without a check, and the connection shows no account. </source>
@@ -5105,7 +5177,7 @@
     </unit>
     <unit id="adminSystems.types">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:281,282</note>
+        <note category="location">src/app/features/admin/systems-page.html:321,322</note>
       </notes>
       <segment>
         <source>Supported credential types</source>
@@ -5113,7 +5185,7 @@
     </unit>
     <unit id="adminSystems.defaultType">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:301,303</note>
+        <note category="location">src/app/features/admin/systems-page.html:341,343</note>
       </notes>
       <segment>
         <source>Default type</source>
@@ -5121,7 +5193,7 @@
     </unit>
     <unit id="adminSystems.secretScheme">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:319,322</note>
+        <note category="location">src/app/features/admin/systems-page.html:359,362</note>
       </notes>
       <segment>
         <source>Scheme of the secret handed to the gateway</source>
@@ -5129,7 +5201,7 @@
     </unit>
     <unit id="adminSystems.userScheme">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:335,337</note>
+        <note category="location">src/app/features/admin/systems-page.html:375,377</note>
       </notes>
       <segment>
         <source>Scheme of the user&apos;s token</source>
@@ -5137,7 +5209,7 @@
     </unit>
     <unit id="adminSystems.userSchemeDefault">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:343,344</note>
+        <note category="location">src/app/features/admin/systems-page.html:383,384</note>
       </notes>
       <segment>
         <source>As the scheme above</source>
@@ -5145,7 +5217,7 @@
     </unit>
     <unit id="adminSystems.userSchemeHint">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:349,351</note>
+        <note category="location">src/app/features/admin/systems-page.html:389,391</note>
       </notes>
       <segment>
         <source> Basic makes the connection form ask for a login next to the token. </source>
@@ -5153,7 +5225,7 @@
     </unit>
     <unit id="adminSystems.audience">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:356,358</note>
+        <note category="location">src/app/features/admin/systems-page.html:396,398</note>
       </notes>
       <segment>
         <source>Audience of the exchanged token</source>
@@ -5161,7 +5233,7 @@
     </unit>
     <unit id="adminSystems.revoke">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:373,375</note>
+        <note category="location">src/app/features/admin/systems-page.html:413,415</note>
       </notes>
       <segment>
         <source>Revoke address (optional)</source>
@@ -5169,7 +5241,7 @@
     </unit>
     <unit id="adminSystems.timeout">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:388,390</note>
+        <note category="location">src/app/features/admin/systems-page.html:428,430</note>
       </notes>
       <segment>
         <source>Timeout of calls (optional)</source>
@@ -5177,7 +5249,7 @@
     </unit>
     <unit id="adminSystems.oauth">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:404,405</note>
+        <note category="location">src/app/features/admin/systems-page.html:444,445</note>
       </notes>
       <segment>
         <source>OAuth client</source>
@@ -5185,7 +5257,7 @@
     </unit>
     <unit id="adminSystems.clientId">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:406,408</note>
+        <note category="location">src/app/features/admin/systems-page.html:446,448</note>
       </notes>
       <segment>
         <source>Client identifier</source>
@@ -5193,7 +5265,7 @@
     </unit>
     <unit id="adminSystems.clientSecret">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:421,423</note>
+        <note category="location">src/app/features/admin/systems-page.html:461,463</note>
       </notes>
       <segment>
         <source>Client secret</source>
@@ -5201,7 +5273,7 @@
     </unit>
     <unit id="adminSystems.secretNeeded">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:436,438</note>
+        <note category="location">src/app/features/admin/systems-page.html:476,478</note>
       </notes>
       <segment>
         <source>Required now. The secret is stored in the broker and never shown again.</source>
@@ -5209,7 +5281,7 @@
     </unit>
     <unit id="adminSystems.secretKept">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:441,443</note>
+        <note category="location">src/app/features/admin/systems-page.html:481,483</note>
       </notes>
       <segment>
         <source>A secret is stored. Leave this empty to keep it.</source>
@@ -5217,7 +5289,7 @@
     </unit>
     <unit id="adminSystems.authorize">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:452,454</note>
+        <note category="location">src/app/features/admin/systems-page.html:492,494</note>
       </notes>
       <segment>
         <source>Authorization address</source>
@@ -5225,7 +5297,7 @@
     </unit>
     <unit id="adminSystems.tokenUrl">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:470,472</note>
+        <note category="location">src/app/features/admin/systems-page.html:510,512</note>
       </notes>
       <segment>
         <source>Token address</source>
@@ -5233,7 +5305,7 @@
     </unit>
     <unit id="adminSystems.scopes">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:487,489</note>
+        <note category="location">src/app/features/admin/systems-page.html:527,529</note>
       </notes>
       <segment>
         <source>OAuth scopes (separated by spaces)</source>
@@ -5241,7 +5313,7 @@
     </unit>
     <unit id="adminSystems.mfaHint">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:504,507</note>
+        <note category="location">src/app/features/admin/systems-page.html:544,547</note>
       </notes>
       <segment>
         <source> Saving needs a fresh MFA. If it is needed, you go to the identity provider and come back to this form; the client secret is not kept on the way, so you enter it again. </source>
@@ -5249,7 +5321,7 @@
     </unit>
     <unit id="adminSystems.save">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:509,511</note>
+        <note category="location">src/app/features/admin/systems-page.html:549,551</note>
       </notes>
       <segment>
         <source> Save </source>
@@ -5257,15 +5329,175 @@
     </unit>
     <unit id="adminSystems.cancel">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.html:518,520</note>
+        <note category="location">src/app/features/admin/systems-page.html:558,560</note>
       </notes>
       <segment>
         <source> Cancel </source>
       </segment>
     </unit>
+    <unit id="adminSystems.keyFormReplace">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:573,575</note>
+      </notes>
+      <segment>
+        <source>Replace the service account key of</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyFormSet">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:577,580</note>
+      </notes>
+      <segment>
+        <source>Set the service account key of</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyLead">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:583,587</note>
+      </notes>
+      <segment>
+        <source> The platform uses this key to call the system without a user. It is stored in the broker&apos;s secret store and is never shown again, here or anywhere else. The last save wins: a new key replaces the old one together with its expiry. </source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyForm">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:590,591</note>
+      </notes>
+      <segment>
+        <source>Form of the key</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyModePair">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:598,600</note>
+      </notes>
+      <segment>
+        <source>Login and password</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyModeValue">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:607,609</note>
+      </notes>
+      <segment>
+        <source>One value (base64 of login:password)</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyUsername">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:613,615</note>
+      </notes>
+      <segment>
+        <source>Login</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyPassword">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:629,631</note>
+      </notes>
+      <segment>
+        <source>Password or API token</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyValue">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:646,648</note>
+      </notes>
+      <segment>
+        <source>Key</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyValueHint">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:658,660</note>
+      </notes>
+      <segment>
+        <source> The credential as it goes after the scheme in the Authorization header, for example the token itself. </source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyExpires">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:667,669</note>
+      </notes>
+      <segment>
+        <source>Expires (optional)</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyExpiresHint">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:679,682</note>
+      </notes>
+      <segment>
+        <source> Your local time. After it the broker refuses calls to the system. Leave it empty for a key without a planned expiry. </source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyMfaHint">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:687,690</note>
+      </notes>
+      <segment>
+        <source> Saving needs a fresh MFA. If it is needed, you go to the identity provider and come back to this page; the key is not kept on the way, so you enter it again. </source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keySave">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:692,694</note>
+      </notes>
+      <segment>
+        <source> Save key </source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyCancel">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.html:701,703</note>
+      </notes>
+      <segment>
+        <source> Cancel </source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyMissing">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.ts:190</note>
+      </notes>
+      <segment>
+        <source>Service account key: not set. Calls to this system are refused.</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keySetNoExpiry">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.ts:194</note>
+      </notes>
+      <segment>
+        <source>Service account key: set, no planned expiry.</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyExpired">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.ts:198</note>
+      </notes>
+      <segment>
+        <source>Service account key: set, expired <ph id="0" equiv="time" disp="when"/>. Calls to this system are refused.</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keySetExpires">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.ts:199</note>
+      </notes>
+      <segment>
+        <source>Service account key: set, expires <ph id="0" equiv="time" disp="when"/>.</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyUnknown">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.ts:201</note>
+      </notes>
+      <segment>
+        <source>Service account key: status unknown, the broker could not read its secret store.</source>
+      </segment>
+    </unit>
     <unit id="adminSystems.errUrl">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:256</note>
+        <note category="location">src/app/features/admin/systems-page.ts:335</note>
       </notes>
       <segment>
         <source>Enter an https address.</source>
@@ -5273,7 +5505,7 @@
     </unit>
     <unit id="adminSystems.errSystem">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:259</note>
+        <note category="location">src/app/features/admin/systems-page.ts:338</note>
       </notes>
       <segment>
         <source>Use 2 to 31 lower case letters and digits, starting with a letter. The identifiers gateway, offboarding, portal, broker, prometheus, platform, admin, registry, adapter, internal and ci are reserved.</source>
@@ -5281,7 +5513,7 @@
     </unit>
     <unit id="adminSystems.errDisplayName">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:263</note>
+        <note category="location">src/app/features/admin/systems-page.ts:342</note>
       </notes>
       <segment>
         <source>Use 1 to 64 characters; control and invisible characters are not allowed.</source>
@@ -5289,7 +5521,7 @@
     </unit>
     <unit id="adminSystems.errWhoamiPath">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:274</note>
+        <note category="location">src/app/features/admin/systems-page.ts:353</note>
       </notes>
       <segment>
         <source>Enter a path that starts with a single slash, without a host, a query or &quot;..&quot;, for example /api/me.</source>
@@ -5297,7 +5529,7 @@
     </unit>
     <unit id="adminSystems.errWhoamiField">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:278</note>
+        <note category="location">src/app/features/admin/systems-page.ts:357</note>
       </notes>
       <segment>
         <source>Enter the field of the answer that holds the user name, or a JSON pointer such as /user/login.</source>
@@ -5305,7 +5537,7 @@
     </unit>
     <unit id="adminSystems.errProduct">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:282</note>
+        <note category="location">src/app/features/admin/systems-page.ts:361</note>
       </notes>
       <segment>
         <source>Choose Jira or Confluence.</source>
@@ -5313,7 +5545,7 @@
     </unit>
     <unit id="adminSystems.errTimeout">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:286</note>
+        <note category="location">src/app/features/admin/systems-page.ts:365</note>
       </notes>
       <segment>
         <source>Use an ISO 8601 duration of at most 10 minutes, for example PT30S.</source>
@@ -5321,7 +5553,7 @@
     </unit>
     <unit id="adminSystems.errTypes">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:290</note>
+        <note category="location">src/app/features/admin/systems-page.ts:369</note>
       </notes>
       <segment>
         <source>Choose at least one credential type.</source>
@@ -5329,7 +5561,7 @@
     </unit>
     <unit id="adminSystems.errDefault">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:293</note>
+        <note category="location">src/app/features/admin/systems-page.ts:372</note>
       </notes>
       <segment>
         <source>The default type has to be one of the supported types.</source>
@@ -5337,7 +5569,7 @@
     </unit>
     <unit id="adminSystems.errMixed">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:299</note>
+        <note category="location">src/app/features/admin/systems-page.ts:378</note>
       </notes>
       <segment>
         <source>A service account cannot be combined with a user credential type.</source>
@@ -5345,7 +5577,7 @@
     </unit>
     <unit id="adminSystems.errAudience">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:303</note>
+        <note category="location">src/app/features/admin/systems-page.ts:382</note>
       </notes>
       <segment>
         <source>A token exchange system needs the audience of the token.</source>
@@ -5353,7 +5585,7 @@
     </unit>
     <unit id="adminSystems.errClientId">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:307</note>
+        <note category="location">src/app/features/admin/systems-page.ts:386</note>
       </notes>
       <segment>
         <source>Enter the client identifier.</source>
@@ -5361,7 +5593,7 @@
     </unit>
     <unit id="adminSystems.errSecretAgain">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:311</note>
+        <note category="location">src/app/features/admin/systems-page.ts:390</note>
       </notes>
       <segment>
         <source>Enter the client secret again: an address or the client identifier changed.</source>
@@ -5369,7 +5601,7 @@
     </unit>
     <unit id="adminSystems.errSecret">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:312</note>
+        <note category="location">src/app/features/admin/systems-page.ts:391</note>
       </notes>
       <segment>
         <source>Enter the client secret.</source>
@@ -5377,15 +5609,47 @@
     </unit>
     <unit id="adminSystems.errScopes">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:325</note>
+        <note category="location">src/app/features/admin/systems-page.ts:404</note>
       </notes>
       <segment>
         <source>A scope cannot contain spaces.</source>
       </segment>
     </unit>
+    <unit id="adminSystems.errKeyValue">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.ts:421</note>
+      </notes>
+      <segment>
+        <source>Enter the key: visible characters only, no spaces, up to 4096.</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.errKeyUsername">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.ts:429</note>
+      </notes>
+      <segment>
+        <source>Enter the login: up to 255 characters, no colon, no control or invisible characters.</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.errKeyPassword">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.ts:433</note>
+      </notes>
+      <segment>
+        <source>Enter the password: up to 4096 characters.</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.errKeyExpiry">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.ts:440</note>
+      </notes>
+      <segment>
+        <source>The expiry has to be a date and time in the future.</source>
+      </segment>
+    </unit>
     <unit id="adminSystems.secretSet">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:341</note>
+        <note category="location">src/app/features/admin/systems-page.ts:466</note>
       </notes>
       <segment>
         <source>Client secret stored</source>
@@ -5393,15 +5657,23 @@
     </unit>
     <unit id="adminSystems.secretMissing">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:342</note>
+        <note category="location">src/app/features/admin/systems-page.ts:467</note>
       </notes>
       <segment>
         <source>No client secret</source>
       </segment>
     </unit>
+    <unit id="adminSystems.mfaKeyDraft">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.ts:498</note>
+      </notes>
+      <segment>
+        <source>Identity confirmed. Enter the key again and save; it is not kept on the way.</source>
+      </segment>
+    </unit>
     <unit id="adminSystems.mfaDraft">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:380</note>
+        <note category="location">src/app/features/admin/systems-page.ts:513</note>
       </notes>
       <segment>
         <source>Identity confirmed. Check the form, enter the client secret again and save.</source>
@@ -5409,15 +5681,55 @@
     </unit>
     <unit id="adminSystems.mfaRepeat">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:384</note>
+        <note category="location">src/app/features/admin/systems-page.ts:517</note>
       </notes>
       <segment>
         <source>Identity confirmed. Repeat the operation.</source>
       </segment>
     </unit>
+    <unit id="adminSystems.keySaved">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.ts:640</note>
+      </notes>
+      <segment>
+        <source>Saved the service account key of <ph id="0" equiv="system" disp="id"/>.</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyRemoveTitle">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.ts:664</note>
+      </notes>
+      <segment>
+        <source>Delete the service account key of <ph id="0" equiv="system" disp="id"/>?</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyRemoveMessage">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.ts:665</note>
+      </notes>
+      <segment>
+        <source>The broker deletes the key with all its versions. Calls that need the key are refused until a new one is set. Deleting needs a fresh MFA.</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyRemoveConfirm">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.ts:666</note>
+      </notes>
+      <segment>
+        <source>Delete key</source>
+      </segment>
+    </unit>
+    <unit id="adminSystems.keyRemoved">
+      <notes>
+        <note category="location">src/app/features/admin/systems-page.ts:679</note>
+      </notes>
+      <segment>
+        <source>Deleted the service account key of <ph id="0" equiv="system" disp="id"/>.</source>
+      </segment>
+    </unit>
     <unit id="adminSystems.savedInvalidated">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:537</note>
+        <note category="location">src/app/features/admin/systems-page.ts:776</note>
       </notes>
       <segment>
         <source>Saved the system <ph id="0" equiv="system" disp="id"/>. The connections of its users were deleted; they connect again.</source>
@@ -5425,7 +5737,7 @@
     </unit>
     <unit id="adminSystems.saved">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:538</note>
+        <note category="location">src/app/features/admin/systems-page.ts:777</note>
       </notes>
       <segment>
         <source>Saved the system <ph id="0" equiv="system" disp="id"/>.</source>
@@ -5433,7 +5745,7 @@
     </unit>
     <unit id="adminSystems.added">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:539</note>
+        <note category="location">src/app/features/admin/systems-page.ts:778</note>
       </notes>
       <segment>
         <source>Added the system <ph id="0" equiv="system" disp="id"/>.</source>
@@ -5441,7 +5753,7 @@
     </unit>
     <unit id="adminSystems.removeTitle">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:577</note>
+        <note category="location">src/app/features/admin/systems-page.ts:816</note>
       </notes>
       <segment>
         <source>Remove the system <ph id="0" equiv="system" disp="id"/>?</source>
@@ -5449,15 +5761,15 @@
     </unit>
     <unit id="adminSystems.removeMessage">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:578</note>
+        <note category="location">src/app/features/admin/systems-page.ts:817</note>
       </notes>
       <segment>
-        <source>The broker deletes the settings, the client secret and the connections of all users to this system. Nothing is sent to the system itself. Removing needs a fresh MFA.</source>
+        <source>The broker deletes the settings, the client secret, the service account key (if one is set) and the connections of all users to this system. Nothing is sent to the system itself. Removing needs a fresh MFA.</source>
       </segment>
     </unit>
     <unit id="adminSystems.removeConfirm">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:579</note>
+        <note category="location">src/app/features/admin/systems-page.ts:818</note>
       </notes>
       <segment>
         <source>Remove system</source>
@@ -5465,7 +5777,7 @@
     </unit>
     <unit id="adminSystems.removed">
       <notes>
-        <note category="location">src/app/features/admin/systems-page.ts:594</note>
+        <note category="location">src/app/features/admin/systems-page.ts:833</note>
       </notes>
       <segment>
         <source>Removed the system <ph id="0" equiv="system" disp="id"/>.</source>
@@ -5551,9 +5863,17 @@
         <source> A part outside the view changed, so approving needs explicit confirmation. </source>
       </segment>
     </unit>
+    <unit id="admin.diffTruncated">
+      <notes>
+        <note category="location">src/app/features/admin/tool-diff.html:68,70</note>
+      </notes>
+      <segment>
+        <source> A very long definition is cut in this view, so it cannot be approved here: the hash covers all of it. </source>
+      </segment>
+    </unit>
     <unit id="admin.hashInconsistent">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:68,71</note>
+        <note category="location">src/app/features/admin/tool-diff.html:74,77</note>
       </notes>
       <segment>
         <source> The hash given by the server does not match the shown definition: do not approve, report it to the platform administrators. </source>
@@ -5561,7 +5881,7 @@
     </unit>
     <unit id="admin.riskLoweredTitle">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:74,75</note>
+        <note category="location">src/app/features/admin/tool-diff.html:80,81</note>
       </notes>
       <segment>
         <source>Risk lowering.</source>
@@ -5569,7 +5889,7 @@
     </unit>
     <unit id="admin.riskLoweredFromTo">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:77,79</note>
+        <note category="location">src/app/features/admin/tool-diff.html:83,85</note>
       </notes>
       <segment>
         <source>The tool risk drops from <ph id="0" equiv="INTERPOLATION" disp="{{ riskName(v.riskFrom) }}"/> to <ph id="1" equiv="INTERPOLATION_1" disp="{{ riskName(v.riskTo) }}"/>.</source>
@@ -5577,7 +5897,7 @@
     </unit>
     <unit id="admin.riskLoweredFloor">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:82,85</note>
+        <note category="location">src/app/features/admin/tool-diff.html:88,91</note>
       </notes>
       <segment>
         <source>The risk is lower than the highest reported so far (<ph id="0" equiv="INTERPOLATION" disp="{{
@@ -5587,7 +5907,7 @@
     </unit>
     <unit id="admin.riskLoweredUnclassified">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:88,91</note>
+        <note category="location">src/app/features/admin/tool-diff.html:94,97</note>
       </notes>
       <segment>
         <source>The risk is lower than the highest reported so far.</source>
@@ -5595,7 +5915,7 @@
     </unit>
     <unit id="admin.riskLoweredWarning">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:92,95</note>
+        <note category="location">src/app/features/admin/tool-diff.html:98,101</note>
       </notes>
       <segment>
         <source>The tool is hidden from agents until you decide. Approving lowers the effective level, and for a tool that was irreversible, the requirement for a code from the Authenticator goes away. Requires fresh identity confirmation (MFA).</source>
@@ -5603,7 +5923,7 @@
     </unit>
     <unit id="admin.neutralised">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:102,104</note>
+        <note category="location">src/app/features/admin/tool-diff.html:108,110</note>
       </notes>
       <segment>
         <source> Hidden characters in the definition were replaced with [U+XXXX] markers. </source>
@@ -5611,7 +5931,7 @@
     </unit>
     <unit id="admin.beforeNew">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:110,111</note>
+        <note category="location">src/app/features/admin/tool-diff.html:116,117</note>
       </notes>
       <segment>
         <source>Before (none, new tool)</source>
@@ -5619,7 +5939,7 @@
     </unit>
     <unit id="admin.before">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:113,114</note>
+        <note category="location">src/app/features/admin/tool-diff.html:119,120</note>
       </notes>
       <segment>
         <source>Before (<ph id="0" equiv="INTERPOLATION" disp="{{ (v.value.approvedInVersion | safeText) || noVersion }}"/>)</source>
@@ -5627,7 +5947,7 @@
     </unit>
     <unit id="admin.removedLine">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:126,127</note>
+        <note category="location">src/app/features/admin/tool-diff.html:132,133</note>
       </notes>
       <segment>
         <source>Removed: </source>
@@ -5635,7 +5955,7 @@
     </unit>
     <unit id="admin.nothingBefore">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:129,130</note>
+        <note category="location">src/app/features/admin/tool-diff.html:135,136</note>
       </notes>
       <segment>
         <source>No earlier definition.</source>
@@ -5643,7 +5963,7 @@
     </unit>
     <unit id="admin.after">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:135,136</note>
+        <note category="location">src/app/features/admin/tool-diff.html:141,142</note>
       </notes>
       <segment>
         <source>After (<ph id="0" equiv="INTERPOLATION" disp="{{ v.value.pendingVersion | safeText }}"/>)</source>
@@ -5651,7 +5971,7 @@
     </unit>
     <unit id="admin.addedLine">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:147,148</note>
+        <note category="location">src/app/features/admin/tool-diff.html:153,154</note>
       </notes>
       <segment>
         <source>Added: </source>
@@ -5659,7 +5979,7 @@
     </unit>
     <unit id="admin.approveClassify">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:161,162</note>
+        <note category="location">src/app/features/admin/tool-diff.html:167,168</note>
       </notes>
       <segment>
         <source>Classify and approve</source>
@@ -5667,7 +5987,7 @@
     </unit>
     <unit id="admin.approveLowering">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:163,165</note>
+        <note category="location">src/app/features/admin/tool-diff.html:169,171</note>
       </notes>
       <segment>
         <source>Approve risk lowering</source>
@@ -5675,7 +5995,7 @@
     </unit>
     <unit id="admin.approve">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:165,167</note>
+        <note category="location">src/app/features/admin/tool-diff.html:171,173</note>
       </notes>
       <segment>
         <source>Approve definition</source>
@@ -5683,7 +6003,7 @@
     </unit>
     <unit id="admin.approveHint">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.html:170,173</note>
+        <note category="location">src/app/features/admin/tool-diff.html:176,179</note>
       </notes>
       <segment>
         <source> Not approving breaks nothing: the tool stays hidden from agents. </source>
@@ -5699,7 +6019,7 @@
     </unit>
     <unit id="admin.riskLoweringConfirm.change">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:364</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:367</note>
       </notes>
       <segment>
         <source>from <ph id="0" equiv="from" disp="riskLabel(from)"/> to <ph id="1" equiv="to" disp="target"/></source>
@@ -5707,7 +6027,7 @@
     </unit>
     <unit id="admin.riskLoweringConfirm.floor">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:365</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:368</note>
       </notes>
       <segment>
         <source>below the highest level reported so far (now <ph id="0" equiv="to" disp="target"/>)</source>
@@ -5715,7 +6035,7 @@
     </unit>
     <unit id="admin.riskLoweringConfirm.title">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:370</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:373</note>
       </notes>
       <segment>
         <source>Approve risk lowering?</source>
@@ -5723,7 +6043,7 @@
     </unit>
     <unit id="admin.riskLoweringConfirm.message">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:371</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:374</note>
       </notes>
       <segment>
         <source>The tool <ph id="0" equiv="tool" disp="name"/> lowers its risk <ph id="1" equiv="change" disp="change"/>. After approval the new level takes effect, and for tools that were irreversible a code from the Authenticator is no longer required. Approve only if the change is intended.</source>
@@ -5731,7 +6051,7 @@
     </unit>
     <unit id="admin.riskLoweringConfirm.confirm">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:372</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:375</note>
       </notes>
       <segment>
         <source>Approve risk lowering</source>
@@ -5739,7 +6059,7 @@
     </unit>
     <unit id="admin.hiddenConfirm.title">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:386</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:389</note>
       </notes>
       <segment>
         <source>Approve a change you cannot see?</source>
@@ -5747,7 +6067,7 @@
     </unit>
     <unit id="admin.hiddenConfirm.message">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:387</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:390</note>
       </notes>
       <segment>
         <source>The definition hash is different, but no shown line changed. The change concerns an element outside the view, for example the server credential. Approve only if you know the reason.</source>
@@ -5755,7 +6075,7 @@
     </unit>
     <unit id="admin.hiddenConfirm.confirm">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:388</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:391</note>
       </notes>
       <segment>
         <source>Approve anyway</source>
@@ -5763,7 +6083,7 @@
     </unit>
     <unit id="admin.serverConfirm.title">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:403</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:406</note>
       </notes>
       <segment>
         <source>Approve a definition reported by the server?</source>
@@ -5771,7 +6091,7 @@
     </unit>
     <unit id="admin.serverConfirm.message">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:404</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:407</note>
       </notes>
       <segment>
         <source>A running server presented the definition of <ph id="0" equiv="tool" disp="name"/>, not the CI pipeline. Nobody reviewed it in code. Approve it only if the description and schema match what you expect.</source>
@@ -5779,7 +6099,7 @@
     </unit>
     <unit id="admin.serverConfirm.confirm">
       <notes>
-        <note category="location">src/app/features/admin/tool-diff.ts:405</note>
+        <note category="location">src/app/features/admin/tool-diff.ts:408</note>
       </notes>
       <segment>
         <source>Approve</source>
