@@ -21,7 +21,8 @@ final class ForeignInput {
     private static final Set<String> PATCH_FIELDS = Set.of("enabled", "auth", "discovery", "tools", "resources",
             "resourceTemplates", "prompts", "schemaLimits", "limits");
     private static final Pattern SYSTEM = Pattern.compile("^[a-z][a-z0-9]{1,30}$");
-    private static final Pattern FOREIGN_URL = Pattern.compile("^https?://[!-~]{1,248}$");
+    private static final int FOREIGN_URL_MAX = 255;
+    private static final Pattern FOREIGN_URL = Pattern.compile("^https?://[!-~]+$");
 
     private ForeignInput() {
     }
@@ -30,7 +31,8 @@ final class ForeignInput {
         ObjectNode in = AdminInput.object(raw);
         if (in == null || !in.propertyNames().stream().allMatch(ADD_FIELDS::contains) || !in.has("auth")
                 || !in.path("system").isString() || !SYSTEM.matcher(in.get("system").asString()).matches()
-                || !in.path("foreignUrl").isString() || !FOREIGN_URL.matcher(in.get("foreignUrl").asString()).matches()
+                || !in.path("foreignUrl").isString() || in.get("foreignUrl").asString().length() > FOREIGN_URL_MAX
+                || !FOREIGN_URL.matcher(in.get("foreignUrl").asString()).matches()
                 || in.get("foreignUrl").asString().indexOf('?') >= 0 || in.get("foreignUrl").asString().indexOf('#') >= 0
                 || in.has("allowPlainHttp") && !in.get("allowPlainHttp").isBoolean()
                 || in.has("adoptServer") && !in.get("adoptServer").isBoolean()) {

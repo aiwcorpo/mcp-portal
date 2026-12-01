@@ -53,7 +53,8 @@ public final class AdminViews {
             "clientSecretSet");
     private static final Set<String> USER_SECRET_SCHEMES = Set.of("Bearer", "Basic");
     private static final Set<String> CREDENTIAL_SCHEMES = Set.of("Bearer", "Basic", "Token", "ApiKey");
-    private static final Pattern SERVER_URL = Pattern.compile("^https?://\\S{1,247}$");
+    private static final Pattern SERVER_URL = Pattern.compile("^https?://\\S+$");
+    private static final int SERVER_URL_MAX = 255;
     private static final Pattern OVERRIDE_ID = Pattern.compile("^override-[a-z0-9][a-z0-9-]{0,54}$");
     private static final Pattern NAMESPACE = Pattern.compile("^[A-Z][A-Za-z0-9]{0,30}$");
     private static final Pattern FILE_NAME = Pattern.compile("^[a-z0-9][a-z0-9._-]{0,63}\\.cedar$");
@@ -79,7 +80,7 @@ public final class AdminViews {
                 && SERVER_FIELDS.stream().allMatch(node::has)
                 && ContractValues.isServerId(RegistryData.text(node.get("serverId")))
                 && ContractValues.isSystemId(RegistryData.text(node.get("system")))
-                && SERVER_URL.matcher(RegistryData.text(node.get("internalUrl"))).matches()
+                && serverUrl(RegistryData.text(node.get("internalUrl")))
                 && node.get("allowPlainHttp").isBoolean()
                 && node.get("enabled").isBoolean() && node.get("adapter").isBoolean()
                 && serverCredential(node.get("credential"))
@@ -107,10 +108,14 @@ public final class AdminViews {
                 && (!node.has("intermediary") || intermediary(node.get("intermediary")));
     }
 
+    private static boolean serverUrl(String text) {
+        return text.length() <= SERVER_URL_MAX && SERVER_URL.matcher(text).matches();
+    }
+
     private static boolean foreignSummary(JsonNode node) {
         return node != null && node.isObject() && RegistryData.onlyFields(node, FOREIGN_FIELDS)
                 && FOREIGN_FIELDS.stream().allMatch(node::has)
-                && SERVER_URL.matcher(RegistryData.text(node.get("foreignUrl"))).matches()
+                && serverUrl(RegistryData.text(node.get("foreignUrl")))
                 && node.get("allowPlainHttp").isBoolean()
                 && ForeignShapes.AUTH_MODES.contains(RegistryData.text(node.get("authMode")));
     }

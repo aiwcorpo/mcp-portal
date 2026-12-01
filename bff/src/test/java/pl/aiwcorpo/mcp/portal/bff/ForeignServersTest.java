@@ -281,6 +281,42 @@ class ForeignServersTest extends PortalHarness {
         assertThat(list.get(1).get("credential").has("type")).isFalse();
     }
 
+    private static String urlOfLength(String scheme, int length) {
+        return scheme + "wiki.corp.local/" + "a".repeat(length - scheme.length() - "wiki.corp.local/".length());
+    }
+
+    @Test
+    void anAddGoesOnWithAnAddressOfTheLongestAllowedLengthAndNeverWithOneMoreCharacter() {
+        TestBrowser admin = admin();
+        stub("POST", UPSTREAM_ADD, 201, C12.responseExample("POST", FOREIGN_SERVERS, 201, "wiki").toString());
+        for (String scheme : List.of("http://", "https://")) {
+            int before = upstreamCalls(UPSTREAM_ADD);
+            String longest = addWith("foreignUrl", JSON.writeValueAsString(urlOfLength(scheme, 255)));
+            assertThat(admin.post(FOREIGN_SERVERS, longest, true).statusCode()).as(scheme + "255").isEqualTo(201);
+            assertThat(upstreamCalls(UPSTREAM_ADD)).isEqualTo(before + 1);
+
+            String tooLong = addWith("foreignUrl", JSON.writeValueAsString(urlOfLength(scheme, 256)));
+            assertThat(admin.post(FOREIGN_SERVERS, tooLong, true).statusCode()).as(scheme + "256").isEqualTo(400);
+            assertThat(upstreamCalls(UPSTREAM_ADD)).isEqualTo(before + 1);
+        }
+    }
+
+    @Test
+    void theListShowsAForeignServerWithAnAddressOfTheLongestAllowedLengthAndRefusesOneMoreCharacter() {
+        TestBrowser admin = admin();
+        JsonNode native1 = C12.responseExample("POST", SERVERS, 201, "notes");
+        for (String scheme : List.of("http://", "https://")) {
+            ObjectNode foreign = (ObjectNode) C12.responseExample("POST", FOREIGN_SERVERS, 201, "wiki").deepCopy();
+            ((ObjectNode) foreign.get("foreign")).put("foreignUrl", urlOfLength(scheme, 255));
+            stub("GET", "/admin/v1/servers", 200, JSON.createArrayNode().add(native1).add(foreign).toString());
+            assertThat(admin.get(SERVERS).statusCode()).as(scheme + "255").isEqualTo(200);
+
+            ((ObjectNode) foreign.get("foreign")).put("foreignUrl", urlOfLength(scheme, 256));
+            stub("GET", "/admin/v1/servers", 200, JSON.createArrayNode().add(native1).add(foreign).toString());
+            assertThat(admin.get(SERVERS).statusCode()).as(scheme + "256").isNotEqualTo(200);
+        }
+    }
+
     @Test
     void aCredentialThatBreaksItsOwnRulesIsNotShown() {
         TestBrowser admin = admin();
