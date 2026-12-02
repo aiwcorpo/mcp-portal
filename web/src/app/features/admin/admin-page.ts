@@ -62,6 +62,8 @@ const NO_HINTS: ReadonlyMap<string, KnownHint> = new Map();
 interface KnownHint {
   hash: string;
   risk: Risk;
+  /** The risk of the approved entry the pending definition replaces, when there is one. */
+  approved: Risk | null;
 }
 const HINT_READS_AT_ONCE = 6;
 
@@ -130,6 +132,10 @@ function changedAfterPick(): string {
   return $localize`:@@admin.batchChanged:The definition changed after you picked it, nothing was approved. Open the differences and review it again.`;
 }
 
+function loweredByBatch(): string {
+  return $localize`:@@admin.batchRiskLowered:The gateway holds a higher risk for this tool than its hint, so the hint was refused as a lowering. Approve it on its own and choose that risk.`;
+}
+
 function changesText(created: number, changed: number): string {
   if (!created && !changed) {
     return '';
@@ -160,6 +166,7 @@ function toolRow(
   const context: BatchServer = {
     foreign,
     hint: known?.hash === tool.definitionHash ? known.risk : null,
+    earlier: known?.hash === tool.definitionHash ? known.approved : null,
   };
   const waiting = !pending
     ? $localize`:@@admin.toolApproved:Approved · ${risk}:risk:`
@@ -257,6 +264,9 @@ export class AdminPage implements OnInit {
   private readonly hints = signal<ReadonlyMap<string, KnownHint>>(NO_HINTS);
   private readonly hintReads = new Set<string>();
   private readonly initialLoad: Promise<void>;
+  private hintsDone: Promise<void> = Promise.resolve();
+  /** False when the last read of the servers failed: the kind of every server is then unknown. */
+  private serversRead = true;
   protected readonly ignoredEntries = signal<ApprovePoliciesResult['ignoredMappingEntries']>([]);
 
   protected readonly rows = computed<ServerRow[]>(() => {
@@ -363,6 +373,9 @@ export class AdminPage implements OnInit {
           : $localize`:@@admin.mfaDone:Identity confirmed. Open the differences and approve again.`,
       );
       void this.router.navigate([], { queryParams: { mfa: null }, replaceUrl: true });
+    } else {
+      // A batch kept for an IdP round trip that was abandoned must not come back with a later ?mfa=ok.
+      this.resumeStore.discard('approve-batch');
     }
   }
 
@@ -464,9 +477,11 @@ export class AdminPage implements OnInit {
     }
     try {
       this.servers.set(await firstValueFrom(this.adminApi.listAdminServers()));
+      this.serversRead = true;
     } catch {
       // The registry above is the view; a failed read of the servers only leaves out the connection cards.
       this.servers.set([]);
+      this.serversRead = false;
     }
     try {
       this.switches.set((await firstValueFrom(this.adminApi.listAdminKillSwitches())).switches);
@@ -474,7 +489,7 @@ export class AdminPage implements OnInit {
       // The switches are an addition to this view; their own page reports a failed read.
       this.switches.set([]);
     }
-    void this.readHints();
+    this.hintsDone = Promise.all([this.hintsDone, this.readHints()]).then(() => undefined);
   }
 
   /**
@@ -515,8 +530,13 @@ export class AdminPage implements OnInit {
           );
           if (pending.riskHint !== undefined && pending.pendingHash === next.hash) {
             const risk = pending.riskHint;
+            const approved = pending.approvedEntry?.risk ?? null;
             this.hints.update((map) =>
-              new Map(map).set(`${next.serverId}/${next.tool}`, { hash: next.hash, risk }),
+              new Map(map).set(`${next.serverId}/${next.tool}`, {
+                hash: next.hash,
+                risk,
+                approved,
+              }),
             );
           }
         } catch {
@@ -645,14 +665,13 @@ export class AdminPage implements OnInit {
   /**
    * A classification of a foreign tool needs a fresh MFA, and the BFF only says so on the first call. Asking before the run
    * starts keeps the whole batch inside one window; what the administrator confirmed is kept for the way to the IdP and
-   * carried out after the return ({@link resumeBatch}). Not asked again right after a return, so a login without MFA ends in
-   * the stop of the run and not in a loop.
+   * carried out after the return ({@link resumeBatch}), which does not ask again, so a login without MFA ends in the stop of
+   * the run and not in a loop.
    */
   private stepUpFirst(serverId: string, items: readonly BatchItem[]): boolean {
     if (
       !items.some((item) => item.classification) ||
       items.length > BATCH_MAX_ITEMS ||
-      this.mfaReturned() ||
       this.mfaFresh()
     ) {
       return false;
@@ -681,22 +700,36 @@ export class AdminPage implements OnInit {
   /** The batch the administrator confirmed before the MFA, minus every tool whose definition is not the one that was confirmed. */
   private async resumeBatch(intent: ResumeOf<'approve-batch'>): Promise<void> {
     await this.initialLoad;
+    await this.hintsDone;
+    const registry = this.registry();
+    if (registry.status !== 'ready' || !this.serversRead) {
+      // Without the list of servers no tool is known to be foreign, and without the registry nothing is known at all: the
+      // intent is dropped, and the administrator starts again instead of reading a claim about the definitions.
+      this.resumedFromMfa.set(false);
+      this.notifications.error(
+        $localize`:@@admin.batchResumeLoad:The registry could not be read after the confirmation, so the batch was not sent. Reload the page and start it again.`,
+      );
+      return;
+    }
     const row = this.rows().find((entry) => entry.server.serverId === intent.serverId);
     if (!row || this.batch()) {
       this.resumedFromMfa.set(false);
       return;
     }
     const items: BatchItem[] = [];
-    const changed = new Map<string, RowFailure>();
+    const refused = new Map<string, RowFailure>();
     for (const entry of intent.items) {
       const tool = row.tools.find((candidate) => candidate.tool.name === entry.tool);
       if (!tool?.pending) {
         continue;
       }
-      const same =
-        tool.hash === entry.hash &&
-        (entry.classification ? row.foreign && tool.tool.source === 'adapter' : tool.selectable);
-      if (same) {
+      const sameDefinition = tool.hash === entry.hash;
+      // The classification is the hint as it stands now: a stored one that differs (a tool of another kind, another hint) is not sent.
+      const sameClassification = entry.classification
+        ? tool.classification?.risk === entry.classification.risk &&
+          tool.classification.action === entry.classification.action
+        : tool.selectable && tool.classification === null;
+      if (sameDefinition && sameClassification) {
         items.push({
           key: tool.key,
           serverId: intent.serverId,
@@ -704,18 +737,19 @@ export class AdminPage implements OnInit {
           hash: entry.hash,
           ...(entry.classification ? { classification: entry.classification } : {}),
         });
+      } else if (sameDefinition && tool.exclusionText) {
+        refused.set(tool.key, { text: tool.exclusionText, tone: 'error' });
       } else {
-        changed.set(tool.key, {
-          text: changedAfterPick(),
-          tone: 'warning',
-        });
+        refused.set(tool.key, { text: changedAfterPick(), tone: 'warning' });
       }
     }
     this.resumedFromMfa.set(false);
+    // The batch is under way: the flag of the return has done its work and must not switch off the step-up of the next one.
+    this.mfaReturned.set(false);
     if (items.length) {
-      await this.runBatch(row, items, changed);
+      await this.runBatch(row, items, refused);
     } else {
-      this.batchFailures.update((map) => new Map([...map, ...changed]));
+      this.batchFailures.update((map) => new Map([...map, ...refused]));
     }
   }
 
@@ -755,7 +789,10 @@ export class AdminPage implements OnInit {
               text: changedAfterPick(),
               tone: 'warning',
             }
-          : { text: failureMessage(failure), tone: 'error' },
+          : failure.reason === 'risk_lowered' &&
+              items.some((item) => item.key === key && item.classification)
+            ? { text: loweredByBatch(), tone: 'error' }
+            : { text: failureMessage(failure), tone: 'error' },
       );
     }
     this.batchFailures.update((map) => new Map([...map, ...failures]));
@@ -771,7 +808,7 @@ export class AdminPage implements OnInit {
     const name = row.name;
     if (stepUp) {
       this.notifications.error(
-        $localize`:@@admin.batchStepUp:The gateway asks for a fresh identity confirmation, so the run stopped after ${approved}:approved: of ${total}:total: tools of ${name}:server:. Approve the rest one by one.`,
+        $localize`:@@admin.batchStepUp:The gateway asks for a fresh identity confirmation, so the run stopped after ${approved}:approved: of ${total}:total: tools of ${name}:server:. Run the batch again.`,
       );
     } else if (approved === total) {
       this.notifications.success(

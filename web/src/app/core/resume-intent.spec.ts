@@ -102,4 +102,17 @@ describe('ResumeIntentStore approve-batch', () => {
       expect(store.take('approve-batch', 'anna')).toBeNull();
     }
   });
+
+  it('discards only a batch, whoever saved it', () => {
+    store.save(
+      { kind: 'approve-batch', serverId: 'mcp-gitlab', items: [{ tool: 'a', hash }] },
+      'anna',
+    );
+    store.discard('approve-batch');
+    expect(store.take('approve-batch', 'anna')).toBeNull();
+
+    store.save({ kind: 'enroll-authenticator' }, 'anna');
+    store.discard('approve-batch');
+    expect(store.take('enroll-authenticator', 'anna')).not.toBeNull();
+  });
 });

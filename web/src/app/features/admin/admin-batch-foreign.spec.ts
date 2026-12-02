@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpResponse, http } from 'msw';
+import { ResumeIntentStore } from '../../core/resume-intent';
 import { SessionService } from '../../core/session.service';
 import { seedForeignServer } from '../../../mocks/dynamic-mock';
 import { changePendingDefinition } from '../../../mocks/admin-mock';
@@ -29,15 +30,17 @@ function toolRow(name: string): HTMLElement {
   return row;
 }
 
-function wiki(label: RegExp): HTMLButtonElement {
+function serverButton(name: string, label: RegExp): HTMLButtonElement {
   const found = Array.from(document.querySelectorAll('button')).find(
-    (candidate) => label.test(text(candidate).trim()) && text(candidate).includes('(Wiki)'),
+    (candidate) => label.test(text(candidate).trim()) && text(candidate).includes(`(${name})`),
   );
   if (!found) {
-    throw new Error(`no Wiki button ${String(label)}`);
+    throw new Error(`no ${name} button ${String(label)}`);
   }
   return found;
 }
+
+const wiki = (label: RegExp) => serverButton('Wiki', label);
 
 function dialog(): HTMLElement {
   const found = document.querySelector<HTMLElement>('mat-dialog-container');
@@ -203,17 +206,138 @@ describe('AdminPage: batch approval of the tools of a foreign server', () => {
     );
   });
 
-  it('does not ask again right after a return, so a login without MFA ends in the stop of the run', async () => {
+  it('does not ask again after a resumed batch: a later batch of another server asks for the MFA first', async () => {
+    seedForeignServer(store, 'docs');
     const { navigation, harness } = await openAdmin();
+    await confirmAll();
+    await until(() => expect(navigation.assign).toHaveBeenCalledTimes(1));
+
+    store.update({ mfaFresh: true, mfaWindow: true });
     await harness.navigateByUrl('/catalog');
     await harness.navigateByUrl('/admin?mfa=ok');
-    await until(() => expect(checkbox('wiki__search_pages').disabled).toBe(false));
-    await until(() => expect(checkbox('wiki__delete_page').disabled).toBe(false));
-    await confirmAll();
+    await until(() => expect(text()).toContain('Approved 3 of 3 tools of'));
 
-    await until(() => expect(text()).toContain('the run stopped after 0 of 3 tools'));
-    expect(approvals.map((call) => call.tool)).toEqual(['search_pages']);
-    expect(navigation.assign).not.toHaveBeenCalled();
+    store.update({ mfaFresh: false });
+    await until(() => expect(checkbox('docs__search_pages').disabled).toBe(false));
+    await until(() => expect(checkbox('docs__delete_page').disabled).toBe(false));
+    serverButton('Docs', /^Select all \(/).click();
+    await until(() => expect(serverButton('Docs', /^Approve selected \(3\)/)).toBeTruthy());
+    serverButton('Docs', /^Approve selected/).click();
+    await until(() => expect(button('Approve 3', dialog())).toBeTruthy());
+    button('Approve 3', dialog()).click();
+
+    await until(() => expect(navigation.assign).toHaveBeenCalledTimes(2));
+    expect(approvals.map((call) => call.tool)).toEqual(WIKI_TOOLS);
+  });
+
+  it('keeps a tool out whose floor is above its read hint, since that lowering is real', async () => {
+    store.update({
+      classified: {
+        'mcp-wiki/search_pages': { risk: 'UPDATE', action: 'update', at: '2026-01-01T00:00:00Z' },
+      },
+    });
+    configureTestApp();
+    await TestBed.inject(SessionService).load();
+    await openRoute('/admin');
+    await until(() => expect(checkbox('wiki__search_pages')).toBeTruthy());
+    await until(() => expect(checkbox('wiki__create_page').disabled).toBe(false));
+    expect(checkbox('wiki__search_pages').disabled).toBe(true);
+    expect(text(toolRow('wiki__search_pages'))).toContain(
+      'Lowers the risk: review and approve it on its own.',
+    );
+  });
+
+  it('does not replay a batch that was kept for an abandoned round trip', async () => {
+    const { navigation, harness } = await openAdmin();
+    await confirmAll();
+    await until(() => expect(navigation.assign).toHaveBeenCalled());
+
+    await harness.navigateByUrl('/catalog');
+    await harness.navigateByUrl('/admin');
+    await until(() => expect(checkbox('wiki__search_pages')).toBeTruthy());
+    store.update({ mfaFresh: true, mfaWindow: true });
+    await harness.navigateByUrl('/catalog');
+    await harness.navigateByUrl('/admin?mfa=ok');
+    await until(() => expect(text()).toContain('Identity confirmed.'));
+
+    expect(approvals).toEqual([]);
+  });
+
+  describe('a batch kept for the way to the IdP', () => {
+    const hash = 'sha256:' + 'a'.repeat(64);
+
+    async function returnWith(intent: Parameters<ResumeIntentStore['save']>[0]) {
+      const navigation = configureTestApp();
+      await TestBed.inject(SessionService).load();
+      TestBed.inject(ResumeIntentStore).save(intent, TestBed.inject(SessionService).username());
+      store.update({ mfaFresh: true, mfaWindow: true });
+      await openRoute('/admin?mfa=ok');
+      return navigation;
+    }
+
+    it('sends nothing for a classification that is not the hint of a foreign tool, and says the definition changed', async () => {
+      store.update({ batch: true });
+      await returnWith({
+        kind: 'approve-batch',
+        serverId: 'mcp-gitlab',
+        items: [
+          { tool: 'create_issue', hash, classification: { risk: 'READ_ONLY', action: 'read' } },
+        ],
+      });
+      await until(() => expect(checkbox('gitlab__create_issue')).toBeTruthy());
+      expect(approvals).toEqual([]);
+    });
+
+    it('sends nothing for a classification below the hint of the tool', async () => {
+      const shown = await (await fetch('/api/v1/admin/registry')).json();
+      const createPage = shown
+        .flatMap((entry: { tools: { name: string; definitionHash: string }[] }) => entry.tools)
+        .find((tool: { name: string }) => tool.name === 'create_page');
+      await returnWith({
+        kind: 'approve-batch',
+        serverId: 'mcp-wiki',
+        items: [
+          {
+            tool: 'create_page',
+            hash: createPage.definitionHash,
+            classification: { risk: 'READ_ONLY', action: 'read' },
+          },
+        ],
+      });
+      await until(() => expect(checkbox('wiki__create_page').disabled).toBe(false));
+      await until(() =>
+        expect(text(toolRow('wiki__create_page'))).toContain(
+          'The definition changed after you picked it',
+        ),
+      );
+      expect(approvals).toEqual([]);
+    });
+
+    it('reports a failed read of the servers instead of saying the definitions changed, and sends nothing', async () => {
+      const shown = await (await fetch('/api/v1/admin/registry')).json();
+      const search = shown
+        .flatMap((entry: { tools: { name: string; definitionHash: string }[] }) => entry.tools)
+        .find((tool: { name: string }) => tool.name === 'search_pages');
+      server.use(
+        http.get('*/api/v1/admin/servers', () =>
+          HttpResponse.json({ error: 'upstream_unavailable', requestId: 'r' }, { status: 503 }),
+        ),
+      );
+      await returnWith({
+        kind: 'approve-batch',
+        serverId: 'mcp-wiki',
+        items: [
+          {
+            tool: 'search_pages',
+            hash: search.definitionHash,
+            classification: { risk: 'READ_ONLY', action: 'read' },
+          },
+        ],
+      });
+      await until(() => expect(text()).toContain('the batch was not sent'));
+      expect(text()).not.toContain('The definition changed after you picked it');
+      expect(approvals).toEqual([]);
+    });
   });
 
   it('stops and reports when the window runs out in the middle of the batch', async () => {
@@ -241,6 +365,10 @@ describe('AdminPage: batch approval of the tools of a foreign server', () => {
 
     await until(() => expect(text()).toContain('Approved 2 of 3 tools of'));
     expect(toolRow('wiki__create_page').querySelector('[role="alert"]')).toBeTruthy();
+    expect(text(toolRow('wiki__create_page'))).toContain(
+      'holds a higher risk for this tool than its hint',
+    );
+    expect(text(toolRow('wiki__create_page'))).not.toContain('redeploy');
     expect(approvals.map((call) => call.tool)).toEqual(WIKI_TOOLS);
   });
 });

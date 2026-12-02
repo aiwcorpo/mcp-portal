@@ -222,6 +222,18 @@ export class ResumeIntentStore {
     return null;
   }
 
+  /** Drops the slot when it holds an intent of this kind, whoever saved it; any other kind stays. */
+  discard(kind: ResumeKind): void {
+    try {
+      const raw = this.storage?.getItem(STORAGE_KEY) ?? null;
+      if (raw !== null && (JSON.parse(raw) as Partial<Stored>).intent?.kind === kind) {
+        this.storage?.removeItem(STORAGE_KEY);
+      }
+    } catch {
+      // Damaged or blocked storage: nothing to discard.
+    }
+  }
+
   clear(): void {
     try {
       this.storage?.removeItem(STORAGE_KEY);
