@@ -36,6 +36,8 @@ export interface AdminState {
   policiesApproved: string[];
   /** Foreign servers the administrator added in the mock: each brings three tools that wait for a classification. */
   foreignServers: string[];
+  /** A classification of a foreign tool keeps the fresh MFA, as the 300 s window of the gateway does, instead of using it up. */
+  mfaWindow: boolean;
 }
 
 export function initialAdminState(): AdminState {
@@ -50,6 +52,7 @@ export function initialAdminState(): AdminState {
     batch: false,
     policiesApproved: [],
     foreignServers: [],
+    mfaWindow: false,
   };
 }
 
@@ -604,6 +607,11 @@ function foreignFields(
   return { riskHint: hint, ...(RISK_ORDER[floor] > 0 ? { riskLowered: true as const } : {}) };
 }
 
+/** The BFF drops riskHint from the registry list (its RegistryTool is closed); only the pending view of a tool has it. */
+function withoutHint(fields: { riskHint?: Risk; riskLowered?: true }): { riskLowered?: true } {
+  return fields.riskLowered ? { riskLowered: true } : {};
+}
+
 /** Pairs that fit each other (CC-207). An adapter accepts only READ_ONLY with read (CC-227). */
 const ALLOWED: Record<Risk, readonly ToolAction[]> = {
   READ_ONLY: ['read'],
@@ -780,12 +788,14 @@ function mockSeedRegistry(state: Readonly<AdminState>): RegistryServer[] {
           (resolved.pending.floor && !resolved.pending.unflagged)
             ? { riskLowered: true }
             : {}),
-          ...foreignFields(
-            state,
-            seed.serverId,
-            tool.name,
-            resolved.pending.entry,
-            resolved.pending.source,
+          ...withoutHint(
+            foreignFields(
+              state,
+              seed.serverId,
+              tool.name,
+              resolved.pending.entry,
+              resolved.pending.source,
+            ),
           ),
         };
       }
@@ -950,7 +960,7 @@ export function createAdminHandlers(store: MockStore, ctx: MockContext): HttpHan
           // The BFF asks for a fresh MFA before it passes acceptRiskLowering on (CC-167).
           return stepUp();
         }
-        if (lowers || (foreign && risk !== undefined)) {
+        if ((lowers || (foreign && risk !== undefined)) && !admin().mfaWindow) {
           store.update({ mfaFresh: false });
         }
         if (fromAdapter && risk !== undefined && action !== undefined) {

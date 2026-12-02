@@ -1491,6 +1491,24 @@
         <target>polityki</target>
       </segment>
     </unit>
+    <unit id="admin.batchByHint">
+      <notes>
+        <note category="location">src/app/features/admin/admin-page.html:181,182</note>
+      </notes>
+      <segment>
+        <source> The tools of this server come without a risk. A batch gives each one its risk hint as the classification and asks for your identity (MFA) once. </source>
+        <target> Narzędzia tego serwera nie mają ryzyka. Zbiorcze zatwierdzenie nadaje każdemu z nich jego podpowiedź ryzyka jako klasyfikację i raz prosi o potwierdzenie tożsamości (MFA). </target>
+      </segment>
+    </unit>
+    <unit id="admin.batchSelectReadOnlyHint">
+      <notes>
+        <note category="location">src/app/features/admin/admin-page.html:195,197</note>
+      </notes>
+      <segment>
+        <source>Select all read-only by hint</source>
+        <target>Zaznacz wszystkie do odczytu wg podpowiedzi</target>
+      </segment>
+    </unit>
     <unit id="admin.batchSelectReadOnly">
       <notes>
         <note category="location">src/app/features/admin/admin-page.html:188,190</note>
@@ -1599,6 +1617,15 @@
         <target>Wymaga klasyfikacji: zatwierdź je osobno.</target>
       </segment>
     </unit>
+    <unit id="admin.batchExcludedHint">
+      <notes>
+        <note category="location">src/app/features/admin/admin-page.ts:126</note>
+      </notes>
+      <segment>
+        <source>The risk hint is not loaded: approve it on its own.</source>
+        <target>Podpowiedź ryzyka nie jest wczytana: zatwierdź to narzędzie osobno.</target>
+      </segment>
+    </unit>
     <unit id="admin.newCount">
       <notes>
         <note category="location">src/app/features/admin/admin-page.ts:101</note>
@@ -1660,6 +1687,15 @@
       <segment>
         <source>Switched off · <ph id="0" equiv="risk" disp="risk"/></source>
         <target>Wyłączone awaryjnie · <ph id="0" equiv="risk" disp="risk"/></target>
+      </segment>
+    </unit>
+    <unit id="admin.batchHint">
+      <notes>
+        <note category="location">src/app/features/admin/admin-page.ts:191</note>
+      </notes>
+      <segment>
+        <source>Hint applied in a batch: <ph id="0" equiv="risk" disp="riskLabel(classification.risk)"/></source>
+        <target>Podpowiedź użyta w zbiorczym zatwierdzeniu: <ph id="0" equiv="risk" disp="riskLabel(classification.risk)"/></target>
       </segment>
     </unit>
     <unit id="admin.batchSelectTool">
@@ -1849,6 +1885,24 @@
       <segment>
         <source>Reported by the running server, not reviewed in code: <ph id="0" equiv="count" disp="fromServer"/>.</source>
         <target>Zgłoszone przez działający serwer, niesprawdzone w kodzie: <ph id="0" equiv="count" disp="fromServer"/>.</target>
+      </segment>
+    </unit>
+    <unit id="admin.batchConfirm.hints">
+      <notes>
+        <note category="location">src/app/features/admin/admin-page.ts:807</note>
+      </notes>
+      <segment>
+        <source>The risk hints of <ph id="0" equiv="server" disp="name"/> are applied as the classification of <ph id="1" equiv="count" disp="total"/> tools: <ph id="2" equiv="counts" disp="counts"/>. To give a tool a higher risk, cancel and classify it on its own.</source>
+        <target>Podpowiedzi ryzyka serwera <ph id="0" equiv="server" disp="name"/> zostaną użyte jako klasyfikacja <ph id="1" equiv="count" disp="total"/> narzędzi: <ph id="2" equiv="counts" disp="counts"/>. Aby nadać narzędziu wyższe ryzyko, anuluj i sklasyfikuj je osobno.</target>
+      </segment>
+    </unit>
+    <unit id="admin.batchConfirm.mfa">
+      <notes>
+        <note category="location">src/app/features/admin/admin-page.ts:808</note>
+      </notes>
+      <segment>
+        <source>Classifying needs a fresh confirmation of your identity (MFA). One confirmation covers the whole run.</source>
+        <target>Klasyfikacja wymaga świeżego potwierdzenia tożsamości (MFA). Jedno potwierdzenie obejmuje całe zatwierdzanie.</target>
       </segment>
     </unit>
     <unit id="admin.batchConfirm.title">

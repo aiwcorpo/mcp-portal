@@ -17,27 +17,53 @@ import {
   KillSwitch,
   RegistryServer,
   RegistryTool,
+  Risk,
   ServerConfig,
 } from '../../api/generated';
 import { toApiFailure } from '../../core/api-error';
+import { stepUpUrlFor } from '../../core/auth-urls';
+import { BrowserNavigation } from '../../core/browser-navigation';
 import { failureMessage } from '../../core/error-messages';
 import { NotificationService } from '../../core/notification.service';
 import { LOADING, LoadState } from '../../core/load-state';
 import { SessionService } from '../../core/session.service';
-import { HASH, ResumeIntentStore, ResumeOf } from '../../core/resume-intent';
+import { BATCH_MAX_ITEMS, HASH, ResumeIntentStore, ResumeOf } from '../../core/resume-intent';
 import { ConfirmDialog, ConfirmDialogData } from '../../shared/confirm-dialog';
-import { Tone, riskOrUnclassified } from '../../shared/labels';
+import { Tone, riskLabel, riskOrUnclassified } from '../../shared/labels';
 import { LoadError } from '../../shared/load-error';
 import { Loading } from '../../shared/loading';
 import { StateLine } from '../../shared/state-line';
 import { neutraliseText } from '../../shared/untrusted-text';
 import { SafeTextPipe } from '../../shared/safe-text.pipe';
 import { AdminNav } from './admin-nav';
+import { ADMIN_PATH } from './admin-path';
+import { Classification } from './classification';
 import { ConnectionApproval, ConnectionApprovalIntent } from './connection-approval';
 import { AdminSystemNames } from './system-names';
 import { PolicyApprovalIntent, PolicyDiffView } from './policy-diff-view';
 import { ToolDiff } from './tool-diff';
-import { BatchExclusion, BatchItem, approveSequentially, batchExclusion } from './batch-approval';
+import {
+  BatchExclusion,
+  BatchItem,
+  BatchServer,
+  approveSequentially,
+  batchClassification,
+  batchExclusion,
+} from './batch-approval';
+
+/**
+ * A classification of a foreign tool needs a fresh MFA at the gateway for 300 s. A run that starts with less than this left
+ * asks for the confirmation first, so that the calls of one batch do not run out of the window half way.
+ */
+const FRESH_MARGIN_MS = 120_000;
+const NO_HINTS: ReadonlyMap<string, KnownHint> = new Map();
+
+/** The hint the gateway gave for the definition with this hash; a changed definition has its own. */
+interface KnownHint {
+  hash: string;
+  risk: Risk;
+}
+const HINT_READS_AT_ONCE = 6;
 
 interface ToolRow {
   tool: RegistryTool;
@@ -53,6 +79,10 @@ interface ToolRow {
   readOnly: boolean;
   /** Pending and not excluded from a batch. */
   selectable: boolean;
+  /** What a batch sends as the classification of a tool of a foreign server: its hint and the action that fits it. */
+  classification: Classification | null;
+  /** One line that tells which hint the tool gets in a batch. */
+  hintText: string | null;
   /** One line under the tool when it cannot be selected. */
   exclusionText: string | null;
   selectLabel: string;
@@ -63,6 +93,8 @@ interface ServerRow {
   name: string;
   /** The server is of kind foreign, as the list of servers says. */
   foreign: boolean;
+  /** A batch of this server applies the hints of its tools as their classification. */
+  byHint: boolean;
   pendingCount: number;
   /** The policies and resource types of the server wait for approval; its tools are blocked until then. */
   policiesPending: boolean;
@@ -90,7 +122,13 @@ const EXCLUSION_TEXTS: Record<BatchExclusion, () => string> = {
     $localize`:@@admin.batchExcludedLowering:Lowers the risk: review and approve it on its own.`,
   'needs-classification': () =>
     $localize`:@@admin.batchExcludedClassify:Needs a classification: approve it on its own.`,
+  'hint-unknown': () =>
+    $localize`:@@admin.batchExcludedHint:The risk hint is not loaded: approve it on its own.`,
 };
+
+function changedAfterPick(): string {
+  return $localize`:@@admin.batchChanged:The definition changed after you picked it, nothing was approved. Open the differences and review it again.`;
+}
 
 function changesText(created: number, changed: number): string {
   if (!created && !changed) {
@@ -111,12 +149,18 @@ function toolRow(
   tool: RegistryTool,
   switchedOff: boolean,
   foreign: boolean,
+  known: KnownHint | undefined,
 ): ToolRow {
   const pending = tool.status === 'pending_approval';
   const risk = riskOrUnclassified(tool.risk);
   // The gateway flags every waiting entry of a foreign server whose floor is above READ_ONLY, which a hint alone already
   // makes true for most tools: there it is no lowering until the administrator chooses below the hint.
-  const lowered = tool.riskLowered === true && !(foreign && tool.source === 'adapter');
+  const byHint = foreign && tool.source === 'adapter';
+  const lowered = tool.riskLowered === true && !byHint;
+  const context: BatchServer = {
+    foreign,
+    hint: known?.hash === tool.definitionHash ? known.risk : null,
+  };
   const waiting = !pending
     ? $localize`:@@admin.toolApproved:Approved · ${risk}:risk:`
     : lowered
@@ -129,9 +173,8 @@ function toolRow(
     ? $localize`:@@admin.toolSwitchedOff:Switched off · ${risk}:risk:`
     : waiting;
   const name = neutraliseText(`${server.system}__${tool.name}`).text;
-  const exclusion = pending
-    ? batchExclusion(lowered ? tool : { ...tool, riskLowered: false })
-    : null;
+  const exclusion = pending ? batchExclusion(tool, context) : null;
+  const classification = pending && exclusion === null ? batchClassification(tool, context) : null;
   return {
     tool,
     key: `${server.serverId}/${tool.name}`,
@@ -141,8 +184,12 @@ function toolRow(
     state,
     tone: switchedOff || lowered ? 'error' : pending ? 'warn' : 'neutral',
     hash: tool.definitionHash,
-    readOnly: tool.risk === 'READ_ONLY',
+    readOnly: (tool.risk ?? (byHint ? context.hint : null)) === 'READ_ONLY',
     selectable: pending && exclusion === null,
+    classification,
+    hintText: classification
+      ? $localize`:@@admin.batchHint:Hint applied in a batch: ${riskLabel(classification.risk)}:risk:`
+      : null,
     exclusionText: exclusion ? EXCLUSION_TEXTS[exclusion]() : null,
     selectLabel: $localize`:@@admin.batchSelectTool:Select ${name}:tool: for approval`,
   };
@@ -181,6 +228,7 @@ export class AdminPage implements OnInit {
   protected readonly resumedFromMfa = signal(false);
   private readonly resumeStore = inject(ResumeIntentStore);
   private readonly systemNames = inject(AdminSystemNames);
+  private readonly navigation = inject(BrowserNavigation);
   private readonly session = inject(SessionService);
 
   private readonly adminApi = inject(AdminService);
@@ -205,6 +253,10 @@ export class AdminPage implements OnInit {
   protected readonly batch = signal<BatchProgress | null>(null);
   /** Why a tool of the last batch was not approved, shown in its row until it is picked again. */
   protected readonly batchFailures = signal<ReadonlyMap<string, RowFailure>>(new Map());
+  /** Hints of the pending tools of foreign servers, by `<serverId>/<tool>`: the registry list does not carry them. */
+  private readonly hints = signal<ReadonlyMap<string, KnownHint>>(NO_HINTS);
+  private readonly hintReads = new Set<string>();
+  private readonly initialLoad: Promise<void>;
   protected readonly ignoredEntries = signal<ApprovePoliciesResult['ignoredMappingEntries']>([]);
 
   protected readonly rows = computed<ServerRow[]>(() => {
@@ -213,6 +265,7 @@ export class AdminPage implements OnInit {
       return [];
     }
     const switches = this.switches();
+    const hints = this.hints();
     const foreignIds = new Set(
       this.servers()
         .filter((entry) => entry.kind === 'foreign')
@@ -234,6 +287,7 @@ export class AdminPage implements OnInit {
                 entry.tool === tool.name,
             ),
           foreignIds.has(server.serverId),
+          hints.get(`${server.serverId}/${tool.name}`),
         ),
       );
       const pendingTools = server.tools.filter((tool) => tool.status === 'pending_approval');
@@ -244,6 +298,7 @@ export class AdminPage implements OnInit {
         server,
         name: this.systemNames.name(server.system),
         foreign: foreignIds.has(server.serverId),
+        byHint: tools.some((tool) => tool.classification !== null),
         pendingCount: pendingTools.length,
         policiesPending,
         changes: changesText(created, pendingTools.length - created),
@@ -274,7 +329,7 @@ export class AdminPage implements OnInit {
 
   constructor() {
     void this.systemNames.load();
-    void this.load();
+    this.initialLoad = this.load();
   }
 
   ngOnInit(): void {
@@ -296,6 +351,11 @@ export class AdminPage implements OnInit {
       } else if (draft?.op === 'approve-connection') {
         this.resumeConnection.set(draft);
         this.resumedFromMfa.set(true);
+      }
+      if (kept?.kind === 'approve-batch') {
+        this.resumedFromMfa.set(true);
+        this.opened.update((set) => addTo(set, kept.serverId));
+        void this.resumeBatch(kept);
       }
       this.notifications.success(
         this.resumedFromMfa()
@@ -414,6 +474,58 @@ export class AdminPage implements OnInit {
       // The switches are an addition to this view; their own page reports a failed read.
       this.switches.set([]);
     }
+    void this.readHints();
+  }
+
+  /**
+   * The hint of a pending tool of a foreign server is only in its pending definition (the BFF drops it from the list, whose
+   * schema is closed), so each one is read once per definition, a few at a time.
+   */
+  private async readHints(): Promise<void> {
+    const state = this.registry();
+    if (state.status !== 'ready') {
+      return;
+    }
+    const foreignIds = new Set(
+      this.servers()
+        .filter((entry) => entry.kind === 'foreign')
+        .map((entry) => entry.serverId),
+    );
+    const wanted = state.value
+      .filter((server) => foreignIds.has(server.serverId))
+      .flatMap((server) =>
+        server.tools
+          .filter((tool) => tool.status === 'pending_approval' && tool.source === 'adapter')
+          .map((tool) => ({
+            serverId: server.serverId,
+            tool: tool.name,
+            hash: tool.definitionHash,
+          })),
+      )
+      .filter((entry) => !this.hintReads.has(`${entry.serverId}/${entry.tool}#${entry.hash}`));
+    for (const entry of wanted) {
+      this.hintReads.add(`${entry.serverId}/${entry.tool}#${entry.hash}`);
+    }
+    const queue = [...wanted];
+    const worker = async (): Promise<void> => {
+      for (let next = queue.shift(); next; next = queue.shift()) {
+        try {
+          const pending = await firstValueFrom(
+            this.adminApi.getAdminPendingTool(next.serverId, next.tool),
+          );
+          if (pending.riskHint !== undefined && pending.pendingHash === next.hash) {
+            const risk = pending.riskHint;
+            this.hints.update((map) =>
+              new Map(map).set(`${next.serverId}/${next.tool}`, { hash: next.hash, risk }),
+            );
+          }
+        } catch {
+          // The tool then stays out of a batch with its reason; the next read of the registry tries again.
+          this.hintReads.delete(`${next.serverId}/${next.tool}#${next.hash}`);
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: HINT_READS_AT_ONCE }, worker));
   }
 
   /** A server with something waiting is open from the start; the user can still close it. */
@@ -522,9 +634,104 @@ export class AdminPage implements OnInit {
       serverId,
       tool: tool.tool.name,
       hash: tool.hash,
+      ...(tool.classification ? { classification: tool.classification } : {}),
     }));
+    if (this.stepUpFirst(serverId, items)) {
+      return;
+    }
+    await this.runBatch(row, items);
+  }
+
+  /**
+   * A classification of a foreign tool needs a fresh MFA, and the BFF only says so on the first call. Asking before the run
+   * starts keeps the whole batch inside one window; what the administrator confirmed is kept for the way to the IdP and
+   * carried out after the return ({@link resumeBatch}). Not asked again right after a return, so a login without MFA ends in
+   * the stop of the run and not in a loop.
+   */
+  private stepUpFirst(serverId: string, items: readonly BatchItem[]): boolean {
+    if (
+      !items.some((item) => item.classification) ||
+      items.length > BATCH_MAX_ITEMS ||
+      this.mfaReturned() ||
+      this.mfaFresh()
+    ) {
+      return false;
+    }
+    this.resumeStore.save(
+      {
+        kind: 'approve-batch',
+        serverId,
+        items: items.map(({ tool, hash, classification }) => ({
+          tool,
+          hash,
+          ...(classification ? { classification } : {}),
+        })),
+      },
+      this.session.username(),
+    );
+    this.navigation.assign(stepUpUrlFor(undefined, `${ADMIN_PATH}?mfa=ok`, this.navigation.origin));
+    return true;
+  }
+
+  private mfaFresh(): boolean {
+    const until = Date.parse(this.session.me()?.mfaFreshUntil ?? '');
+    return Number.isFinite(until) && until - Date.now() >= FRESH_MARGIN_MS;
+  }
+
+  /** The batch the administrator confirmed before the MFA, minus every tool whose definition is not the one that was confirmed. */
+  private async resumeBatch(intent: ResumeOf<'approve-batch'>): Promise<void> {
+    await this.initialLoad;
+    const row = this.rows().find((entry) => entry.server.serverId === intent.serverId);
+    if (!row || this.batch()) {
+      this.resumedFromMfa.set(false);
+      return;
+    }
+    const items: BatchItem[] = [];
+    const changed = new Map<string, RowFailure>();
+    for (const entry of intent.items) {
+      const tool = row.tools.find((candidate) => candidate.tool.name === entry.tool);
+      if (!tool?.pending) {
+        continue;
+      }
+      const same =
+        tool.hash === entry.hash &&
+        (entry.classification ? row.foreign && tool.tool.source === 'adapter' : tool.selectable);
+      if (same) {
+        items.push({
+          key: tool.key,
+          serverId: intent.serverId,
+          tool: entry.tool,
+          hash: entry.hash,
+          ...(entry.classification ? { classification: entry.classification } : {}),
+        });
+      } else {
+        changed.set(tool.key, {
+          text: changedAfterPick(),
+          tone: 'warning',
+        });
+      }
+    }
+    this.resumedFromMfa.set(false);
+    if (items.length) {
+      await this.runBatch(row, items, changed);
+    } else {
+      this.batchFailures.update((map) => new Map([...map, ...changed]));
+    }
+  }
+
+  /** `carried` are rows that were refused before the run started; they are shown next to the result of the run. */
+  private async runBatch(
+    row: ServerRow,
+    items: readonly BatchItem[],
+    carried: ReadonlyMap<string, RowFailure> = new Map(),
+  ): Promise<void> {
+    const serverId = row.server.serverId;
     this.batchFailures.update(
-      (map) => new Map([...map].filter(([key]) => !row.tools.some((tool) => tool.key === key))),
+      (map) =>
+        new Map([
+          ...[...map].filter(([key]) => !row.tools.some((tool) => tool.key === key)),
+          ...carried,
+        ]),
     );
     this.batch.set({ serverId, done: 0, total: items.length });
     const result = await approveSequentially(
@@ -533,6 +740,7 @@ export class AdminPage implements OnInit {
         firstValueFrom(
           this.adminApi.approveAdminTool(item.serverId, item.tool, {
             definitionHash: item.hash,
+            ...(item.classification ?? {}),
           }),
         ),
       toApiFailure,
@@ -544,7 +752,7 @@ export class AdminPage implements OnInit {
         key,
         failure.code === 'hash_mismatch'
           ? {
-              text: $localize`:@@admin.batchChanged:The definition changed after you picked it, nothing was approved. Open the differences and review it again.`,
+              text: changedAfterPick(),
               tone: 'warning',
             }
           : { text: failureMessage(failure), tone: 'error' },
@@ -592,6 +800,22 @@ export class AdminPage implements OnInit {
     if (fromServer) {
       parts.push(
         $localize`:@@admin.batchConfirm.server:Reported by the running server, not reviewed in code: ${fromServer}:count:.`,
+      );
+    }
+    const classified = picked.filter((tool) => tool.classification);
+    if (classified.length) {
+      const total = classified.length;
+      const counts = (['READ_ONLY', 'UPDATE', 'DESTRUCTIVE'] as const)
+        .map(
+          (risk) =>
+            [risk, classified.filter((tool) => tool.classification?.risk === risk).length] as const,
+        )
+        .filter(([, number]) => number > 0)
+        .map(([risk, number]) => `${riskLabel(risk)} ${number}`)
+        .join(', ');
+      parts.push(
+        $localize`:@@admin.batchConfirm.hints:The risk hints of ${name}:server: are applied as the classification of ${total}:count: tools: ${counts}:counts:. To give a tool a higher risk, cancel and classify it on its own.`,
+        $localize`:@@admin.batchConfirm.mfa:Classifying needs a fresh confirmation of your identity (MFA). One confirmation covers the whole run.`,
       );
     }
     const confirmed = await firstValueFrom(

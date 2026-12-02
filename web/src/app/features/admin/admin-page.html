@@ -176,6 +176,12 @@
               <tr role="row" class="tool batch-bar">
                 <td role="cell" class="c-toggle"></td>
                 <td role="cell" colspan="4">
+                  @if (row.byHint) {
+                    <p class="note muted batch-hint" i18n="@@admin.batchByHint">
+                      The tools of this server come without a risk. A batch gives each one its risk
+                      hint as the classification and asks for your identity (MFA) once.
+                    </p>
+                  }
                   <div class="batch-actions">
                     <button
                       mat-flat-button
@@ -184,9 +190,15 @@
                       [disabled]="batch() !== null || !hasReadOnly(row)"
                       (click)="selectAll(row, true)"
                     >
-                      <ng-container i18n="@@admin.batchSelectReadOnly"
-                        >Select all read-only</ng-container
-                      >
+                      @if (row.byHint) {
+                        <ng-container i18n="@@admin.batchSelectReadOnlyHint"
+                          >Select all read-only by hint</ng-container
+                        >
+                      } @else {
+                        <ng-container i18n="@@admin.batchSelectReadOnly"
+                          >Select all read-only</ng-container
+                        >
+                      }
                       <span class="visually-hidden"> ({{ row.name }})</span>
                     </button>
                     <button
@@ -247,6 +259,9 @@
                     <span class="note muted" [id]="'why-' + item.key.replace('/', '-')">{{
                       item.exclusionText
                     }}</span>
+                  }
+                  @if (item.hintText) {
+                    <span class="note muted">{{ item.hintText }}</span>
                   }
                   @if (batchFailures().get(item.key); as failure) {
                     <app-state [kind]="failure.tone">{{ failure.text }}</app-state>

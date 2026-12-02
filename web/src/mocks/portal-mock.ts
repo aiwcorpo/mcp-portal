@@ -514,7 +514,13 @@ export function createMockHandlers(store: MockStore, baseUrl = ''): HttpHandler[
       }
       // The contract handler sets the CSRF cookie on GET /me; answering instead of it must do the same.
       const me = portalBffExample('getMe', 'admin');
-      return HttpResponse.json(await me.json(), {
+      const body = (await me.json()) as Record<string, unknown>;
+      // The example holds a fixed date; the window follows the mock's own idea of a fresh MFA.
+      delete body['mfaFreshUntil'];
+      if (store.state.mfaFresh) {
+        body['mfaFreshUntil'] = new Date(Date.now() + 300_000).toISOString();
+      }
+      return HttpResponse.json(body, {
         headers: {
           'Set-Cookie': `${XSRF_COOKIE}=${MOCK_XSRF_TOKEN}; Path=/; Secure; SameSite=Strict`,
           'X-Request-Id': MOCK_REQUEST_ID,

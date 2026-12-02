@@ -19,6 +19,12 @@ export type ResumeIntent =
       /** The classification the administrator chose for a tool of an adapter; both or neither. */
       classification?: { risk: Risk; action: ToolAction };
     }
+  | {
+      kind: 'approve-batch';
+      serverId: string;
+      /** The tools the administrator confirmed, each with the hash it saw and the classification the batch sends. */
+      items: { tool: string; hash: string; classification?: { risk: Risk; action: ToolAction } }[];
+    }
   | { kind: 'lift-kill-switch'; serverId: string; tool: string | null; setAt: string }
   | { kind: 'admin-draft'; page: string; draft: string }
   | { kind: 'enroll-authenticator' }
@@ -36,6 +42,8 @@ const TIMESTAMP = /^[0-9TZ:.+-]{1,40}$/;
 const ADMIN_PAGE = /^\/admin(?:\/[a-z-]{1,40}){0,3}$/;
 /** An edit form of the administration without secrets; a bigger one is not kept and the user types it again. */
 export const DRAFT_MAX = 16_000;
+/** A batch kept for the way to the IdP; sessionStorage holds far more, the limit only keeps a damaged slot small. */
+export const BATCH_MAX_ITEMS = 500;
 export const HASH = /^[A-Za-z0-9+/=_:-]{1,200}$/;
 const RISKS: readonly unknown[] = ['READ_ONLY', 'UPDATE', 'DESTRUCTIVE'];
 const ACTIONS: readonly unknown[] = ['read', 'update', 'delete', 'admin'];
@@ -90,6 +98,28 @@ function valid(intent: unknown): intent is ResumeIntent {
         typeof candidate['acceptRiskLowering'] === 'boolean' &&
         validClassification(candidate['classification'])
       );
+    case 'approve-batch': {
+      const items = candidate['items'];
+      return (
+        typeof candidate['serverId'] === 'string' &&
+        IDENTIFIER.test(candidate['serverId']) &&
+        Array.isArray(items) &&
+        items.length > 0 &&
+        items.length <= BATCH_MAX_ITEMS &&
+        items.every((item: unknown) => {
+          const entry = item as Record<string, unknown> | null;
+          return (
+            entry !== null &&
+            typeof entry === 'object' &&
+            typeof entry['tool'] === 'string' &&
+            IDENTIFIER.test(entry['tool']) &&
+            typeof entry['hash'] === 'string' &&
+            HASH.test(entry['hash']) &&
+            validClassification(entry['classification'])
+          );
+        })
+      );
+    }
     case 'lift-kill-switch':
       return (
         typeof candidate['serverId'] === 'string' &&

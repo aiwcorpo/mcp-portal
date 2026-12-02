@@ -54,3 +54,52 @@ describe('ResumeIntentStore admin drafts', () => {
     expect(store.takeAny('anna', now)).toBeNull();
   });
 });
+
+describe('ResumeIntentStore approve-batch', () => {
+  let store: ResumeIntentStore;
+  const hash = 'sha256:' + 'a'.repeat(64);
+
+  beforeEach(() => {
+    sessionStorage.clear();
+    store = TestBed.inject(ResumeIntentStore);
+  });
+
+  it('gives a confirmed batch back once, with the classification of each tool', () => {
+    const intent = {
+      kind: 'approve-batch' as const,
+      serverId: 'mcp-gitlab',
+      items: [
+        {
+          tool: 'list_projects',
+          hash,
+          classification: { risk: 'READ_ONLY' as const, action: 'read' as const },
+        },
+        { tool: 'create_issue', hash },
+      ],
+    };
+    store.save(intent, 'anna');
+    expect(store.take('approve-batch', 'jan')).toBeNull();
+    store.save(intent, 'anna');
+    expect(store.take('approve-batch', 'anna')).toEqual(intent);
+    expect(store.take('approve-batch', 'anna')).toBeNull();
+  });
+
+  it('drops a batch that is empty, too long or has an odd tool, hash or classification', () => {
+    const item = { tool: 'list_projects', hash };
+    const odd = [
+      { serverId: 'mcp-gitlab', items: [] },
+      { serverId: 'mcp-gitlab', items: Array.from({ length: 501 }, () => item) },
+      { serverId: 'mcp-gitlab', items: [{ ...item, tool: 'a b' }] },
+      { serverId: 'mcp-gitlab', items: [{ ...item, hash: 'x y' }] },
+      {
+        serverId: 'mcp-gitlab',
+        items: [{ ...item, classification: { risk: 'HIGH', action: 'read' } }],
+      },
+      { serverId: 'a b', items: [item] },
+    ];
+    for (const body of odd) {
+      store.save({ kind: 'approve-batch', ...body } as never, 'anna');
+      expect(store.take('approve-batch', 'anna')).toBeNull();
+    }
+  });
+});
