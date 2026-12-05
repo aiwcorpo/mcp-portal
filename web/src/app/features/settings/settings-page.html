@@ -1,0 +1,67 @@
+<h1 i18n="@@settings.title">Settings</h1>
+
+@let current = state();
+@if (current.status === 'loading') {
+  <app-loading />
+} @else if (current.status === 'error') {
+  <app-load-error [failure]="current.failure" (retry)="load()" />
+} @else {
+  @let v = current.value;
+  <p class="lead" i18n="@@settings.lead">
+    Before some operations the gateway asks you for a code from your authenticator. This is the
+    level at which it asks.
+  </p>
+
+  <dl class="facts">
+    <dt i18n="@@settings.floor">Lowest level of this installation</dt>
+    <dd>{{ levelName(v.floor) }}</dd>
+    <dt i18n="@@settings.default">Default level</dt>
+    <dd>{{ levelName(v.default) }}</dd>
+    <dt i18n="@@settings.effective">Your level now</dt>
+    <dd>{{ levelName(v.effectiveLevel) }}</dd>
+  </dl>
+
+  @if (problem(); as message) {
+    <p class="problem" role="alert">{{ message }}</p>
+  }
+
+  @if (v.userChoice) {
+    <form (ngSubmit)="save()" novalidate>
+      <div class="field">
+        <label for="level" i18n="@@settings.choose">Your level</label>
+        <select
+          id="level"
+          name="level"
+          aria-describedby="level-hint"
+          [disabled]="busy()"
+          [ngModel]="choice()"
+          (ngModelChange)="choice.set($event)"
+        >
+          <option [value]="useDefault">
+            <ng-container i18n="@@settings.useDefault">Use the default</ng-container>
+            ({{ levelName(v.default) }})
+          </option>
+          @for (level of options(); track level) {
+            <option [value]="level">{{ levelName(level) }}</option>
+          }
+        </select>
+        <p id="level-hint" class="hint" i18n="@@settings.chooseHint">
+          You can choose the lowest level or higher. Choosing a lower level than you have now asks
+          for your identity (MFA) again.
+        </p>
+      </div>
+      <button mat-flat-button type="submit" [disabled]="!dirty() || busy()">
+        <ng-container i18n="@@settings.save">Save</ng-container>
+      </button>
+    </form>
+  } @else {
+    <p i18n="@@settings.fixedNote" role="status">
+      On this installation the level is set by an administrator. You cannot choose your own.
+    </p>
+    @if (keptRaise(); as raised) {
+      <p class="hint" i18n="@@settings.keptRaise">
+        A level you chose earlier stays: {{ levelName(raised) }}. A lower choice would not count.
+      </p>
+    }
+  }
+}

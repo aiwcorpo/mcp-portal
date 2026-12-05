@@ -45,4 +45,9 @@ export const ADMIN_ROUTES: Routes = [
     title: $localize`:@@route.killSwitches:Emergency switches`,
     loadComponent: () => import('./kill-switches-page').then((m) => m.KillSwitchesPage),
   },
+  {
+    path: 'security',
+    title: $localize`:@@route.adminSecurity:Security settings`,
+    loadComponent: () => import('./security-page').then((m) => m.SecurityPage),
+  },
 ];

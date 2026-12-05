@@ -3,7 +3,7 @@ import { HttpResponse, http } from 'msw';
 import { ResumeIntentStore } from '../../core/resume-intent';
 import { SessionService } from '../../core/session.service';
 import { seedForeignServer } from '../../../mocks/dynamic-mock';
-import { changePendingDefinition } from '../../../mocks/admin-mock';
+import { changePendingDefinition, mockRegistry } from '../../../mocks/admin-mock';
 import { useMockApi } from '../../../testing/mock-api';
 import { button, configureTestApp, openRoute, text, until } from '../../../testing/test-app';
 
@@ -92,23 +92,51 @@ describe('AdminPage: batch approval of the tools of a foreign server', () => {
     button('Approve 3', dialog()).click();
   }
 
-  it('keeps a tool out when its hint cannot be read, with the reason, and shows the hint of the others', async () => {
-    server.use(
-      http.get('*/tools/create_page/pending', () =>
-        HttpResponse.json({ error: 'upstream_unavailable', requestId: 'r' }, { status: 503 }),
-      ),
-    );
-    configureTestApp();
-    await TestBed.inject(SessionService).load();
-    await openRoute('/admin');
-    await until(() => expect(checkbox('wiki__search_pages').disabled).toBe(false));
-    await until(() => expect(checkbox('wiki__delete_page').disabled).toBe(false));
-    expect(checkbox('wiki__create_page').disabled).toBe(true);
-    expect(text(toolRow('wiki__create_page'))).toContain(
-      'The risk hint is not loaded: approve it on its own.',
-    );
+  it('reads no pending definition when the list carries the hints', async () => {
+    const reads: string[] = [];
+    server.events.on('request:start', ({ request }) => {
+      if (request.method === 'GET' && /\/tools\/[^/]+\/pending$/.test(request.url)) {
+        reads.push(request.url);
+      }
+    });
+    await openAdmin();
     expect(text(toolRow('wiki__search_pages'))).toContain('Hint applied in a batch: Read');
     expect(text(toolRow('wiki__delete_page'))).toContain('Hint applied in a batch: Delete');
+    expect(reads).toEqual([]);
+  });
+
+  describe('against a gateway whose list has no hint', () => {
+    beforeEach(() => {
+      server.use(
+        http.get('*/api/v1/admin/registry', () =>
+          HttpResponse.json(
+            mockRegistry(store.state).map((entry) => ({
+              ...entry,
+              tools: entry.tools.map((tool) => ({ ...tool, riskHint: undefined })),
+            })),
+          ),
+        ),
+      );
+    });
+
+    it('reads the hint of each pending tool and keeps one out when it cannot be read', async () => {
+      server.use(
+        http.get('*/tools/create_page/pending', () =>
+          HttpResponse.json({ error: 'upstream_unavailable', requestId: 'r' }, { status: 503 }),
+        ),
+      );
+      configureTestApp();
+      await TestBed.inject(SessionService).load();
+      await openRoute('/admin');
+      await until(() => expect(checkbox('wiki__search_pages').disabled).toBe(false));
+      await until(() => expect(checkbox('wiki__delete_page').disabled).toBe(false));
+      expect(checkbox('wiki__create_page').disabled).toBe(true);
+      expect(text(toolRow('wiki__create_page'))).toContain(
+        'The risk hint is not loaded: approve it on its own.',
+      );
+      expect(text(toolRow('wiki__search_pages'))).toContain('Hint applied in a batch: Read');
+      expect(text(toolRow('wiki__delete_page'))).toContain('Hint applied in a batch: Delete');
+    });
   });
 
   it('shows the hint each tool gets', async () => {

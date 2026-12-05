@@ -1,7 +1,6 @@
 import { Risk, RegistryTool } from '../../api/generated';
 import { ApiFailure } from '../../core/api-error';
 import { Classification, FITTING_ACTIONS } from './classification';
-import { RISK_ORDER } from './definition-diff';
 
 /**
  * Why a pending definition is not part of a batch. A risk lowering needs the fresh MFA and a confirmation of its own, a
@@ -18,32 +17,19 @@ export interface BatchServer {
   foreign: boolean;
   /** The risk hint of the pending definition; null when the gateway gave none or it was not read yet. */
   hint: Risk | null;
-  /** The risk of the approved entry of the same tool, when there is one: the floor that classifying at the hint may fall below. */
-  earlier?: Risk | null;
 }
 
 export const PLAIN_SERVER: BatchServer = { foreign: false, hint: null };
-
-/**
- * The gateway sets riskLowered on every entry of a foreign server whose floor is above READ_ONLY, which a hint above READ_ONLY
- * alone already causes, so the flag proves a lowering only when the hint itself cannot be the reason: a READ_ONLY hint (the floor
- * then comes from an earlier version or classification), or an approved entry above the hint.
- */
-function lowersBelowFloor(tool: RegistryTool, server: BatchServer): boolean {
-  if (tool.riskLowered !== true || server.hint === null) {
-    return false;
-  }
-  return (
-    server.hint === 'READ_ONLY' ||
-    (server.earlier != null && RISK_ORDER[server.earlier] > RISK_ORDER[server.hint])
-  );
-}
 
 /** A pending entry of a foreign server that comes from the connector: it has no risk and action of its own. */
 function classifiedByHint(tool: RegistryTool, server: BatchServer): boolean {
   return server.foreign && tool.source === 'adapter';
 }
 
+/**
+ * The gateway sets riskLowered only for a real lowering, also on an entry of a foreign server: the hint lies below the
+ * highest risk or hint recorded for the name. Such an entry never goes into a batch, whatever its hint says.
+ */
 export function batchExclusion(
   tool: RegistryTool,
   server: BatchServer = PLAIN_SERVER,
@@ -51,15 +37,11 @@ export function batchExclusion(
   if (tool.status !== 'pending_approval') {
     return null;
   }
-  const byHint = classifiedByHint(tool, server);
-  if (tool.riskLowered === true && !byHint) {
+  if (tool.riskLowered === true) {
     return 'risk-lowered';
   }
-  if (byHint) {
-    if (server.hint === null) {
-      return 'hint-unknown';
-    }
-    return lowersBelowFloor(tool, server) ? 'risk-lowered' : null;
+  if (classifiedByHint(tool, server)) {
+    return server.hint === null ? 'hint-unknown' : null;
   }
   // Same test as the single approval (ToolDiff.fromAdapter): an adapter entry is approved only together with a classification.
   if (tool.source === 'adapter' || tool.risk === undefined || tool.action === undefined) {

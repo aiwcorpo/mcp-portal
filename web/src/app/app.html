@@ -61,6 +61,13 @@
           i18n="@@nav.logs"
           >Audit logs</a
         >
+        <a
+          routerLink="/settings"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          i18n="@@nav.settings"
+          >Settings</a
+        >
         @if (session.isAdmin()) {
           <a
             routerLink="/admin"

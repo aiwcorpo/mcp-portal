@@ -6,7 +6,7 @@ import { Risk, ToolAction } from '../api/generated';
  * What the user asked for just before the browser left for the fresh MFA (step_up_required). After the return the
  * portal carries it out once, so the user does not click the same button twice (U12). The parameters are
  * identifiers only: never a token, a key or a password, which is why a form with a secret is not resumable.
- * `admin-draft` keeps the fields of an administration form (no secret among them) so that the edit is not lost on the
+ * `admin-draft` keeps the fields of an administration form (or of the page of the user's own settings) (no secret among them) so that the edit is not lost on the
  * way to the IdP; the page fills the form again and the administrator saves with one more click.
  */
 export type ResumeIntent =
@@ -39,7 +39,7 @@ export const RESUME_TTL_MS = 5 * 60_000;
 
 const IDENTIFIER = /^[A-Za-z0-9._:-]{1,128}$/;
 const TIMESTAMP = /^[0-9TZ:.+-]{1,40}$/;
-const ADMIN_PAGE = /^\/admin(?:\/[a-z-]{1,40}){0,3}$/;
+const ADMIN_PAGE = /^\/(?:admin(?:\/[a-z-]{1,40}){0,3}|settings)$/;
 /** An edit form of the administration without secrets; a bigger one is not kept and the user types it again. */
 export const DRAFT_MAX = 16_000;
 /** A batch kept for the way to the IdP; sessionStorage holds far more, the limit only keeps a damaged slot small. */

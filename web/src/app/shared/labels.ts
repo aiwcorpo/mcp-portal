@@ -1,5 +1,6 @@
 import {
   CatalogAction,
+  ConfirmationLevel,
   CatalogStatus,
   Connection,
   ConnectionStatus,
@@ -189,4 +190,21 @@ const CONNECTION_STATUS_TONES: Record<ConnectionStatus, Tone> = {
 
 export function connectionStatusTone(status: ConnectionStatus): Tone {
   return CONNECTION_STATUS_TONES[status];
+}
+
+const LEVEL_LABELS: Record<ConfirmationLevel, () => string> = {
+  none: () => $localize`:@@confirmationLevel.none:No code`,
+  destructive: () => $localize`:@@confirmationLevel.destructive:A code for irreversible operations`,
+  writes: () => $localize`:@@confirmationLevel.writes:A code for every operation that changes data`,
+};
+
+export function levelLabel(level: ConfirmationLevel): string {
+  return LEVEL_LABELS[level]();
+}
+
+/** Lowest to highest, the order in which a level asks for more. */
+export const LEVELS: readonly ConfirmationLevel[] = ['none', 'destructive', 'writes'];
+
+export function levelRank(level: ConfirmationLevel): number {
+  return LEVELS.indexOf(level);
 }

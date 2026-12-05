@@ -69,6 +69,24 @@ const MESSAGES: Record<PortalErrorCode, () => string> = {
     $localize`:@@error.precondition_failed:Someone changed this in the meantime. Reload the data and make your change again.`,
   precondition_required: () =>
     $localize`:@@error.precondition_required:The data has to be loaded before it can be changed. Reload the page.`,
+  admin_mfa_max_age_out_of_range: () =>
+    $localize`:@@error.admin_mfa_max_age_out_of_range:The confirmation window is outside the range the gateway accepts now.`,
+  confirmation_floor_below_minimum: () =>
+    $localize`:@@error.confirmation_floor_below_minimum:The lowest level is below the minimum the gateway accepts now.`,
+  confirmation_default_below_floor: () =>
+    $localize`:@@error.confirmation_default_below_floor:The default level cannot be lower than the lowest level.`,
+  confirmation_user_choice_not_allowed: () =>
+    $localize`:@@error.confirmation_user_choice_not_allowed:The operator of this installation does not allow users to choose their level.`,
+  auto_accept_not_allowed: () =>
+    $localize`:@@error.auto_accept_not_allowed:The operator of this installation does not allow accepting description changes automatically.`,
+  always_confirm_not_applicable: () =>
+    $localize`:@@error.always_confirm_not_applicable:A tool that only reads has no code to require.`,
+  tool_not_approved: () =>
+    $localize`:@@error.tool_not_approved:Approve the tool first. Only an approved tool can be marked.`,
+  confirmation_level_fixed: () =>
+    $localize`:@@error.confirmation_level_fixed:This installation does not let users choose their level.`,
+  confirmation_level_below_floor: () =>
+    $localize`:@@error.confirmation_level_below_floor:That level is below the lowest one this installation allows.`,
   flow_invalid: () =>
     $localize`:@@error.flow_invalid:The connection link expired or was already used. Start again.`,
   provider_error: () =>

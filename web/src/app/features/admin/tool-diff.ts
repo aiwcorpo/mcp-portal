@@ -113,16 +113,15 @@ export class ToolDiff {
     const { approvedEntry, pendingEntry } = state.value;
     const change = riskChange(approvedEntry, pendingEntry);
     const diff = diffDefinitions(approvedEntry, pendingEntry);
-    // Only an entry of a foreign server carries a hint. It is the floor of the classification, and the gateway reports
-    // riskLowered for any such entry whose floor is above READ_ONLY, so the flag says nothing the dialog does not.
+    // Only an entry of a foreign server carries a hint. It is the floor of the classification.
     const riskHint = state.value.riskHint ?? null;
     const foreign = this.foreign() || riskHint !== null;
     return {
       value: state.value,
       diff,
       riskText: riskChangeText(change, approvedEntry, pendingEntry),
-      // The gateway's flag (the risk floor, CC-167) is the authority; the local comparison only adds to it.
-      riskLowered: riskHint === null && (state.value.riskLowered === true || change === 'lowered'),
+      // The gateway's flag (the risk floor) is the authority; the local comparison only adds to it.
+      riskLowered: state.value.riskLowered === true || change === 'lowered',
       riskHint,
       foreign,
       riskFrom: approvedEntry?.risk ?? null,

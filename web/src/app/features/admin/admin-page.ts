@@ -13,6 +13,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
 import {
   AdminService,
+  AlwaysConfirmList,
   ApprovePoliciesResult,
   KillSwitch,
   RegistryServer,
@@ -20,6 +21,7 @@ import {
   Risk,
   ServerConfig,
 } from '../../api/generated';
+import { AdminStepUp } from '../../core/admin-step-up';
 import { toApiFailure } from '../../core/api-error';
 import { stepUpUrlFor } from '../../core/auth-urls';
 import { BrowserNavigation } from '../../core/browser-navigation';
@@ -58,12 +60,10 @@ import {
 const FRESH_MARGIN_MS = 120_000;
 const NO_HINTS: ReadonlyMap<string, KnownHint> = new Map();
 
-/** The hint the gateway gave for the definition with this hash; a changed definition has its own. */
+/** The hint read from the pending definition of a tool whose list entry has none (a gateway older than the list hint). */
 interface KnownHint {
   hash: string;
   risk: Risk;
-  /** The risk of the approved entry the pending definition replaces, when there is one. */
-  approved: Risk | null;
 }
 const HINT_READS_AT_ONCE = 6;
 
@@ -88,6 +88,26 @@ interface ToolRow {
   /** One line under the tool when it cannot be selected. */
   exclusionText: string | null;
   selectLabel: string;
+  /** An approved tool whose risk is UPDATE or DESTRUCTIVE: the only kind that can be marked to always need a code. */
+  markable: boolean;
+  marked: boolean;
+  markLabel: string;
+}
+
+/** One mark of the list under the registry: the tool may be gone from it, and the mark can still be removed. */
+interface MarkRow {
+  key: string;
+  serverId: string;
+  tool: string;
+  name: string;
+  registered: boolean;
+}
+
+/** The removal of a mark that waits for the fresh MFA, kept as an admin draft of this page. */
+interface MarkRemovalIntent {
+  op: 'remove-mark';
+  serverId: string;
+  tool: string;
 }
 
 interface ServerRow {
@@ -159,15 +179,11 @@ function toolRow(
 ): ToolRow {
   const pending = tool.status === 'pending_approval';
   const risk = riskOrUnclassified(tool.risk);
-  // The gateway flags every waiting entry of a foreign server whose floor is above READ_ONLY, which a hint alone already
-  // makes true for most tools: there it is no lowering until the administrator chooses below the hint.
+  // The gateway flags riskLowered only for a real lowering, also on a foreign server, so the flag is taken as it is.
   const byHint = foreign && tool.source === 'adapter';
-  const lowered = tool.riskLowered === true && !byHint;
-  const context: BatchServer = {
-    foreign,
-    hint: known?.hash === tool.definitionHash ? known.risk : null,
-    earlier: known?.hash === tool.definitionHash ? known.approved : null,
-  };
+  const lowered = tool.riskLowered === true;
+  const hint = tool.riskHint ?? (known?.hash === tool.definitionHash ? known.risk : null);
+  const context: BatchServer = { foreign, hint };
   const waiting = !pending
     ? $localize`:@@admin.toolApproved:Approved · ${risk}:risk:`
     : lowered
@@ -191,7 +207,7 @@ function toolRow(
     state,
     tone: switchedOff || lowered ? 'error' : pending ? 'warn' : 'neutral',
     hash: tool.definitionHash,
-    readOnly: (tool.risk ?? (byHint ? context.hint : null)) === 'READ_ONLY',
+    readOnly: (tool.risk ?? (byHint ? hint : null)) === 'READ_ONLY',
     selectable: pending && exclusion === null,
     classification,
     hintText: classification
@@ -199,6 +215,9 @@ function toolRow(
       : null,
     exclusionText: exclusion ? EXCLUSION_TEXTS[exclusion]() : null,
     selectLabel: $localize`:@@admin.batchSelectTool:Select ${name}:tool: for approval`,
+    markable: !pending && (tool.risk === 'UPDATE' || tool.risk === 'DESTRUCTIVE'),
+    marked: tool.alwaysConfirm === true,
+    markLabel: $localize`:@@admin.markLabel:Always require a code (${name}:tool:)`,
   };
 }
 
@@ -237,6 +256,7 @@ export class AdminPage implements OnInit {
   private readonly systemNames = inject(AdminSystemNames);
   private readonly navigation = inject(BrowserNavigation);
   private readonly session = inject(SessionService);
+  private readonly stepUp = inject(AdminStepUp);
 
   private readonly adminApi = inject(AdminService);
 
@@ -245,6 +265,9 @@ export class AdminPage implements OnInit {
   protected readonly registry = signal<LoadState<RegistryServer[]>>(LOADING);
   /** The emergency switches that are on; a failed read leaves the list empty, the registry is shown anyway. */
   protected readonly switches = signal<readonly KillSwitch[]>([]);
+  /** The tools marked to always need a code, including ones that left the registry. */
+  protected readonly marks = signal<AlwaysConfirmList['marks']>([]);
+  protected readonly markBusy = signal<ReadonlySet<string>>(new Set());
   protected readonly opened = signal<ReadonlySet<string>>(new Set());
   protected readonly closedByUser = signal<ReadonlySet<string>>(new Set());
   protected readonly diffOpen = signal<ReadonlySet<string>>(new Set());
@@ -260,7 +283,7 @@ export class AdminPage implements OnInit {
   protected readonly batch = signal<BatchProgress | null>(null);
   /** Why a tool of the last batch was not approved, shown in its row until it is picked again. */
   protected readonly batchFailures = signal<ReadonlyMap<string, RowFailure>>(new Map());
-  /** Hints of the pending tools of foreign servers, by `<serverId>/<tool>`: the registry list does not carry them. */
+  /** Hints read one by one for pending tools whose list entry has none, by `<serverId>/<tool>`. */
   private readonly hints = signal<ReadonlyMap<string, KnownHint>>(NO_HINTS);
   private readonly hintReads = new Set<string>();
   private readonly initialLoad: Promise<void>;
@@ -325,6 +348,15 @@ export class AdminPage implements OnInit {
       };
     });
   });
+  protected readonly markRows = computed<MarkRow[]>(() =>
+    this.marks().map((mark) => ({
+      key: `${mark.serverId}/${mark.tool}`,
+      serverId: mark.serverId,
+      tool: mark.tool,
+      name: neutraliseText(`${mark.serverId.replace(/^mcp-/, '')}__${mark.tool}`).text,
+      registered: mark.registered !== false,
+    })),
+  );
   protected readonly pendingConnections = computed(() =>
     this.servers()
       .filter((server) => server.pendingConnection !== null)
@@ -361,6 +393,11 @@ export class AdminPage implements OnInit {
       } else if (draft?.op === 'approve-connection') {
         this.resumeConnection.set(draft);
         this.resumedFromMfa.set(true);
+      }
+      const removal = this.markRemovalOf(kept);
+      if (removal) {
+        this.resumedFromMfa.set(true);
+        void this.removeMark(removal.serverId, removal.tool, true);
       }
       if (kept?.kind === 'approve-batch') {
         this.resumedFromMfa.set(true);
@@ -412,6 +449,86 @@ export class AdminPage implements OnInit {
       return null;
     } catch {
       return null;
+    }
+  }
+
+  private markRemovalOf(kept: ReturnType<ResumeIntentStore['takeAny']>): MarkRemovalIntent | null {
+    if (kept?.kind !== 'admin-draft' || kept.page !== ADMIN_PATH) {
+      return null;
+    }
+    try {
+      const parsed = JSON.parse(kept.draft) as Partial<MarkRemovalIntent>;
+      return parsed.op === 'remove-mark' &&
+        typeof parsed.serverId === 'string' &&
+        /^[A-Za-z0-9._:-]{1,128}$/.test(parsed.serverId) &&
+        typeof parsed.tool === 'string' &&
+        /^[A-Za-z0-9._:-]{1,128}$/.test(parsed.tool)
+        ? { op: 'remove-mark', serverId: parsed.serverId, tool: parsed.tool }
+        : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** Setting the mark tightens and needs no second factor; removing it needs one. */
+  protected async toggleMark(server: RegistryServer, tool: ToolRow): Promise<void> {
+    if (tool.marked) {
+      await this.removeMark(server.serverId, tool.tool.name, false);
+    } else {
+      await this.setMark(server.serverId, tool.tool.name, tool.name);
+    }
+  }
+
+  protected removeListedMark(mark: MarkRow): Promise<void> {
+    return this.removeMark(mark.serverId, mark.tool, false);
+  }
+
+  private markBusyFor(key: string, busy: boolean): void {
+    this.markBusy.update((set) => (busy ? addTo(set, key) : removeFrom(set, key)));
+  }
+
+  private async setMark(serverId: string, tool: string, name: string): Promise<void> {
+    const key = `${serverId}/${tool}`;
+    if (this.markBusy().has(key)) {
+      return;
+    }
+    this.markBusyFor(key, true);
+    try {
+      await firstValueFrom(this.adminApi.putAdminToolAlwaysConfirm(serverId, tool));
+      this.notifications.success(
+        $localize`:@@admin.markSet:${name}:tool: now always asks for a code.`,
+      );
+      await this.read();
+    } catch (error) {
+      this.notifications.failure(toApiFailure(error));
+    } finally {
+      this.markBusyFor(key, false);
+    }
+  }
+
+  private async removeMark(serverId: string, tool: string, returned: boolean): Promise<void> {
+    const key = `${serverId}/${tool}`;
+    if (this.markBusy().has(key)) {
+      return;
+    }
+    this.markBusyFor(key, true);
+    try {
+      await firstValueFrom(this.adminApi.deleteAdminToolAlwaysConfirm(serverId, tool));
+      this.notifications.success(
+        $localize`:@@admin.markRemoved:The tool no longer always asks for a code.`,
+      );
+      await this.read();
+    } catch (error) {
+      const failure = toApiFailure(error);
+      const draft: MarkRemovalIntent = { op: 'remove-mark', serverId, tool };
+      if (!this.stepUp.redirectIfRequired(failure, ADMIN_PATH, draft, returned)) {
+        this.notifications.failure(failure);
+        if (failure.status === 404) {
+          await this.read();
+        }
+      }
+    } finally {
+      this.markBusyFor(key, false);
     }
   }
 
@@ -489,12 +606,18 @@ export class AdminPage implements OnInit {
       // The switches are an addition to this view; their own page reports a failed read.
       this.switches.set([]);
     }
+    try {
+      this.marks.set((await firstValueFrom(this.adminApi.listAdminAlwaysConfirm())).marks);
+    } catch {
+      // The marks are an addition to this view; the toggle of each tool still shows its own state.
+      this.marks.set([]);
+    }
     this.hintsDone = Promise.all([this.hintsDone, this.readHints()]).then(() => undefined);
   }
 
   /**
-   * The hint of a pending tool of a foreign server is only in its pending definition (the BFF drops it from the list, whose
-   * schema is closed), so each one is read once per definition, a few at a time.
+   * The list carries riskHint for a pending tool of a foreign server. Only when an entry lacks it (a gateway that does not
+   * send it yet) the pending definition is read, once per definition, a few at a time.
    */
   private async readHints(): Promise<void> {
     const state = this.registry();
@@ -510,7 +633,12 @@ export class AdminPage implements OnInit {
       .filter((server) => foreignIds.has(server.serverId))
       .flatMap((server) =>
         server.tools
-          .filter((tool) => tool.status === 'pending_approval' && tool.source === 'adapter')
+          .filter(
+            (tool) =>
+              tool.status === 'pending_approval' &&
+              tool.source === 'adapter' &&
+              tool.riskHint === undefined,
+          )
           .map((tool) => ({
             serverId: server.serverId,
             tool: tool.name,
@@ -530,13 +658,8 @@ export class AdminPage implements OnInit {
           );
           if (pending.riskHint !== undefined && pending.pendingHash === next.hash) {
             const risk = pending.riskHint;
-            const approved = pending.approvedEntry?.risk ?? null;
             this.hints.update((map) =>
-              new Map(map).set(`${next.serverId}/${next.tool}`, {
-                hash: next.hash,
-                risk,
-                approved,
-              }),
+              new Map(map).set(`${next.serverId}/${next.tool}`, { hash: next.hash, risk }),
             );
           }
         } catch {

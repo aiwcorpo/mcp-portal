@@ -286,6 +286,18 @@
                   {{ item.state }}
                 </td>
                 <td role="cell" class="c-actions">
+                  @if (item.markable) {
+                    <label class="mark">
+                      <input
+                        type="checkbox"
+                        [checked]="item.marked"
+                        [disabled]="markBusy().has(item.key)"
+                        [attr.aria-label]="item.markLabel"
+                        (change)="toggleMark(row.server, item)"
+                      />
+                      <span i18n="@@admin.markToggle">Always require a code</span>
+                    </label>
+                  }
                   @if (item.pending) {
                     <button
                       mat-flat-button
@@ -338,4 +350,37 @@
   } @else {
     <p class="muted" role="status" i18n="@@admin.empty">The registry has no servers.</p>
   }
+  <section class="marks" aria-labelledby="marks-title">
+    <h2 id="marks-title" class="section" i18n="@@admin.marksTitle">
+      Tools that always need a code
+    </h2>
+    <p class="muted" i18n="@@admin.marksLead">
+      Asked for even when the level of the person calling would not ask. Only approved tools that
+      change something can be marked. Removing a mark needs a fresh MFA.
+    </p>
+    @if (markRows().length) {
+      <ul class="mark-list">
+        @for (mark of markRows(); track mark.key) {
+          <li>
+            <code>{{ mark.name }}</code>
+            @if (!mark.registered) {
+              <span class="muted" i18n="@@admin.markGone">no longer in the registry</span>
+            }
+            <button
+              mat-flat-button
+              type="button"
+              class="quiet"
+              [disabled]="markBusy().has(mark.key)"
+              (click)="removeListedMark(mark)"
+            >
+              <ng-container i18n="@@admin.markRemove">Remove</ng-container>
+              <span class="visually-hidden"> ({{ mark.name }})</span>
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="muted" role="status" i18n="@@admin.marksNone">No tool is marked.</p>
+    }
+  </section>
 }

@@ -1,0 +1,213 @@
+<h1 class="visually-hidden" i18n="@@security.title">Security settings</h1>
+
+<app-admin-nav />
+
+@let current = state();
+@if (current.status === 'loading') {
+  <app-loading />
+} @else if (current.status === 'error') {
+  <app-load-error [failure]="current.failure" (retry)="load()" />
+} @else if (form(); as f) {
+  @let b = current.value.view.bounds;
+  @let problem = problems();
+  <p class="lead" i18n="@@security.lead">
+    These settings apply to the whole installation and to every instance of the gateway, from the
+    next request. The limits come from the operator of the installation and from its profile. A
+    change that loosens something asks for your identity (MFA) again; a change that only tightens
+    does not.
+  </p>
+  @if (current.value.view.adminMfaOff) {
+    <app-state kind="warning" i18n="@@security.mfaOff">
+      The freshness check of administrator logins is switched off on this installation (development
+      mode only).
+    </app-state>
+  }
+
+  <form class="settings" (ngSubmit)="save()" novalidate>
+    <div class="setting">
+      <label class="title" for="sec-window" i18n="@@security.window"
+        >Window of the fresh MFA (seconds)</label
+      >
+      <input
+        id="sec-window"
+        name="window"
+        type="number"
+        step="1"
+        [min]="b.adminMfaMaxAge.min"
+        [max]="b.adminMfaMaxAge.max"
+        [disabled]="windowLocked() || busy()"
+        [attr.aria-invalid]="windowError() || problem.adminMfaMaxAge ? 'true' : null"
+        aria-describedby="sec-window-hint"
+        [ngModel]="f.adminMfaMaxAge"
+        (ngModelChange)="setWindow($event)"
+      />
+      <p id="sec-window-hint" class="muted hint">
+        <ng-container i18n="@@security.windowHint"
+          >How old your last login may be for an operation that needs a fresh MFA. Allowed now:
+          {{ b.adminMfaMaxAge.min }} to {{ b.adminMfaMaxAge.max }} seconds.</ng-container
+        >
+      </p>
+      @if (windowLocked()) {
+        <p class="locked" i18n="@@security.windowLocked">
+          Fixed by the operator limit: the window is {{ b.adminMfaMaxAge.max }} seconds.
+        </p>
+      }
+      @if (windowError(); as message) {
+        <p class="problem">{{ message }}</p>
+      }
+      @if (problem.adminMfaMaxAge; as message) {
+        <p class="problem">{{ message }}</p>
+      }
+    </div>
+
+    <div class="setting">
+      <label class="title" for="sec-floor" i18n="@@security.floor">Lowest level of the code</label>
+      <select
+        id="sec-floor"
+        name="floor"
+        aria-describedby="sec-floor-hint"
+        [attr.aria-invalid]="problem.confirmationFloor ? 'true' : null"
+        [disabled]="floorLocked() || busy()"
+        [ngModel]="f.confirmationFloor"
+        (ngModelChange)="change({ confirmationFloor: $event })"
+      >
+        @for (level of levels; track level) {
+          <option [value]="level" [disabled]="floorDisabled(level)">{{ levelName(level) }}</option>
+        }
+      </select>
+      <p id="sec-floor-hint" class="muted hint" i18n="@@security.floorHint">
+        Nobody asks for less than this, whatever they choose themselves.
+      </p>
+      @if (floorDisabled(levels[0]) || floorLocked()) {
+        <p class="locked" i18n="@@security.floorLocked">
+          Levels below "{{ levelName(b.confirmationFloorMinimum) }}" are closed by the operator
+          limit or the minimum of the profile.
+        </p>
+      }
+      @if (problem.confirmationFloor; as message) {
+        <p class="problem">{{ message }}</p>
+      }
+    </div>
+
+    <div class="setting">
+      <label class="title" for="sec-default" i18n="@@security.default"
+        >Default level of the code</label
+      >
+      <select
+        id="sec-default"
+        name="default"
+        aria-describedby="sec-default-hint"
+        [attr.aria-invalid]="problem.confirmationDefault ? 'true' : null"
+        [disabled]="busy()"
+        [ngModel]="f.confirmationDefault"
+        (ngModelChange)="change({ confirmationDefault: $event })"
+      >
+        @for (level of levels; track level) {
+          <option [value]="level" [disabled]="defaultDisabled(level)">
+            {{ levelName(level) }}
+          </option>
+        }
+      </select>
+      <p id="sec-default-hint" class="muted hint" i18n="@@security.defaultHint">
+        For a user who chose nothing. It cannot be lower than the lowest level.
+      </p>
+      @if (problem.confirmationDefault; as message) {
+        <p class="problem">{{ message }}</p>
+      }
+    </div>
+
+    <div class="setting">
+      <label class="choice">
+        <input
+          id="sec-choice"
+          name="choice"
+          type="checkbox"
+          aria-describedby="sec-choice-hint"
+          [disabled]="!b.confirmationUserChoiceAllowed || busy()"
+          [ngModel]="f.confirmationUserChoice"
+          (ngModelChange)="change({ confirmationUserChoice: $event })"
+        />
+        <span i18n="@@security.choice">Let users choose their own level</span>
+      </label>
+      <p id="sec-choice-hint" class="muted hint" i18n="@@security.choiceHint">
+        A user can only choose at or above the lowest level. Turned off, a level a user raised stays
+        and lower choices stop counting.
+      </p>
+      @if (!b.confirmationUserChoiceAllowed) {
+        <p class="locked" i18n="@@security.choiceLocked">
+          Closed by the operator of this installation.
+        </p>
+      }
+      @if (problem.confirmationUserChoice; as message) {
+        <p class="problem">{{ message }}</p>
+      }
+    </div>
+
+    <div class="setting">
+      <label class="choice">
+        <input
+          id="sec-mfa-all"
+          name="mfaAll"
+          type="checkbox"
+          aria-describedby="sec-mfa-all-hint"
+          [disabled]="busy()"
+          [ngModel]="f.requireMfaForAllApprovals"
+          (ngModelChange)="change({ requireMfaForAllApprovals: $event })"
+        />
+        <span i18n="@@security.mfaAll">Require MFA for every approval</span>
+      </label>
+      <p id="sec-mfa-all-hint" class="muted hint" i18n="@@security.mfaAllHint">
+        Today an approval asks for MFA only when it lowers a risk or classifies a tool of a foreign
+        server. Turned on, every approval of a tool, resource or prompt asks for it, and automatic
+        acceptance of description changes does nothing.
+      </p>
+    </div>
+
+    <div class="setting">
+      <label class="choice">
+        <input
+          id="sec-auto"
+          name="auto"
+          type="checkbox"
+          aria-describedby="sec-auto-hint sec-auto-warning"
+          [disabled]="!b.autoAcceptDescriptionChangesAllowed || busy()"
+          [ngModel]="f.autoAcceptDescriptionChanges"
+          (ngModelChange)="change({ autoAcceptDescriptionChanges: $event })"
+        />
+        <span i18n="@@security.auto">Accept description-only changes automatically</span>
+      </label>
+      <p id="sec-auto-hint" class="muted hint" i18n="@@security.autoHint">
+        When only the title or description of an approved tool, resource or prompt changes, it stays
+        available without waiting for you. Off by default.
+      </p>
+      <p id="sec-auto-warning" class="warning" i18n="@@security.autoWarning">
+        The model reads these descriptions. An approved server could change a description to steer
+        the model, and nobody would read it first. Risk, input schema and annotations still need
+        your approval.
+      </p>
+      @if (!b.autoAcceptDescriptionChangesAllowed) {
+        <p class="locked" i18n="@@security.autoLocked">
+          Closed by the operator of this installation.
+        </p>
+      }
+      @if (problem.autoAcceptDescriptionChanges; as message) {
+        <p class="problem">{{ message }}</p>
+      }
+    </div>
+
+    <div class="actions">
+      <button mat-flat-button type="submit" [disabled]="!dirty() || !valid() || busy()">
+        <ng-container i18n="@@security.save">Save</ng-container>
+      </button>
+      <button
+        mat-flat-button
+        type="button"
+        class="quiet"
+        [disabled]="!dirty() || busy()"
+        (click)="load()"
+      >
+        <ng-container i18n="@@security.discard">Discard changes</ng-container>
+      </button>
+    </div>
+  </form>
+}

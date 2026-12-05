@@ -13,6 +13,7 @@ import type {
 import type { MockContext } from './m3-mock';
 import { POLICY_FIXTURES } from './dynamic-mock';
 import type { MockStore } from './portal-mock';
+import { initialSecurity, type SecurityMockState } from './settings-mock';
 
 /** Mock layer for contracts 4.0.0: registry view, pending definitions and approval (C12 admin, C5 behind it). */
 
@@ -38,6 +39,8 @@ export interface AdminState {
   foreignServers: string[];
   /** A classification of a foreign tool keeps the fresh MFA, as the 300 s window of the gateway does, instead of using it up. */
   mfaWindow: boolean;
+  /** The security settings document, its bounds and revision, the marks of tools and the level of the user. */
+  security: SecurityMockState;
 }
 
 export function initialAdminState(): AdminState {
@@ -53,6 +56,7 @@ export function initialAdminState(): AdminState {
     policiesApproved: [],
     foreignServers: [],
     mfaWindow: false,
+    security: initialSecurity(),
   };
 }
 
@@ -589,7 +593,7 @@ const isForeign = (state: Readonly<AdminState>, serverId: string): boolean =>
 
 /**
  * What the gateway adds to a pending entry of a foreign server that comes from an adapter: the hint, and riskLowered
- * whenever the floor (the hint, or a classification given earlier) is above READ_ONLY.
+ * only when the hint lies below the risk the administrator gave the name earlier.
  */
 function foreignFields(
   state: Readonly<AdminState>,
@@ -603,13 +607,12 @@ function foreignFields(
   }
   const hint = riskHintOf(entryNow.definition.annotations, tool);
   const earlier = state.classified[keyOf(serverId, tool)]?.risk;
-  const floor = RISK_ORDER[hint] >= RISK_ORDER[earlier ?? 'READ_ONLY'] ? hint : earlier!;
-  return { riskHint: hint, ...(RISK_ORDER[floor] > 0 ? { riskLowered: true as const } : {}) };
-}
-
-/** The BFF drops riskHint from the registry list (its RegistryTool is closed); only the pending view of a tool has it. */
-function withoutHint(fields: { riskHint?: Risk; riskLowered?: true }): { riskLowered?: true } {
-  return fields.riskLowered ? { riskLowered: true } : {};
+  return {
+    riskHint: hint,
+    ...(earlier !== undefined && RISK_ORDER[hint] < RISK_ORDER[earlier]
+      ? { riskLowered: true as const }
+      : {}),
+  };
 }
 
 /** Pairs that fit each other (CC-207). An adapter accepts only READ_ONLY with read (CC-227). */
@@ -788,14 +791,12 @@ function mockSeedRegistry(state: Readonly<AdminState>): RegistryServer[] {
           (resolved.pending.floor && !resolved.pending.unflagged)
             ? { riskLowered: true }
             : {}),
-          ...withoutHint(
-            foreignFields(
-              state,
-              seed.serverId,
-              tool.name,
-              resolved.pending.entry,
-              resolved.pending.source,
-            ),
+          ...foreignFields(
+            state,
+            seed.serverId,
+            tool.name,
+            resolved.pending.entry,
+            resolved.pending.source,
           ),
         };
       }
@@ -806,6 +807,7 @@ function mockSeedRegistry(state: Readonly<AdminState>): RegistryServer[] {
         status: 'approved',
         approvedInVersion: seed.version,
         ...(given ? { classifiedBy: MOCK_ADMIN_SUB, classifiedAt: given.at } : {}),
+        ...(state.security.marks.includes(key) ? { alwaysConfirm: true as const } : {}),
       };
     });
     return {

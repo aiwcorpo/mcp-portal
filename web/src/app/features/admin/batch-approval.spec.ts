@@ -68,12 +68,11 @@ describe('a pending tool of a foreign server', () => {
   const unclassified = (overrides: Partial<RegistryTool> = {}) =>
     pendingTool({ source: 'adapter', risk: undefined, action: undefined, ...overrides });
 
-  it('joins a batch with its hint; above read the riskLowered flag of the gateway is no lowering by itself', () => {
+  it('joins a batch with its hint, whatever the hint is', () => {
     for (const hint of ['READ_ONLY', 'UPDATE', 'DESTRUCTIVE'] as const) {
       expect(batchExclusion(unclassified(), foreign(hint))).toBeNull();
+      expect(inBatch(unclassified(), foreign(hint))).toBe(true);
     }
-    expect(inBatch(unclassified({ riskLowered: true }), foreign('UPDATE'))).toBe(true);
-    expect(inBatch(unclassified({ riskLowered: true }), foreign('DESTRUCTIVE'))).toBe(true);
   });
 
   it('stays out while the hint is not known, with its own reason', () => {
@@ -102,28 +101,17 @@ describe('a pending tool of a foreign server', () => {
     expect(batchClassification(unclassified(), foreign(null))).toBeNull();
   });
 
-  it('keeps a real lowering out: a read hint under riskLowered, or an approved entry above the hint', () => {
-    expect(batchExclusion(unclassified({ riskLowered: true }), foreign('READ_ONLY'))).toBe(
-      'risk-lowered',
-    );
-    expect(
-      batchExclusion(unclassified({ riskLowered: true }), {
-        ...foreign('UPDATE'),
-        earlier: 'DESTRUCTIVE',
-      }),
-    ).toBe('risk-lowered');
-    expect(
-      batchExclusion(unclassified({ riskLowered: true }), {
-        ...foreign('UPDATE'),
-        earlier: 'UPDATE',
-      }),
-    ).toBeNull();
-    expect(
-      batchExclusion(unclassified({ riskLowered: true }), {
-        ...foreign('DESTRUCTIVE'),
-        earlier: null,
-      }),
-    ).toBeNull();
+  it('keeps an entry the gateway flags as lowered out, whatever the hint is', () => {
+    for (const hint of ['READ_ONLY', 'UPDATE', 'DESTRUCTIVE'] as const) {
+      expect(batchExclusion(unclassified({ riskLowered: true }), foreign(hint))).toBe(
+        'risk-lowered',
+      );
+    }
+  });
+
+  it('takes an entry without the flag in, also when its hint is above READ_ONLY', () => {
+    expect(batchExclusion(unclassified(), foreign('UPDATE'))).toBeNull();
+    expect(batchExclusion(unclassified(), foreign('DESTRUCTIVE'))).toBeNull();
   });
 
   it('keeps a risk lowering of an entry that is not from the connector out, as before', () => {

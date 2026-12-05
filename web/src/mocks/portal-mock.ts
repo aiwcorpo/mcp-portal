@@ -7,6 +7,7 @@ import {
 } from '@aiwcorpo/mcp-contracts/msw';
 import { http, HttpResponse, type HttpHandler } from 'msw';
 import { AdminState, createAdminHandlers, initialAdminState } from './admin-mock';
+import { createSettingsHandlers } from './settings-mock';
 import { createDynamicAdminHandlers } from './dynamic-mock';
 import { mcpEndpointAnswer } from './endpoint-mock';
 import { M3State, createM3Handlers, initialM3State } from './m3-mock';
@@ -706,6 +707,14 @@ export function createMockHandlers(store: MockStore, baseUrl = ''): HttpHandler[
       store.state.session ? undefined : portalBffExample('getMe', 'unauthenticated'),
     requestId: MOCK_REQUEST_ID,
   });
+  const settingsHandlers = createSettingsHandlers(store, {
+    at,
+    csrfValid,
+    failure,
+    unauthenticated: () =>
+      store.state.session ? undefined : portalBffExample('getMe', 'unauthenticated'),
+    requestId: MOCK_REQUEST_ID,
+  });
   const dynamicHandlers = createDynamicAdminHandlers(store, {
     at,
     csrfValid,
@@ -718,6 +727,7 @@ export function createMockHandlers(store: MockStore, baseUrl = ''): HttpHandler[
     ...stateful,
     ...m3,
     ...adminHandlers,
+    ...settingsHandlers,
     ...dynamicHandlers,
     ...createPortalBffHandlers({ baseUrl }),
   ];

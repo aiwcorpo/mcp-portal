@@ -84,6 +84,15 @@
         <target>Logi audytowe</target>
       </segment>
     </unit>
+    <unit id="nav.settings">
+      <notes>
+        <note category="location">src/app/app.html:69,71</note>
+      </notes>
+      <segment>
+        <source>Settings</source>
+        <target>Ustawienia</target>
+      </segment>
+    </unit>
     <unit id="nav.admin">
       <notes>
         <note category="location">src/app/app.html:70,72</note>
@@ -163,6 +172,15 @@
       <segment>
         <source>Authenticator registration</source>
         <target>Rejestracja Authenticatora</target>
+      </segment>
+    </unit>
+    <unit id="route.settings">
+      <notes>
+        <note category="location">src/app/app.routes.ts:59</note>
+      </notes>
+      <segment>
+        <source>Settings</source>
+        <target>Ustawienia</target>
       </segment>
     </unit>
     <unit id="route.confirm">
@@ -532,6 +550,87 @@
       <segment>
         <source>The data has to be loaded before it can be changed. Reload the page.</source>
         <target>Dane trzeba wczytać, zanim się je zmieni. Odśwież stronę.</target>
+      </segment>
+    </unit>
+    <unit id="error.admin_mfa_max_age_out_of_range">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:73</note>
+      </notes>
+      <segment>
+        <source>The confirmation window is outside the range the gateway accepts now.</source>
+        <target>Okno potwierdzenia jest poza zakresem, który gateway przyjmuje teraz.</target>
+      </segment>
+    </unit>
+    <unit id="error.confirmation_floor_below_minimum">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:75</note>
+      </notes>
+      <segment>
+        <source>The lowest level is below the minimum the gateway accepts now.</source>
+        <target>Najniższy poziom jest niższy niż minimum, które gateway przyjmuje teraz.</target>
+      </segment>
+    </unit>
+    <unit id="error.confirmation_default_below_floor">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:77</note>
+      </notes>
+      <segment>
+        <source>The default level cannot be lower than the lowest level.</source>
+        <target>Poziom domyślny nie może być niższy niż najniższy poziom.</target>
+      </segment>
+    </unit>
+    <unit id="error.confirmation_user_choice_not_allowed">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:79</note>
+      </notes>
+      <segment>
+        <source>The operator of this installation does not allow users to choose their level.</source>
+        <target>Operator tej instalacji nie pozwala użytkownikom wybierać własnego poziomu.</target>
+      </segment>
+    </unit>
+    <unit id="error.auto_accept_not_allowed">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:81</note>
+      </notes>
+      <segment>
+        <source>The operator of this installation does not allow accepting description changes automatically.</source>
+        <target>Operator tej instalacji nie pozwala przyjmować zmian opisu automatycznie.</target>
+      </segment>
+    </unit>
+    <unit id="error.always_confirm_not_applicable">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:83</note>
+      </notes>
+      <segment>
+        <source>A tool that only reads has no code to require.</source>
+        <target>Narzędzie, które tylko czyta, nie ma kodu do wymagania.</target>
+      </segment>
+    </unit>
+    <unit id="error.tool_not_approved">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:85</note>
+      </notes>
+      <segment>
+        <source>Approve the tool first. Only an approved tool can be marked.</source>
+        <target>Najpierw zatwierdź narzędzie. Oznaczyć można tylko zatwierdzone narzędzie.</target>
+      </segment>
+    </unit>
+    <unit id="error.confirmation_level_fixed">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:87</note>
+      </notes>
+      <segment>
+        <source>This installation does not let users choose their level.</source>
+        <target>Ta instalacja nie pozwala użytkownikom wybierać własnego poziomu.</target>
+      </segment>
+    </unit>
+    <unit id="error.confirmation_level_below_floor">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:89</note>
+      </notes>
+      <segment>
+        <source>That level is below the lowest one this installation allows.</source>
+        <target>Ten poziom jest niższy niż najniższy, na jaki pozwala ta instalacja.</target>
       </segment>
     </unit>
     <unit id="error.flow_invalid">
@@ -1326,6 +1425,15 @@
         <target>Wyłączniki awaryjne</target>
       </segment>
     </unit>
+    <unit id="adminNav.security">
+      <notes>
+        <note category="location">src/app/features/admin/admin-nav.ts:58,62</note>
+      </notes>
+      <segment>
+        <source>Security settings</source>
+        <target>Ustawienia bezpieczeństwa</target>
+      </segment>
+    </unit>
     <unit id="admin.title">
       <notes>
         <note category="location">src/app/features/admin/admin-page.html:1,3</note>
@@ -1563,6 +1671,15 @@
         <target>Źródło: manifest</target>
       </segment>
     </unit>
+    <unit id="admin.markToggle">
+      <notes>
+        <note category="location">src/app/features/admin/admin-page.html:298,299</note>
+      </notes>
+      <segment>
+        <source>Always require a code</source>
+        <target>Zawsze wymagaj kodu</target>
+      </segment>
+    </unit>
     <unit id="admin.hideDiff">
       <notes>
         <note category="location">src/app/features/admin/admin-page.html:284,285</note>
@@ -1597,6 +1714,51 @@
       <segment>
         <source>The registry has no servers.</source>
         <target>Rejestr nie zawiera żadnego serwera.</target>
+      </segment>
+    </unit>
+    <unit id="admin.marksTitle">
+      <notes>
+        <note category="location">src/app/features/admin/admin-page.html:355,357</note>
+      </notes>
+      <segment>
+        <source> Tools that always need a code </source>
+        <target> Narzędzia, które zawsze wymagają kodu </target>
+      </segment>
+    </unit>
+    <unit id="admin.marksLead">
+      <notes>
+        <note category="location">src/app/features/admin/admin-page.html:358,361</note>
+      </notes>
+      <segment>
+        <source> Asked for even when the level of the person calling would not ask. Only approved tools that change something can be marked. Removing a mark needs a fresh MFA. </source>
+        <target> Kod jest wymagany także wtedy, gdy poziom wywołującego by o niego nie prosił. Oznaczyć można tylko zatwierdzone narzędzia, które coś zmieniają. Zdjęcie oznaczenia wymaga świeżego MFA. </target>
+      </segment>
+    </unit>
+    <unit id="admin.markGone">
+      <notes>
+        <note category="location">src/app/features/admin/admin-page.html:367,369</note>
+      </notes>
+      <segment>
+        <source>no longer in the registry</source>
+        <target>nie ma już w rejestrze</target>
+      </segment>
+    </unit>
+    <unit id="admin.markRemove">
+      <notes>
+        <note category="location">src/app/features/admin/admin-page.html:376,377</note>
+      </notes>
+      <segment>
+        <source>Remove</source>
+        <target>Usuń</target>
+      </segment>
+    </unit>
+    <unit id="admin.marksNone">
+      <notes>
+        <note category="location">src/app/features/admin/admin-page.html:383,387</note>
+      </notes>
+      <segment>
+        <source>No tool is marked.</source>
+        <target>Żadne narzędzie nie jest oznaczone.</target>
       </segment>
     </unit>
     <unit id="admin.batchExcludedLowering">
@@ -1707,6 +1869,15 @@
         <target>Zaznacz <ph id="0" equiv="tool" disp="name"/> do zatwierdzenia</target>
       </segment>
     </unit>
+    <unit id="admin.markLabel">
+      <notes>
+        <note category="location">src/app/features/admin/admin-page.ts:220</note>
+      </notes>
+      <segment>
+        <source>Always require a code (<ph id="0" equiv="tool" disp="name"/>)</source>
+        <target>Zawsze wymagaj kodu (<ph id="0" equiv="tool" disp="name"/>)</target>
+      </segment>
+    </unit>
     <unit id="admin.showTools">
       <notes>
         <note category="location">src/app/features/admin/admin-page.ts:188</note>
@@ -1777,6 +1948,24 @@
       <segment>
         <source>Identity confirmed. Open the differences and approve again.</source>
         <target>Tożsamość potwierdzona. Otwórz różnice i zatwierdź jeszcze raz.</target>
+      </segment>
+    </unit>
+    <unit id="admin.markSet">
+      <notes>
+        <note category="location">src/app/features/admin/admin-page.ts:499</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="tool" disp="name"/> now always asks for a code.</source>
+        <target><ph id="0" equiv="tool" disp="name"/> zawsze wymaga teraz kodu.</target>
+      </segment>
+    </unit>
+    <unit id="admin.markRemoved">
+      <notes>
+        <note category="location">src/app/features/admin/admin-page.ts:518</note>
+      </notes>
+      <segment>
+        <source>The tool no longer always asks for a code.</source>
+        <target>Narzędzie nie wymaga już zawsze kodu.</target>
       </segment>
     </unit>
     <unit id="admin.connectionApproved">
@@ -2011,6 +2200,15 @@
       <segment>
         <source>Emergency switches</source>
         <target>Wyłączniki awaryjne</target>
+      </segment>
+    </unit>
+    <unit id="route.adminSecurity">
+      <notes>
+        <note category="location">src/app/features/admin/admin.routes.ts:50</note>
+      </notes>
+      <segment>
+        <source>Security settings</source>
+        <target>Ustawienia bezpieczeństwa</target>
       </segment>
     </unit>
     <unit id="classify.title">
@@ -4792,6 +4990,303 @@
       <segment>
         <source>Saved the scope mapping. Servers pick it up within seconds.</source>
         <target>Zapisano mapowanie zakresów. Serwery pobiorą je w ciągu kilku sekund.</target>
+      </segment>
+    </unit>
+    <unit id="security.title">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:1,5</note>
+      </notes>
+      <segment>
+        <source>Security settings</source>
+        <target>Ustawienia bezpieczeństwa</target>
+      </segment>
+    </unit>
+    <unit id="security.lead">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:14,19</note>
+      </notes>
+      <segment>
+        <source> These settings apply to the whole installation and to every instance of the gateway, from the next request. The limits come from the operator of the installation and from its profile. A change that loosens something asks for your identity (MFA) again; a change that only tightens does not. </source>
+        <target> Te ustawienia dotyczą całej instalacji i każdej instancji gatewaya, od następnego żądania. Granice ustala operator instalacji i jej profil. Zmiana, która coś poluzowuje, ponownie prosi o potwierdzenie tożsamości (MFA); zmiana, która tylko zacieśnia, nie prosi. </target>
+      </segment>
+    </unit>
+    <unit id="security.mfaOff">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:21,24</note>
+      </notes>
+      <segment>
+        <source> The freshness check of administrator logins is switched off on this installation (development mode only). </source>
+        <target> Kontrola świeżości logowania administratora jest na tej instalacji wyłączona (tylko tryb deweloperski). </target>
+      </segment>
+    </unit>
+    <unit id="security.window">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:29,32</note>
+      </notes>
+      <segment>
+        <source>Window of the fresh MFA (seconds)</source>
+        <target>Okno świeżego MFA (sekundy)</target>
+      </segment>
+    </unit>
+    <unit id="security.windowHint">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:46,48</note>
+      </notes>
+      <segment>
+        <source>How old your last login may be for an operation that needs a fresh MFA. Allowed now: <ph id="0" equiv="INTERPOLATION" disp="{{ b.adminMfaMaxAge.min }}"/> to <ph id="1" equiv="INTERPOLATION_1" disp="{{ b.adminMfaMaxAge.max }}"/> seconds.</source>
+        <target>Jak stare może być ostatnie logowanie przy operacji, która wymaga świeżego MFA. Teraz dozwolone: od <ph id="0" equiv="INTERPOLATION" disp="{{ b.adminMfaMaxAge.min }}"/> do <ph id="1" equiv="INTERPOLATION_1" disp="{{ b.adminMfaMaxAge.max }}"/> sekund.</target>
+      </segment>
+    </unit>
+    <unit id="security.windowLocked">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:52,54</note>
+      </notes>
+      <segment>
+        <source> Fixed by the operator limit: the window is <ph id="0" equiv="INTERPOLATION" disp="{{ b.adminMfaMaxAge.max }}"/> seconds. </source>
+        <target> Ustalone limitem operatora: okno to <ph id="0" equiv="INTERPOLATION" disp="{{ b.adminMfaMaxAge.max }}"/> sekund. </target>
+      </segment>
+    </unit>
+    <unit id="security.floor">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:64,66</note>
+      </notes>
+      <segment>
+        <source>Lowest level of the code</source>
+        <target>Najniższy poziom kodu</target>
+      </segment>
+    </unit>
+    <unit id="security.floorHint">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:79,81</note>
+      </notes>
+      <segment>
+        <source> Nobody asks for less than this, whatever they choose themselves. </source>
+        <target> Nikt nie dostaje mniej niż to, cokolwiek sam wybierze. </target>
+      </segment>
+    </unit>
+    <unit id="security.floorLocked">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:83,85</note>
+      </notes>
+      <segment>
+        <source> Levels below &quot;<ph id="0" equiv="INTERPOLATION" disp="{{ levelName(b.confirmationFloorMinimum) }}"/>&quot; are closed by the operator limit or the minimum of the profile. </source>
+        <target> Poziomy niższe niż &quot;<ph id="0" equiv="INTERPOLATION" disp="{{ levelName(b.confirmationFloorMinimum) }}"/>&quot; są zamknięte limitem operatora albo minimum profilu. </target>
+      </segment>
+    </unit>
+    <unit id="security.default">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:94,97</note>
+      </notes>
+      <segment>
+        <source>Default level of the code</source>
+        <target>Domyślny poziom kodu</target>
+      </segment>
+    </unit>
+    <unit id="security.defaultHint">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:112,114</note>
+      </notes>
+      <segment>
+        <source> For a user who chose nothing. It cannot be lower than the lowest level. </source>
+        <target> Dla użytkownika, który niczego nie wybrał. Nie może być niższy niż najniższy poziom. </target>
+      </segment>
+    </unit>
+    <unit id="security.choice">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:130,132</note>
+      </notes>
+      <segment>
+        <source>Let users choose their own level</source>
+        <target>Pozwól użytkownikom wybrać własny poziom</target>
+      </segment>
+    </unit>
+    <unit id="security.choiceHint">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:133,136</note>
+      </notes>
+      <segment>
+        <source> A user can only choose at or above the lowest level. Turned off, a level a user raised stays and lower choices stop counting. </source>
+        <target> Użytkownik może wybrać najniższy poziom albo wyższy. Po wyłączeniu poziom podniesiony przez użytkownika zostaje, a niższe wybory przestają się liczyć. </target>
+      </segment>
+    </unit>
+    <unit id="security.choiceLocked">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:138,141</note>
+      </notes>
+      <segment>
+        <source> Closed by the operator of this installation. </source>
+        <target> Zamknięte przez operatora tej instalacji. </target>
+      </segment>
+    </unit>
+    <unit id="security.mfaAll">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:157,159</note>
+      </notes>
+      <segment>
+        <source>Require MFA for every approval</source>
+        <target>Wymagaj MFA przy każdym zatwierdzeniu</target>
+      </segment>
+    </unit>
+    <unit id="security.mfaAllHint">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:160,163</note>
+      </notes>
+      <segment>
+        <source> Today an approval asks for MFA only when it lowers a risk or classifies a tool of a foreign server. Turned on, every approval of a tool, resource or prompt asks for it, and automatic acceptance of description changes does nothing. </source>
+        <target> Dziś zatwierdzenie prosi o MFA tylko wtedy, gdy obniża ryzyko albo klasyfikuje narzędzie serwera obcego. Po włączeniu prosi o nie każde zatwierdzenie narzędzia, zasobu lub promptu, a automatyczne przyjmowanie zmian opisu nic nie robi. </target>
+      </segment>
+    </unit>
+    <unit id="security.auto">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:177,179</note>
+      </notes>
+      <segment>
+        <source>Accept description-only changes automatically</source>
+        <target>Przyjmuj automatycznie zmiany samego opisu</target>
+      </segment>
+    </unit>
+    <unit id="security.autoHint">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:180,183</note>
+      </notes>
+      <segment>
+        <source> When only the title or description of an approved tool, resource or prompt changes, it stays available without waiting for you. Off by default. </source>
+        <target> Gdy zmienia się tylko tytuł lub opis zatwierdzonego narzędzia, zasobu albo promptu, zostaje dostępne bez czekania na Ciebie. Domyślnie wyłączone. </target>
+      </segment>
+    </unit>
+    <unit id="security.autoWarning">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:184,188</note>
+      </notes>
+      <segment>
+        <source> The model reads these descriptions. An approved server could change a description to steer the model, and nobody would read it first. Risk, input schema and annotations still need your approval. </source>
+        <target> Opisy czyta model. Zatwierdzony serwer mógłby zmienić opis tak, żeby sterował modelem, i nikt by go wcześniej nie przeczytał. Ryzyko, schemat wejścia i adnotacje nadal wymagają Twojego zatwierdzenia. </target>
+      </segment>
+    </unit>
+    <unit id="security.autoLocked">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:190,193</note>
+      </notes>
+      <segment>
+        <source> Closed by the operator of this installation. </source>
+        <target> Zamknięte przez operatora tej instalacji. </target>
+      </segment>
+    </unit>
+    <unit id="security.save">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:200,201</note>
+      </notes>
+      <segment>
+        <source>Save</source>
+        <target>Zapisz</target>
+      </segment>
+    </unit>
+    <unit id="security.discard">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.html:209,210</note>
+      </notes>
+      <segment>
+        <source>Discard changes</source>
+        <target>Odrzuć zmiany</target>
+      </segment>
+    </unit>
+    <unit id="security.errWindow">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.ts:125</note>
+      </notes>
+      <segment>
+        <source>Enter a whole number of seconds from <ph id="0" equiv="min" disp="min"/> to <ph id="1" equiv="max" disp="max"/>.</source>
+        <target>Wpisz całkowitą liczbę sekund od <ph id="0" equiv="min" disp="min"/> do <ph id="1" equiv="max" disp="max"/>.</target>
+      </segment>
+    </unit>
+    <unit id="security.mfaDraft">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.ts:150</note>
+      </notes>
+      <segment>
+        <source>Identity confirmed. Check the form and save again.</source>
+        <target>Tożsamość potwierdzona. Sprawdź formularz i zapisz jeszcze raz.</target>
+      </segment>
+    </unit>
+    <unit id="security.mfaRepeat">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.ts:156</note>
+      </notes>
+      <segment>
+        <source>Identity confirmed. Repeat the change.</source>
+        <target>Tożsamość potwierdzona. Powtórz zmianę.</target>
+      </segment>
+    </unit>
+    <unit id="security.saved">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.ts:261</note>
+      </notes>
+      <segment>
+        <source>Saved the security settings.</source>
+        <target>Zapisano ustawienia bezpieczeństwa.</target>
+      </segment>
+    </unit>
+    <unit id="security.rejWindowRange">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.ts:326</note>
+      </notes>
+      <segment>
+        <source>The gateway accepts <ph id="0" equiv="min" disp="min"/> to <ph id="1" equiv="max" disp="max"/> seconds now.</source>
+        <target>Gateway przyjmuje teraz od <ph id="0" equiv="min" disp="min"/> do <ph id="1" equiv="max" disp="max"/> sekund.</target>
+      </segment>
+    </unit>
+    <unit id="security.rejWindow">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.ts:327</note>
+      </notes>
+      <segment>
+        <source>The window is outside the range the gateway accepts now.</source>
+        <target>Okno jest poza zakresem, który gateway przyjmuje teraz.</target>
+      </segment>
+    </unit>
+    <unit id="security.rejFloorMinimum">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.ts:331</note>
+      </notes>
+      <segment>
+        <source>The lowest level cannot be below &quot;<ph id="0" equiv="minimum" disp="levelLabel(failure.minimum)"/>&quot; now.</source>
+        <target>Najniższy poziom nie może być teraz niższy niż &quot;<ph id="0" equiv="minimum" disp="levelLabel(failure.minimum)"/>&quot;.</target>
+      </segment>
+    </unit>
+    <unit id="security.rejFloor">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.ts:332</note>
+      </notes>
+      <segment>
+        <source>The lowest level is below the minimum the gateway accepts now.</source>
+        <target>Najniższy poziom jest niższy niż minimum, które gateway przyjmuje teraz.</target>
+      </segment>
+    </unit>
+    <unit id="security.rejDefault">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.ts:334</note>
+      </notes>
+      <segment>
+        <source>The default level cannot be lower than the lowest level.</source>
+        <target>Poziom domyślny nie może być niższy niż najniższy poziom.</target>
+      </segment>
+    </unit>
+    <unit id="security.rejChoice">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.ts:336</note>
+      </notes>
+      <segment>
+        <source>The operator of this installation does not allow users to choose.</source>
+        <target>Operator tej instalacji nie pozwala użytkownikom wybierać.</target>
+      </segment>
+    </unit>
+    <unit id="security.rejAutoAccept">
+      <notes>
+        <note category="location">src/app/features/admin/security-page.ts:338</note>
+      </notes>
+      <segment>
+        <source>The operator of this installation does not allow this.</source>
+        <target>Operator tej instalacji na to nie pozwala.</target>
       </segment>
     </unit>
     <unit id="serverConnection.modeCa">
@@ -9924,6 +10419,150 @@
         <target>Złożono wniosek <ph id="0" equiv="id" disp="neutraliseText(result.requestId).text"/>.</target>
       </segment>
     </unit>
+    <unit id="settings.title">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.html:1,3</note>
+      </notes>
+      <segment>
+        <source>Settings</source>
+        <target>Ustawienia</target>
+      </segment>
+    </unit>
+    <unit id="settings.lead">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.html:11,15</note>
+      </notes>
+      <segment>
+        <source> Before some operations the gateway asks you for a code from your authenticator. This is the level at which it asks. </source>
+        <target> Przed niektórymi operacjami gateway prosi o kod z aplikacji uwierzytelniającej. To poziom, przy którym o niego prosi. </target>
+      </segment>
+    </unit>
+    <unit id="settings.floor">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.html:16,17</note>
+      </notes>
+      <segment>
+        <source>Lowest level of this installation</source>
+        <target>Najniższy poziom tej instalacji</target>
+      </segment>
+    </unit>
+    <unit id="settings.default">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.html:18,19</note>
+      </notes>
+      <segment>
+        <source>Default level</source>
+        <target>Poziom domyślny</target>
+      </segment>
+    </unit>
+    <unit id="settings.effective">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.html:20,21</note>
+      </notes>
+      <segment>
+        <source>Your level now</source>
+        <target>Twój poziom teraz</target>
+      </segment>
+    </unit>
+    <unit id="settings.choose">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.html:31,33</note>
+      </notes>
+      <segment>
+        <source>Your level</source>
+        <target>Twój poziom</target>
+      </segment>
+    </unit>
+    <unit id="settings.useDefault">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.html:41,42</note>
+      </notes>
+      <segment>
+        <source>Use the default</source>
+        <target>Użyj domyślnego</target>
+      </segment>
+    </unit>
+    <unit id="settings.chooseHint">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.html:49,52</note>
+      </notes>
+      <segment>
+        <source> You can choose the lowest level or higher. Choosing a lower level than you have now asks for your identity (MFA) again. </source>
+        <target> Możesz wybrać najniższy poziom albo wyższy. Wybór niższego poziomu niż obecny prosi ponownie o potwierdzenie tożsamości (MFA). </target>
+      </segment>
+    </unit>
+    <unit id="settings.save">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.html:54,55</note>
+      </notes>
+      <segment>
+        <source>Save</source>
+        <target>Zapisz</target>
+      </segment>
+    </unit>
+    <unit id="settings.fixedNote">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.html:59,61</note>
+      </notes>
+      <segment>
+        <source> On this installation the level is set by an administrator. You cannot choose your own. </source>
+        <target> Na tej instalacji poziom ustala administrator. Nie możesz wybrać własnego. </target>
+      </segment>
+    </unit>
+    <unit id="settings.keptRaise">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.html:63,66</note>
+      </notes>
+      <segment>
+        <source> A level you chose earlier stays: <ph id="0" equiv="INTERPOLATION" disp="{{ levelName(raised) }}"/>. A lower choice would not count. </source>
+        <target> Poziom, który wybrałeś wcześniej, zostaje: <ph id="0" equiv="INTERPOLATION" disp="{{ levelName(raised) }}"/>. Niższy wybór by się nie liczył. </target>
+      </segment>
+    </unit>
+    <unit id="settings.mfaDraft">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.ts:109</note>
+      </notes>
+      <segment>
+        <source>Identity confirmed. Check the level and save again.</source>
+        <target>Tożsamość potwierdzona. Sprawdź poziom i zapisz jeszcze raz.</target>
+      </segment>
+    </unit>
+    <unit id="settings.mfaRepeat">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.ts:113</note>
+      </notes>
+      <segment>
+        <source>Identity confirmed. Choose the level again.</source>
+        <target>Tożsamość potwierdzona. Wybierz poziom jeszcze raz.</target>
+      </segment>
+    </unit>
+    <unit id="settings.saved">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.ts:150</note>
+      </notes>
+      <segment>
+        <source>Saved your level.</source>
+        <target>Zapisano Twój poziom.</target>
+      </segment>
+    </unit>
+    <unit id="settings.fixed">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.ts:164</note>
+      </notes>
+      <segment>
+        <source>Choosing a level is no longer possible on this installation.</source>
+        <target>Wybór poziomu nie jest już możliwy na tej instalacji.</target>
+      </segment>
+    </unit>
+    <unit id="settings.belowFloor">
+      <notes>
+        <note category="location">src/app/features/settings/settings-page.ts:165</note>
+      </notes>
+      <segment>
+        <source>That level is below the lowest one this installation allows now.</source>
+        <target>Ten poziom jest niższy niż najniższy, na jaki ta instalacja pozwala teraz.</target>
+      </segment>
+    </unit>
     <unit id="common.cancel">
       <notes>
         <note category="location">src/app/shared/confirm-dialog.ts:23,25</note>
@@ -10264,6 +10903,33 @@
       <segment>
         <source>Connect again</source>
         <target>Połącz ponownie</target>
+      </segment>
+    </unit>
+    <unit id="confirmationLevel.none">
+      <notes>
+        <note category="location">src/app/shared/labels.ts:196</note>
+      </notes>
+      <segment>
+        <source>No code</source>
+        <target>Bez kodu</target>
+      </segment>
+    </unit>
+    <unit id="confirmationLevel.destructive">
+      <notes>
+        <note category="location">src/app/shared/labels.ts:197</note>
+      </notes>
+      <segment>
+        <source>A code for irreversible operations</source>
+        <target>Kod przy operacjach nieodwracalnych</target>
+      </segment>
+    </unit>
+    <unit id="confirmationLevel.writes">
+      <notes>
+        <note category="location">src/app/shared/labels.ts:198</note>
+      </notes>
+      <segment>
+        <source>A code for every operation that changes data</source>
+        <target>Kod przy każdej operacji, która zmienia dane</target>
       </segment>
     </unit>
     <unit id="loadError.forbidden">
