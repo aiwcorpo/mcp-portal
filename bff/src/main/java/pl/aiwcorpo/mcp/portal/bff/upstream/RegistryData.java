@@ -29,7 +29,7 @@ public final class RegistryData {
             "definitionHash", "additionalGroup");
     private static final Set<String> REGISTRY_TOOL_FIELDS = Set.of("name", "risk", "action", "resourceRefs", "definition",
             "definitionHash", "status", "change", "source", "approvedInVersion", "riskLowered", "classifiedBy",
-            "classifiedAt", "additionalGroup", "riskHint");
+            "classifiedAt", "additionalGroup", "riskHint", "alwaysConfirm");
     /** {@code additionalGroup} of a tool entry (CC-242): a group of the server's own system, never read, write or destructive. */
     private static final Pattern ADDITIONAL_GROUP = Pattern.compile("^mcp-[a-z][a-z0-9]{1,30}-[a-z][a-z0-9-]{0,30}$");
     private static final Set<String> KILL_SWITCH_FIELDS = Set.of("scope", "serverId", "tool", "setBy", "setAt", "reason");
@@ -53,11 +53,6 @@ public final class RegistryData {
                 return null;
             }
             JsonNode shown = neutralized(server);
-            // The gateway also sets riskHint on the entries of this list, which the closed RegistryTool of C12 does not have:
-            // the hint is read from the PendingTool of the entry, where C12 has it.
-            for (JsonNode tool : shown.get("tools")) {
-                ((ObjectNode) tool).remove("riskHint");
-            }
             checked.add(shown);
         }
         return checked.valueStream().toList();
@@ -191,6 +186,7 @@ public final class RegistryData {
         JsonNode lowered = tool.get("riskLowered");
         return (approvedIn == null || approvedIn.isNull() || semver(approvedIn))
                 && validRiskHint(tool, pendingAdapter)
+                && (!tool.has("alwaysConfirm") || tool.get("alwaysConfirm").isBoolean() && tool.get("alwaysConfirm").asBoolean())
                 && (lowered == null || lowered.isBoolean() && (pending || !lowered.asBoolean()));
     }
 

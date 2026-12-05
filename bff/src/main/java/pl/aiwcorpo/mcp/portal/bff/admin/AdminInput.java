@@ -5,6 +5,7 @@ import java.util.regex.Pattern;
 
 import pl.aiwcorpo.mcp.portal.bff.upstream.AdminViews;
 import pl.aiwcorpo.mcp.portal.bff.upstream.ContractValues;
+import pl.aiwcorpo.mcp.portal.bff.upstream.SettingsViews;
 import pl.aiwcorpo.mcp.portal.bff.upstream.TextHygiene;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.StreamReadFeature;
@@ -245,6 +246,21 @@ final class AdminInput {
     /** The contract counts characters (code points), not UTF-16 units: an astral character is one. */
     private static int codePoints(String value) {
         return value.codePointCount(0, value.length());
+    }
+
+    /** {@code SecuritySettings}: the six settings, all of them. Whether the values fit the bounds of the moment is the gateway's to say (422). */
+    static JsonNode securitySettings(byte[] raw) {
+        ObjectNode in = object(raw);
+        if (in == null || in.size() != 6 || !only(in, "adminMfaMaxAge", "confirmationFloor", "confirmationDefault",
+                "confirmationUserChoice", "requireMfaForAllApprovals", "autoAcceptDescriptionChanges")) {
+            return null;
+        }
+        boolean fits = in.get("adminMfaMaxAge").isInt() && in.get("adminMfaMaxAge").asInt() > 0
+                && SettingsViews.LEVELS.contains(string(in, "confirmationFloor"))
+                && SettingsViews.LEVELS.contains(string(in, "confirmationDefault"))
+                && in.get("confirmationUserChoice").isBoolean() && in.get("requireMfaForAllApprovals").isBoolean()
+                && in.get("autoAcceptDescriptionChanges").isBoolean();
+        return fits ? in : null;
     }
 
     private static boolean bounded(String value, int max) {

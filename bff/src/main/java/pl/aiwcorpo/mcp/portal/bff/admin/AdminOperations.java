@@ -59,7 +59,7 @@ class AdminOperations {
     /**
      * One call.
      *
-     * @param rejection   the {@code error} of the upstream's 422 that C12 passes on (for example {@code server_rejected})
+     * @param rejection   the {@code error} of the upstream's 422 that C12 passes on (for example {@code server_rejected}; several separated by commas)
      * @param conflict    the {@code error} of its 409 that C12 passes on (several separated by commas), or null when the
      *                    operation has none
      * @param stepUp      the operation needs a fresh MFA of the administrator
@@ -239,7 +239,7 @@ class AdminOperations {
             case 412:
                 return new ApiException(HttpStatus.PRECONDITION_FAILED, ApiError.of("precondition_failed"));
             case 422:
-                if (op.rejection() != null && op.rejection().equals(e.error())) {
+                if (op.rejection() != null && e.error() != null && List.of(op.rejection().split(",")).contains(e.error())) {
                     return new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, rejected(e, op.suppressUpstreamMessage()));
                 }
                 return e;
@@ -260,7 +260,8 @@ class AdminOperations {
     private static Rejected rejected(UpstreamException e, boolean suppressMessage) {
         String message = e.upstreamMessage() == null || suppressMessage ? null
                 : TextHygiene.cutAtNotation(TextHygiene.neutralize(e.upstreamMessage()), 500);
-        return new Rejected(e.error(), e.reason(), e.manifestReason(), e.connectorReason(), message);
+        return new Rejected(e.error(), e.reason(), e.manifestReason(), e.connectorReason(), message, e.min(), e.max(),
+                e.minimum());
     }
 
     private static AuditLog.Outcome outcomeOf(ApiException e) {
@@ -323,6 +324,7 @@ class AdminOperations {
 
     /** {@code 422} body of C12: the code, the machine reason when the upstream gave a well-formed one, the safe message. */
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    record Rejected(String error, String reason, String manifestReason, String connectorReason, String message) {
+    record Rejected(String error, String reason, String manifestReason, String connectorReason, String message,
+                    Integer min, Integer max, String minimum) {
     }
 }

@@ -15,6 +15,9 @@ public class UpstreamException extends RuntimeException {
     private final Integer retryAfterSeconds;
     private final String manifestReason;
     private final String connectorReason;
+    private final Integer min;
+    private final Integer max;
+    private final String minimum;
 
     public UpstreamException(String upstream, int status, String error) {
         this(upstream, status, error, null, null, null);
@@ -32,7 +35,16 @@ public class UpstreamException extends RuntimeException {
 
     public UpstreamException(String upstream, int status, String error, String reason, String manifestReason,
                              String connectorReason, String message, Integer retryAfterSeconds) {
+        this(upstream, status, error, reason, manifestReason, connectorReason, message, retryAfterSeconds, null, null, null);
+    }
+
+    public UpstreamException(String upstream, int status, String error, String reason, String manifestReason,
+                             String connectorReason, String message, Integer retryAfterSeconds, Integer min, Integer max,
+                             String minimum) {
         super(upstream + " answered " + status + (error == null ? "" : " " + error), null, false, false);
+        this.min = min;
+        this.max = max;
+        this.minimum = minimum;
         this.status = status;
         this.error = error;
         this.reason = reason;
@@ -54,6 +66,9 @@ public class UpstreamException extends RuntimeException {
         this.retryAfterSeconds = null;
         this.manifestReason = null;
         this.connectorReason = null;
+        this.min = null;
+        this.max = null;
+        this.minimum = null;
     }
 
     public int status() {
@@ -87,5 +102,20 @@ public class UpstreamException extends RuntimeException {
     /** {@code Retry-After} in seconds (at least 1), or null when absent or not a plain number. */
     public Integer retryAfterSeconds() {
         return retryAfterSeconds;
+    }
+
+    /** {@code min} of a security settings refusal ({@code admin_mfa_max_age_out_of_range}), or null. */
+    public Integer min() {
+        return min;
+    }
+
+    /** {@code max} of the same refusal, or null. */
+    public Integer max() {
+        return max;
+    }
+
+    /** {@code minimum} of a {@code confirmation_floor_below_minimum} refusal (a confirmation level), or null. */
+    public String minimum() {
+        return minimum;
     }
 }

@@ -509,6 +509,25 @@ class RegistryAdminTest extends PortalHarness {
     }
 
     @Test
+    void theAlwaysConfirmMarkIsShownOnlyAsTrue() {
+        TestBrowser browser = admin();
+        tools.jackson.databind.node.ArrayNode registry = (tools.jackson.databind.node.ArrayNode)
+                C12.responseExample("GET", REGISTRY, 200, "jira").deepCopy();
+        tools.jackson.databind.node.ObjectNode approved = (tools.jackson.databind.node.ObjectNode) registry.get(0).get("tools").get(0);
+        approved.put("status", "approved").remove(List.of("change", "source", "riskLowered"));
+        approved.put("alwaysConfirm", true);
+        stubGet(GATEWAY_REGISTRY, 200, registry.toString());
+        HttpResponse<String> listed = browser.get(REGISTRY);
+        C12.assertResponse("GET", REGISTRY, listed);
+        assertThat(listed.statusCode()).isEqualTo(200);
+        assertThat(listed.body()).contains("\"alwaysConfirm\":true");
+
+        approved.put("alwaysConfirm", false);
+        stubGet(GATEWAY_REGISTRY, 200, registry.toString());
+        assertThat(browser.get(REGISTRY).statusCode()).as("false is never sent").isEqualTo(503);
+    }
+
+    @Test
     void aPendingToolOfAnAdapterWithoutRiskAndActionIsShownAndAHalfOfThePairIsNot() {
         TestBrowser browser = admin();
         tools.jackson.databind.node.ObjectNode adapter = adapterRegistryTool();
@@ -581,7 +600,8 @@ class RegistryAdminTest extends PortalHarness {
         HttpResponse<String> listed = browser.get(REGISTRY);
         assertThat(listed.statusCode()).isEqualTo(200);
         C12.assertResponse("GET", REGISTRY, listed);
-        assertThat(listed.body()).as("the closed RegistryTool of C12 has no hint").doesNotContain("riskHint");
+        assertThat(JSON.readTree(listed.body()).get(0).get("tools").get(0).get("riskHint").asString())
+                .as("the list carries the hint, so the portal needs no read of each entry").isEqualTo("DESTRUCTIVE");
 
         adapter.put("riskHint", "dangerous");
         stubGet(GATEWAY_REGISTRY, 200, registryWith(adapter));
