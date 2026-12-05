@@ -7,19 +7,46 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { OauthTokenResponse } from './oauthTokenResponse';
+import { OauthRefresh } from './oauthRefresh';
+import { OauthTokenEndpointAuth } from './oauthTokenEndpointAuth';
+import { OauthScopeSeparator } from './oauthScopeSeparator';
+import { OauthPkce } from './oauthPkce';
 
 
 /**
- * The OAuth client the broker uses for `user-oauth` connections, or its client credentials with the identity provider for `token-exchange`. `authorizeUrl` and `tokenUrl` are required for `user-oauth`; a `token-exchange` system takes no `tokenUrl` (the broker uses the token endpoint of its identity provider).
+ * The OAuth client the broker uses for `user-oauth` connections, or its client credentials with the identity provider for `token-exchange`. `authorizeUrl` and `tokenUrl` are required for `user-oauth`; a `token-exchange` system takes no `tokenUrl` (the broker uses the token endpoint of its identity provider). `clientId` is required (`422`, reason `oauth_required`), except for a system of the adapter `hub` that declares a `client-id` connection parameter, where `clientId` and `clientSecret` are forbidden (`connection_param_invalid`) and each connection brings its own (since 9.0.0). The profile fields (`pkce`, `tokenEndpointAuth`, `scopeParam`, `scopeSeparator`, `extraAuthorizeParams`, `tokenResponse`, `refresh`) describe how the provider of a `hub` system differs from the plain authorization code flow; on any other adapter they are `422 oauth_profile_invalid`. Reference `hubSystemDecision` in `scripts/lib/hub-connection.mjs`, vectors `hub-systems/`.
  */
 export interface SystemOauthClient { 
-    clientId: string;
+    clientId?: string;
     /**
      * Written to the secret store and never returned.
      */
     clientSecret?: string;
+    /**
+     * An `https` address of a system, at most 255 characters. For the adapter `hub` the path of `baseUrl` (and no other address) may hold the `{name}` placeholder of a `path-segment` parameter as one whole segment, exactly once (`https://api.atlassian.com/ex/jira/{cloudId}`); the host of such a system is fixed. For the adapter `hub` the host may hold `{name}` placeholders of `host-label` connection parameters, each a whole label left of at least two fixed labels that are DNS labels, the last one starting with a letter (`https://{subdomain}.desk.example.test/api`; `https://{t}.0.0.1` and `https://{t}.0x0.0x1` are refused, the values `127` and `0x7f` would make a loopback address); a placeholder anywhere else, or on another adapter, is `422 connection_param_invalid`. Every address of a `hub` system (also `whoami.url` and `discovery.url`) is written in one form, because authorities are compared as written. No upper case in the host, no explicit default port (`:443`, also `:0443`) and no white space; otherwise `422 system_url_not_canonical` (reference `systemUrlCanonical`). After putting the values in, the broker resolves the host and applies the address rule of the README (\"Connecting a server\", reference `scripts/lib/address-policy.mjs`) to every resolved address before each connection.
+     */
     authorizeUrl?: string;
+    /**
+     * An `https` address of a system, at most 255 characters. For the adapter `hub` the path of `baseUrl` (and no other address) may hold the `{name}` placeholder of a `path-segment` parameter as one whole segment, exactly once (`https://api.atlassian.com/ex/jira/{cloudId}`); the host of such a system is fixed. For the adapter `hub` the host may hold `{name}` placeholders of `host-label` connection parameters, each a whole label left of at least two fixed labels that are DNS labels, the last one starting with a letter (`https://{subdomain}.desk.example.test/api`; `https://{t}.0.0.1` and `https://{t}.0x0.0x1` are refused, the values `127` and `0x7f` would make a loopback address); a placeholder anywhere else, or on another adapter, is `422 connection_param_invalid`. Every address of a `hub` system (also `whoami.url` and `discovery.url`) is written in one form, because authorities are compared as written. No upper case in the host, no explicit default port (`:443`, also `:0443`) and no white space; otherwise `422 system_url_not_canonical` (reference `systemUrlCanonical`). After putting the values in, the broker resolves the host and applies the address rule of the README (\"Connecting a server\", reference `scripts/lib/address-policy.mjs`) to every resolved address before each connection.
+     */
     tokenUrl?: string;
     scopes?: Array<string>;
+    pkce?: OauthPkce;
+    tokenEndpointAuth?: OauthTokenEndpointAuth;
+    /**
+     * Name of the authorize parameter that carries the scopes; `scope` when absent (a provider such as a chat service asks for `user_scope`). Never a parameter the broker sets itself (`state`, `redirect_uri`, `client_id`, `client_secret`, `response_type`, `code`, `code_challenge`, `code_challenge_method`, `code_verifier`, `grant_type`, `nonce`) and never the name of an extra authorize parameter (`access_type`, `prompt`, `owner`, `audience`); otherwise `422 oauth_profile_invalid`. Reference `RESERVED_AUTHORIZE_PARAMS` in `scripts/lib/hub-connection.mjs`, vectors `hub-systems/scope-param-*`.
+     */
+    scopeParam?: string;
+    scopeSeparator?: OauthScopeSeparator;
+    /**
+     * Parameters the broker adds to the authorize request; only `access_type`, `prompt`, `owner` and `audience`, each a short plain value. Everything else the broker sets itself, so a key such as `state`, `redirect_uri`, `client_id` or `code_challenge` is `422 oauth_profile_invalid` (vectors `hub-systems/extra-authorize-param-*`).
+     */
+    extraAuthorizeParams?: { [key: string]: string; };
+    tokenResponse?: OauthTokenResponse;
+    refresh?: OauthRefresh;
 }
+export namespace SystemOauthClient {
+}
+
 

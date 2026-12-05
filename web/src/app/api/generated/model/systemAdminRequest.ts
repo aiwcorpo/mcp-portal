@@ -7,6 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { SystemConnectionParam } from './systemConnectionParam';
 import { CredentialScheme } from './credentialScheme';
 import { SystemUserSecretScheme } from './systemUserSecretScheme';
 import { CredentialType } from './credentialType';
@@ -21,6 +22,9 @@ export interface SystemAdminRequest {
      * Name that the portal shows for the system (a short label, no control or format characters); the system id when the administrator gives none.
      */
     displayName?: string;
+    /**
+     * An `https` address of a system, at most 255 characters. For the adapter `hub` the path of `baseUrl` (and no other address) may hold the `{name}` placeholder of a `path-segment` parameter as one whole segment, exactly once (`https://api.atlassian.com/ex/jira/{cloudId}`); the host of such a system is fixed. For the adapter `hub` the host may hold `{name}` placeholders of `host-label` connection parameters, each a whole label left of at least two fixed labels that are DNS labels, the last one starting with a letter (`https://{subdomain}.desk.example.test/api`; `https://{t}.0.0.1` and `https://{t}.0x0.0x1` are refused, the values `127` and `0x7f` would make a loopback address); a placeholder anywhere else, or on another adapter, is `422 connection_param_invalid`. Every address of a `hub` system (also `whoami.url` and `discovery.url`) is written in one form, because authorities are compared as written. No upper case in the host, no explicit default port (`:443`, also `:0443`) and no white space; otherwise `422 system_url_not_canonical` (reference `systemUrlCanonical`). After putting the values in, the broker resolves the host and applies the address rule of the README (\"Connecting a server\", reference `scripts/lib/address-policy.mjs`) to every resolved address before each connection.
+     */
     baseUrl: string;
     adapter: SystemAdapter;
     product?: SystemProduct;
@@ -57,6 +61,10 @@ export interface SystemAdminRequest {
      * True when an autonomous agent (`pty` agent in the internal JWT) may be handed the `service-account` credential of the system (CC-261). Only with `service-account` in `supportedTypes`.
      */
     agentsAllowed?: boolean;
+    /**
+     * The connection parameters of a system of the adapter `hub`, at most 4, by name. Absent for every other system.
+     */
+    connection?: { [key: string]: SystemConnectionParam; };
 }
 export namespace SystemAdminRequest {
 }

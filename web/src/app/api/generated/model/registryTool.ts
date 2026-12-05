@@ -52,9 +52,17 @@ export interface RegistryTool {
      */
     source?: RegistryTool.SourceEnum;
     /**
-     * True when the pending entry has a risk below the risk floor (CC-167). The tool is hidden and refused as tool_disabled, and only an administrator can approve it, with acceptRiskLowering true. Absent means false.
+     * True when the pending entry has a risk below the risk floor. The tool is hidden and refused as tool_disabled, and only an administrator can approve it, with acceptRiskLowering true. Absent means false. For a pending entry of a foreign server it is set only when the risk the administrator would apply by default, the riskHint, lies below the floor of the name (the highest risk ever approved for it and the hint of every earlier version); an entry that has no risk yet is not lowered by that alone.
      */
     riskLowered?: boolean;
+    /**
+     * The hint of `PendingTool.riskHint`, given on the list so that the portal does not read each pending definition. Present only for a pending entry with source adapter of a server of kind `foreign`; never applied by itself.
+     */
+    riskHint?: Risk;
+    /**
+     * True when an administrator marked the tool to always need a confirmation code (`putToolAlwaysConfirm`). Absent means false. A mark on a tool whose approved risk is READ_ONLY has no effect.
+     */
+    alwaysConfirm?: boolean;
     /**
      * Version of the manifest at which the approved entry was approved; null for a new tool that has no approved entry. Absent only for an approved tool whose version was not recorded before this field existed (CC-097).
      */

@@ -38,6 +38,14 @@ export interface Connection {
      * ISO 8601 date-time in UTC (suffix Z).
      */
     lastUsedAt: string | null;
+    /**
+     * The connection parameters the user gave (all kinds, the `client-id` included; never `connectionSecret`), absent when the system has none (since 9.0.0).
+     */
+    connection?: { [key: string]: string; };
+    /**
+     * The label of the site of a `path-segment` parameter, as the discovery gave it when the site was chosen or selected (since 9.0.0); absent for every other system.
+     */
+    connectionLabel?: string;
 }
 export namespace Connection {
 }

@@ -25,6 +25,8 @@ import { AgentClientPatch } from '../model/agentClientPatch';
 // @ts-ignore
 import { AgentRejected } from '../model/agentRejected';
 // @ts-ignore
+import { AlwaysConfirmList } from '../model/alwaysConfirmList';
+// @ts-ignore
 import { ApproveAdminTool401Response } from '../model/approveAdminTool401Response';
 // @ts-ignore
 import { ApprovePoliciesRequest } from '../model/approvePoliciesRequest';
@@ -61,11 +63,17 @@ import { PendingPolicies } from '../model/pendingPolicies';
 // @ts-ignore
 import { PendingTool } from '../model/pendingTool';
 // @ts-ignore
+import { PutAdminSecuritySettings422Response } from '../model/putAdminSecuritySettings422Response';
+// @ts-ignore
 import { RegistryServer } from '../model/registryServer';
 // @ts-ignore
 import { ScopeMappingDocument } from '../model/scopeMappingDocument';
 // @ts-ignore
 import { ScopeMappingRejected } from '../model/scopeMappingRejected';
+// @ts-ignore
+import { SecuritySettings } from '../model/securitySettings';
+// @ts-ignore
+import { SecuritySettingsView } from '../model/securitySettingsView';
 // @ts-ignore
 import { ServerAddRequest } from '../model/serverAddRequest';
 // @ts-ignore
@@ -105,7 +113,7 @@ export class AdminService extends BaseService {
 
     /**
      * Approve a pending prompt definition (proxy to C5, CC-265).
-     * The body is &#x60;definitionHash&#x60; only; &#x60;risk&#x60;, &#x60;action&#x60; and &#x60;acceptRiskLowering&#x60; are &#x60;422 classification_not_allowed&#x60;. No fresh MFA, as for a plain approval of a tool.
+     * The body is &#x60;definitionHash&#x60; only; &#x60;risk&#x60;, &#x60;action&#x60; and &#x60;acceptRiskLowering&#x60; are &#x60;422 classification_not_allowed&#x60;. No fresh MFA, as for a plain approval of a tool, unless &#x60;requireMfaForAllApprovals&#x60; is on (&#x60;401 step_up_required&#x60; with &#x60;stepUpUrl&#x60;).
      * @endpoint post /api/v1/admin/registry/servers/{serverId}/prompts/{name}/approve
      * @param serverId 
      * @param name 
@@ -185,7 +193,7 @@ export class AdminService extends BaseService {
 
     /**
      * Approve a pending resource definition (proxy to C5, CC-265).
-     * The body is &#x60;definitionHash&#x60; only; &#x60;risk&#x60;, &#x60;action&#x60; and &#x60;acceptRiskLowering&#x60; are &#x60;422 classification_not_allowed&#x60;. No fresh MFA, as for a plain approval of a tool.
+     * The body is &#x60;definitionHash&#x60; only; &#x60;risk&#x60;, &#x60;action&#x60; and &#x60;acceptRiskLowering&#x60; are &#x60;422 classification_not_allowed&#x60;. No fresh MFA, as for a plain approval of a tool, unless &#x60;requireMfaForAllApprovals&#x60; is on (&#x60;401 step_up_required&#x60; with &#x60;stepUpUrl&#x60;).
      * @endpoint post /api/v1/admin/registry/servers/{serverId}/resources/{name}/approve
      * @param serverId 
      * @param name 
@@ -265,7 +273,7 @@ export class AdminService extends BaseService {
 
     /**
      * Approve a pending resource template definition (proxy to C5, CC-265).
-     * The body is &#x60;definitionHash&#x60; only; &#x60;risk&#x60;, &#x60;action&#x60; and &#x60;acceptRiskLowering&#x60; are &#x60;422 classification_not_allowed&#x60;. No fresh MFA, as for a plain approval of a tool.
+     * The body is &#x60;definitionHash&#x60; only; &#x60;risk&#x60;, &#x60;action&#x60; and &#x60;acceptRiskLowering&#x60; are &#x60;422 classification_not_allowed&#x60;. No fresh MFA, as for a plain approval of a tool, unless &#x60;requireMfaForAllApprovals&#x60; is on (&#x60;401 step_up_required&#x60; with &#x60;stepUpUrl&#x60;).
      * @endpoint post /api/v1/admin/registry/servers/{serverId}/resource-templates/{name}/approve
      * @param serverId 
      * @param name 
@@ -1369,6 +1377,72 @@ export class AdminService extends BaseService {
     }
 
     /**
+     * Remove the mark of a tool (proxy to C5 deleteToolAlwaysConfirm).
+     * Needs a fresh MFA of the administrator because it loosens (&#x60;401 step_up_required&#x60; with &#x60;stepUpUrl&#x60;). Idempotent; works also for a tool that left the registry when its mark is still set (&#x60;404&#x60; only without a mark and without a tool).
+     * @endpoint delete /api/v1/admin/registry/servers/{serverId}/tools/{tool}/always-confirm
+     * @param serverId 
+     * @param tool 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     * @param options additional options
+     */
+    public deleteAdminToolAlwaysConfirm(serverId: string, tool: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public deleteAdminToolAlwaysConfirm(serverId: string, tool: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public deleteAdminToolAlwaysConfirm(serverId: string, tool: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
+    public deleteAdminToolAlwaysConfirm(serverId: string, tool: string, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        if (serverId === null || serverId === undefined) {
+            throw new Error('Required parameter serverId was null or undefined when calling deleteAdminToolAlwaysConfirm.');
+        }
+        if (tool === null || tool === undefined) {
+            throw new Error('Required parameter tool was null or undefined when calling deleteAdminToolAlwaysConfirm.');
+        }
+
+        let localVarHeaders = this.defaultHeaders;
+
+        // authentication (csrf) required
+        localVarHeaders = this.configuration.addCredentialToHeaders('csrf', 'X-XSRF-TOKEN', localVarHeaders);
+
+        // authentication (session) required
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/api/v1/admin/registry/servers/${this.configuration.encodeParam({name: "serverId", value: serverId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/tools/${this.configuration.encodeParam({name: "tool", value: tool, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/always-confirm`;
+        const { basePath, withCredentials } = this.configuration;
+        return this.httpClient.request<any>('delete', `${basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                responseType: <any>responseType_,
+                ...(withCredentials ? { withCredentials } : {}),
+                headers: localVarHeaders,
+                observe: observe,
+                ...(localVarTransferCache !== undefined ? { transferCache: localVarTransferCache } : {}),
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * Lift the switch of a tool (proxy to C5, CC-194).
      * Needs a fresh MFA of the administrator like the lift of a server switch. Idempotent. A switch of the whole server stays on.
      * @endpoint delete /api/v1/admin/registry/servers/{serverId}/tools/{tool}/kill-switch
@@ -2026,6 +2100,61 @@ export class AdminService extends BaseService {
     }
 
     /**
+     * Security settings of the installation and their bounds (proxy to C5 getSecuritySettings).
+     * Since 9.0.0. The portal builds its form from &#x60;bounds&#x60; (the range of the window of the fresh MFA, the lowest floor, whether the choice of the user and the automatic acceptance may be turned on) and hard-codes none of them; a setting the bounds close is shown read only. With &#x60;adminMfaOff&#x60; present the portal says that the freshness check is off on this installation. Group &#x60;mcp-platform-admin&#x60;. 
+     * @endpoint get /api/v1/admin/settings/security
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     * @param options additional options
+     */
+    public getAdminSecuritySettings(observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<SecuritySettingsView>;
+    public getAdminSecuritySettings(observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<SecuritySettingsView>>;
+    public getAdminSecuritySettings(observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<SecuritySettingsView>>;
+    public getAdminSecuritySettings(observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+
+        let localVarHeaders = this.defaultHeaders;
+
+        // authentication (session) required
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/api/v1/admin/settings/security`;
+        const { basePath, withCredentials } = this.configuration;
+        return this.httpClient.request<SecuritySettingsView>('get', `${basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                responseType: <any>responseType_,
+                ...(withCredentials ? { withCredentials } : {}),
+                headers: localVarHeaders,
+                observe: observe,
+                ...(localVarTransferCache !== undefined ? { transferCache: localVarTransferCache } : {}),
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * One server of the registry (proxy to C5).
      * @endpoint get /api/v1/admin/servers/{serverId}
      * @param serverId 
@@ -2301,6 +2430,61 @@ export class AdminService extends BaseService {
         let localVarPath = `/api/v1/admin/agent-clients`;
         const { basePath, withCredentials } = this.configuration;
         return this.httpClient.request<Array<AgentClient>>('get', `${basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                responseType: <any>responseType_,
+                ...(withCredentials ? { withCredentials } : {}),
+                headers: localVarHeaders,
+                observe: observe,
+                ...(localVarTransferCache !== undefined ? { transferCache: localVarTransferCache } : {}),
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Every tool marked to always need a confirmation code (proxy to C5 listAlwaysConfirm).
+     * Includes the marks of tools that left the registry, so that the portal can offer to remove them (&#x60;registered: false&#x60;).
+     * @endpoint get /api/v1/admin/always-confirm
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     * @param options additional options
+     */
+    public listAdminAlwaysConfirm(observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<AlwaysConfirmList>;
+    public listAdminAlwaysConfirm(observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<AlwaysConfirmList>>;
+    public listAdminAlwaysConfirm(observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<AlwaysConfirmList>>;
+    public listAdminAlwaysConfirm(observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+
+        let localVarHeaders = this.defaultHeaders;
+
+        // authentication (session) required
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/api/v1/admin/always-confirm`;
+        const { basePath, withCredentials } = this.configuration;
+        return this.httpClient.request<AlwaysConfirmList>('get', `${basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 responseType: <any>responseType_,
@@ -2928,6 +3112,85 @@ export class AdminService extends BaseService {
     }
 
     /**
+     * Replace the security settings (proxy to C5 putSecuritySettings; If-Match is the ETag of the document that was edited).
+     * A document that loosens anything (a larger window, a lower floor or default, the choice of the user or the automatic acceptance turned on, the fresh MFA for all approvals turned off) needs a fresh MFA: without it &#x60;401 step_up_required&#x60; with &#x60;stepUpUrl&#x60;, the portal runs the step-up login and sends the request again; the gateway checks it too. Tightening needs none. &#x60;422&#x60; is passed on from the gateway with its body. The portal warns before it turns the automatic acceptance on: tool descriptions are read by the model. 
+     * @endpoint put /api/v1/admin/settings/security
+     * @param ifMatch The ETag of the document the change is based on.
+     * @param securitySettings 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     * @param options additional options
+     */
+    public putAdminSecuritySettings(ifMatch: string, securitySettings: SecuritySettings, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<SecuritySettingsView>;
+    public putAdminSecuritySettings(ifMatch: string, securitySettings: SecuritySettings, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<SecuritySettingsView>>;
+    public putAdminSecuritySettings(ifMatch: string, securitySettings: SecuritySettings, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<SecuritySettingsView>>;
+    public putAdminSecuritySettings(ifMatch: string, securitySettings: SecuritySettings, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        if (ifMatch === null || ifMatch === undefined) {
+            throw new Error('Required parameter ifMatch was null or undefined when calling putAdminSecuritySettings.');
+        }
+        if (securitySettings === null || securitySettings === undefined) {
+            throw new Error('Required parameter securitySettings was null or undefined when calling putAdminSecuritySettings.');
+        }
+
+        let localVarHeaders = this.defaultHeaders;
+        if (ifMatch !== undefined && ifMatch !== null) {
+            localVarHeaders = localVarHeaders.set('If-Match', String(ifMatch));
+        }
+
+        // authentication (csrf) required
+        localVarHeaders = this.configuration.addCredentialToHeaders('csrf', 'X-XSRF-TOKEN', localVarHeaders);
+
+        // authentication (session) required
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/api/v1/admin/settings/security`;
+        const { basePath, withCredentials } = this.configuration;
+        return this.httpClient.request<SecuritySettingsView>('put', `${basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                body: securitySettings,
+                responseType: <any>responseType_,
+                ...(withCredentials ? { withCredentials } : {}),
+                headers: localVarHeaders,
+                observe: observe,
+                ...(localVarTransferCache !== undefined ? { transferCache: localVarTransferCache } : {}),
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * Switch off every tool of a server (proxy to C5, CC-194).
      * Emergency switch (A9): no fresh MFA is required, an incident must not wait for a second factor. Takes effect on every gateway instance within 5 seconds of the &#x60;204&#x60;. Lifted only by the &#x60;DELETE&#x60; below. 
      * @endpoint put /api/v1/admin/registry/servers/{serverId}/kill-switch
@@ -3153,6 +3416,72 @@ export class AdminService extends BaseService {
             {
                 context: localVarHttpContext,
                 body: systemAdminRequest,
+                responseType: <any>responseType_,
+                ...(withCredentials ? { withCredentials } : {}),
+                headers: localVarHeaders,
+                observe: observe,
+                ...(localVarTransferCache !== undefined ? { transferCache: localVarTransferCache } : {}),
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Mark a tool to always need a confirmation code (proxy to C5 putToolAlwaysConfirm).
+     * Only for a tool whose approved risk is UPDATE or DESTRUCTIVE (&#x60;422 always_confirm_not_applicable&#x60; or &#x60;tool_not_approved&#x60; otherwise); no fresh MFA, because it tightens.
+     * @endpoint put /api/v1/admin/registry/servers/{serverId}/tools/{tool}/always-confirm
+     * @param serverId 
+     * @param tool 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     * @param options additional options
+     */
+    public putAdminToolAlwaysConfirm(serverId: string, tool: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public putAdminToolAlwaysConfirm(serverId: string, tool: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public putAdminToolAlwaysConfirm(serverId: string, tool: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
+    public putAdminToolAlwaysConfirm(serverId: string, tool: string, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        if (serverId === null || serverId === undefined) {
+            throw new Error('Required parameter serverId was null or undefined when calling putAdminToolAlwaysConfirm.');
+        }
+        if (tool === null || tool === undefined) {
+            throw new Error('Required parameter tool was null or undefined when calling putAdminToolAlwaysConfirm.');
+        }
+
+        let localVarHeaders = this.defaultHeaders;
+
+        // authentication (csrf) required
+        localVarHeaders = this.configuration.addCredentialToHeaders('csrf', 'X-XSRF-TOKEN', localVarHeaders);
+
+        // authentication (session) required
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/api/v1/admin/registry/servers/${this.configuration.encodeParam({name: "serverId", value: serverId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/tools/${this.configuration.encodeParam({name: "tool", value: tool, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/always-confirm`;
+        const { basePath, withCredentials } = this.configuration;
+        return this.httpClient.request<any>('put', `${basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
                 responseType: <any>responseType_,
                 ...(withCredentials ? { withCredentials } : {}),
                 headers: localVarHeaders,

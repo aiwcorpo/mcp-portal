@@ -7,6 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { SystemConnectionParam } from './systemConnectionParam';
 import { CredentialType } from './credentialType';
 
 
@@ -32,6 +33,14 @@ export interface CatalogCredential {
      * Whether a user secret of the system is checked with a whoami when it is stored (C4 `SystemInfo.userSecretVerified`, CC-247). False means the secret is stored unverified and the connection will have `verified` false, so the portal warns before the first token; absent means the broker does not tell (treated as verified).
      */
     userSecretVerified?: boolean;
+    /**
+     * The connection parameters the portal asks for before it connects (C4 `SystemInfo.connectionParams`, since 9.0.0); absent when the system has none. The portal checks a value with the rules of `hub-connection-values/` before it sends it; the broker checks it again.
+     */
+    connectionParams?: { [key: string]: SystemConnectionParam; };
+    /**
+     * C4 `SystemInfo.connectionSecretRequired`; the form asks for the client secret of the app of the account.
+     */
+    connectionSecretRequired?: boolean;
 }
 export namespace CatalogCredential {
     export const UserSecretSchemeEnum = {

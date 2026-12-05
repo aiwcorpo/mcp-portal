@@ -17,11 +17,17 @@ import { Observable }                                        from 'rxjs';
 import { OpenApiHttpParams, QueryParamStyle } from '../query.params';
 
 // @ts-ignore
+import { ConnectOAuthChoices } from '../model/connectOAuthChoices';
+// @ts-ignore
 import { ConnectOAuthRequest } from '../model/connectOAuthRequest';
 // @ts-ignore
 import { ConnectOAuthResponse } from '../model/connectOAuthResponse';
 // @ts-ignore
+import { ConnectOAuthSelectRequest } from '../model/connectOAuthSelectRequest';
+// @ts-ignore
 import { Connection } from '../model/connection';
+// @ts-ignore
+import { OAuthCompleteResponse } from '../model/oAuthCompleteResponse';
 // @ts-ignore
 import { PutSecretError } from '../model/putSecretError';
 // @ts-ignore
@@ -108,6 +114,65 @@ export class ConnectionsService extends BaseService {
     }
 
     /**
+     * The sites a pending OAuth flow of the session offers (since 9.0.0, CC-283).
+     * Read after the callback redirected with &#x60;connectChoice&#x3D;&lt;system&gt;&#x60;. The BFF answers from the session: the &#x60;choices&#x60; of the &#x60;202&#x60; of C4 &#x60;completeOAuth&#x60; for the flow of this session and system, in the order the broker gave them; it does not call the broker. No flow of this session waits for a choice for the system (none started, already finished, expired or of another session): &#x60;404 not_found_or_denied&#x60;. &#x60;label&#x60; is text from the provider, shown as text only. 
+     * @endpoint get /api/v1/connections/{system}/oauth/choices
+     * @param system 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     * @param options additional options
+     */
+    public getConnectOAuthChoices(system: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<ConnectOAuthChoices>;
+    public getConnectOAuthChoices(system: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<ConnectOAuthChoices>>;
+    public getConnectOAuthChoices(system: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<ConnectOAuthChoices>>;
+    public getConnectOAuthChoices(system: string, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        if (system === null || system === undefined) {
+            throw new Error('Required parameter system was null or undefined when calling getConnectOAuthChoices.');
+        }
+
+        let localVarHeaders = this.defaultHeaders;
+
+        // authentication (session) required
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/api/v1/connections/${this.configuration.encodeParam({name: "system", value: system, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/oauth/choices`;
+        const { basePath, withCredentials } = this.configuration;
+        return this.httpClient.request<ConnectOAuthChoices>('get', `${basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                responseType: <any>responseType_,
+                ...(withCredentials ? { withCredentials } : {}),
+                headers: localVarHeaders,
+                observe: observe,
+                ...(localVarTransferCache !== undefined ? { transferCache: localVarTransferCache } : {}),
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * Connections of the current user (no secret values).
      * @endpoint get /api/v1/connections
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -163,7 +228,7 @@ export class ConnectionsService extends BaseService {
 
     /**
      * redirect_uri registered at OAuth providers.
-     * The BFF checks that the flow belongs to the current session, calls C4 oauth/complete and redirects to &#x60;returnPath&#x60; with &#x60;connected&#x3D;&lt;system&gt;&#x60; appended (&#x60;?&#x60; when returnPath has no query, &#x60;&amp;&#x60; otherwise). On failure it appends &#x60;connectError&#x3D;&lt;code&gt;&#x60; the same way with a code from &#x60;ConnectErrorCode&#x60; only (CC-022, CC-086): &#x60;cancelled&#x60; when the provider reports &#x60;error&#x3D;access_denied&#x60;, &#x60;provider_error&#x60; for any other &#x60;error&#x60; or a failed exchange, &#x60;flow_invalid&#x60;. A failure carries &#x60;system&#x3D;&lt;system&gt;&#x60; next to &#x60;connectError&#x60; (CC-111). An error or &#x60;503&#x60; of the broker while completing the flow gives &#x60;connectError&#x3D;provider_error&#x60; (CC-107). Provider details never appear in the URL. Without a valid session the browser goes to &#x60;/?loginError&#x3D;session_expired&#x60; (the BFF checks the session itself). Never returns JSON. 
+     * The BFF checks that the flow belongs to the current session, calls C4 oauth/complete and redirects to &#x60;returnPath&#x60; with &#x60;connected&#x3D;&lt;system&gt;&#x60; appended (&#x60;?&#x60; when returnPath has no query, &#x60;&amp;&#x60; otherwise). On failure it appends &#x60;connectError&#x3D;&lt;code&gt;&#x60; the same way with a code from &#x60;ConnectErrorCode&#x60; only (CC-022, CC-086): &#x60;cancelled&#x60; when the provider reports &#x60;error&#x3D;access_denied&#x60;, &#x60;provider_error&#x60; for any other &#x60;error&#x60; or a failed exchange, &#x60;flow_invalid&#x60;. A failure carries &#x60;system&#x3D;&lt;system&gt;&#x60; next to &#x60;connectError&#x60; (CC-111). An error or &#x60;503&#x60; of the broker while completing the flow gives &#x60;connectError&#x3D;provider_error&#x60; (CC-107). Provider details never appear in the URL. Since 9.0.0, for a system with a &#x60;path-segment&#x60; parameter (CC-283): a &#x60;422 connection_discovery_empty&#x60; of the broker gives &#x60;connectError&#x3D;connection_discovery_empty&#x60;; a &#x60;202&#x60; (several sites) stores nothing yet, so the BFF keeps &#x60;flowId&#x60; and the offered &#x60;choices&#x60; in the session and redirects to &#x60;returnPath&#x60; with &#x60;connectChoice&#x3D;&lt;system&gt;&#x60; appended instead of &#x60;connected&#x60;. The portal then reads the choices with &#x60;getConnectOAuthChoices&#x60; and sends the choice with &#x60;selectConnectOAuth&#x60;. Neither a site id nor a label is ever put into the URL. Without a valid session the browser goes to &#x60;/?loginError&#x3D;session_expired&#x60; (the BFF checks the session itself). Never returns JSON. 
      * @endpoint get /api/v1/oauth/callback
      * @param code 
      * @param state 
@@ -311,6 +376,82 @@ export class ConnectionsService extends BaseService {
             {
                 context: localVarHttpContext,
                 body: putSecretRequest,
+                responseType: <any>responseType_,
+                ...(withCredentials ? { withCredentials } : {}),
+                headers: localVarHeaders,
+                observe: observe,
+                ...(localVarTransferCache !== undefined ? { transferCache: localVarTransferCache } : {}),
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Choose the site of a pending OAuth flow and store the connection (since 9.0.0, CC-283).
+     * The BFF takes &#x60;flowId&#x60; from the session (never from the client) and calls C4 &#x60;selectOAuthConnection&#x60; with the choice. No flow of this session waits for a choice for the system: &#x60;404 not_found_or_denied&#x60; without calling the broker. A choice that is not one of the offered ids: &#x60;400 invalid_request&#x60; with the reason &#x60;connection_choice_invalid&#x60; of the broker in &#x60;message&#x60;, the flow stays open. An expired or unknown flow at the broker (&#x60;422 flow_invalid&#x60;): &#x60;422&#x60; with &#x60;error&#x60; &#x60;flow_invalid&#x60;, and the BFF drops the flow from the session (the broker revokes the token at &#x60;revokeUrl&#x60; when the system has one). On success the BFF drops the flow from the session and answers as the broker, with &#x60;connectionLabel&#x60; of the stored site. 
+     * @endpoint post /api/v1/connections/{system}/oauth/select
+     * @param system 
+     * @param connectOAuthSelectRequest 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     * @param options additional options
+     */
+    public selectConnectOAuth(system: string, connectOAuthSelectRequest: ConnectOAuthSelectRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<OAuthCompleteResponse>;
+    public selectConnectOAuth(system: string, connectOAuthSelectRequest: ConnectOAuthSelectRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<OAuthCompleteResponse>>;
+    public selectConnectOAuth(system: string, connectOAuthSelectRequest: ConnectOAuthSelectRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<OAuthCompleteResponse>>;
+    public selectConnectOAuth(system: string, connectOAuthSelectRequest: ConnectOAuthSelectRequest, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        if (system === null || system === undefined) {
+            throw new Error('Required parameter system was null or undefined when calling selectConnectOAuth.');
+        }
+        if (connectOAuthSelectRequest === null || connectOAuthSelectRequest === undefined) {
+            throw new Error('Required parameter connectOAuthSelectRequest was null or undefined when calling selectConnectOAuth.');
+        }
+
+        let localVarHeaders = this.defaultHeaders;
+
+        // authentication (csrf) required
+        localVarHeaders = this.configuration.addCredentialToHeaders('csrf', 'X-XSRF-TOKEN', localVarHeaders);
+
+        // authentication (session) required
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/api/v1/connections/${this.configuration.encodeParam({name: "system", value: system, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/oauth/select`;
+        const { basePath, withCredentials } = this.configuration;
+        return this.httpClient.request<OAuthCompleteResponse>('post', `${basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                body: connectOAuthSelectRequest,
                 responseType: <any>responseType_,
                 ...(withCredentials ? { withCredentials } : {}),
                 headers: localVarHeaders,
