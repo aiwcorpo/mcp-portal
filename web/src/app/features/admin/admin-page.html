@@ -289,11 +289,12 @@
                   @if (item.markable) {
                     <label class="mark">
                       <input
+                        #box
                         type="checkbox"
                         [checked]="item.marked"
                         [disabled]="markBusy().has(item.key)"
                         [attr.aria-label]="item.markLabel"
-                        (change)="toggleMark(row.server, item)"
+                        (change)="toggleMark(row.server, item, box)"
                       />
                       <span i18n="@@admin.markToggle">Always require a code</span>
                     </label>

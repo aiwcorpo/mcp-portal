@@ -495,7 +495,7 @@
         <note category="location">src/app/core/error-messages.ts:73</note>
       </notes>
       <segment>
-        <source>The confirmation window is outside the range the gateway accepts now.</source>
+        <source>The fresh MFA window is outside the range the gateway accepts now.</source>
       </segment>
     </unit>
     <unit id="error.confirmation_floor_below_minimum">
@@ -1487,7 +1487,7 @@
     </unit>
     <unit id="admin.markToggle">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.html:298,299</note>
+        <note category="location">src/app/features/admin/admin-page.html:299,300</note>
       </notes>
       <segment>
         <source>Always require a code</source>
@@ -1495,7 +1495,7 @@
     </unit>
     <unit id="admin.hideDiff">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.html:311,312</note>
+        <note category="location">src/app/features/admin/admin-page.html:312,313</note>
       </notes>
       <segment>
         <source>Hide differences</source>
@@ -1503,7 +1503,7 @@
     </unit>
     <unit id="admin.showDiff">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.html:313,314</note>
+        <note category="location">src/app/features/admin/admin-page.html:314,315</note>
       </notes>
       <segment>
         <source>Show differences</source>
@@ -1511,7 +1511,7 @@
     </unit>
     <unit id="admin.noTools">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.html:342,343</note>
+        <note category="location">src/app/features/admin/admin-page.html:343,344</note>
       </notes>
       <segment>
         <source> The server has no registered tools. </source>
@@ -1519,7 +1519,7 @@
     </unit>
     <unit id="admin.empty">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.html:351,353</note>
+        <note category="location">src/app/features/admin/admin-page.html:352,354</note>
       </notes>
       <segment>
         <source>The registry has no servers.</source>
@@ -1527,7 +1527,7 @@
     </unit>
     <unit id="admin.marksTitle">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.html:355,357</note>
+        <note category="location">src/app/features/admin/admin-page.html:356,358</note>
       </notes>
       <segment>
         <source> Tools that always need a code </source>
@@ -1535,7 +1535,7 @@
     </unit>
     <unit id="admin.marksLead">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.html:358,361</note>
+        <note category="location">src/app/features/admin/admin-page.html:359,362</note>
       </notes>
       <segment>
         <source> Asked for even when the level of the person calling would not ask. Only approved tools that change something can be marked. Removing a mark needs a fresh MFA. </source>
@@ -1543,7 +1543,7 @@
     </unit>
     <unit id="admin.markGone">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.html:367,369</note>
+        <note category="location">src/app/features/admin/admin-page.html:368,370</note>
       </notes>
       <segment>
         <source>no longer in the registry</source>
@@ -1551,7 +1551,7 @@
     </unit>
     <unit id="admin.markRemove">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.html:376,377</note>
+        <note category="location">src/app/features/admin/admin-page.html:377,378</note>
       </notes>
       <segment>
         <source>Remove</source>
@@ -1559,7 +1559,7 @@
     </unit>
     <unit id="admin.marksNone">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.html:383,387</note>
+        <note category="location">src/app/features/admin/admin-page.html:384,388</note>
       </notes>
       <segment>
         <source>No tool is marked.</source>
@@ -1751,7 +1751,7 @@
     </unit>
     <unit id="admin.markSet">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:499</note>
+        <note category="location">src/app/features/admin/admin-page.ts:516</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="tool" disp="name"/> now always asks for a code.</source>
@@ -1759,7 +1759,7 @@
     </unit>
     <unit id="admin.markRemoved">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:518</note>
+        <note category="location">src/app/features/admin/admin-page.ts:535</note>
       </notes>
       <segment>
         <source>The tool no longer always asks for a code.</source>
@@ -1767,7 +1767,7 @@
     </unit>
     <unit id="admin.connectionApproved">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:554</note>
+        <note category="location">src/app/features/admin/admin-page.ts:571</note>
       </notes>
       <segment>
         <source>Approved the connection of <ph id="0" equiv="server" disp="name"/>. Its policies and tools still need approval.</source>
@@ -1775,7 +1775,7 @@
     </unit>
     <unit id="admin.policiesApproved">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:571</note>
+        <note category="location">src/app/features/admin/admin-page.ts:588</note>
       </notes>
       <segment>
         <source>Approved the policies of <ph id="0" equiv="server" disp="name"/>.</source>
@@ -1783,7 +1783,7 @@
     </unit>
     <unit id="admin.approved">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:705</note>
+        <note category="location">src/app/features/admin/admin-page.ts:722</note>
       </notes>
       <segment>
         <source>Approved the definition of <ph id="0" equiv="tool" disp="tool.name"/>.</source>
@@ -1791,7 +1791,7 @@
     </unit>
     <unit id="admin.batchRunning">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:760</note>
+        <note category="location">src/app/features/admin/admin-page.ts:777</note>
       </notes>
       <segment>
         <source>Approving <ph id="0" equiv="done" disp="done"/>/<ph id="1" equiv="total" disp="total"/></source>
@@ -1799,7 +1799,7 @@
     </unit>
     <unit id="admin.batchApprove">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:763</note>
+        <note category="location">src/app/features/admin/admin-page.ts:780</note>
       </notes>
       <segment>
         <source>Approve selected (<ph id="0" equiv="count" disp="count"/>)</source>
@@ -1807,7 +1807,7 @@
     </unit>
     <unit id="admin.batchResumeLoad">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:833</note>
+        <note category="location">src/app/features/admin/admin-page.ts:850</note>
       </notes>
       <segment>
         <source>The registry could not be read after the confirmation, so the batch was not sent. Reload the page and start it again.</source>
@@ -1815,7 +1815,7 @@
     </unit>
     <unit id="admin.batchStepUp">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:934</note>
+        <note category="location">src/app/features/admin/admin-page.ts:951</note>
       </notes>
       <segment>
         <source>The gateway asks for a fresh identity confirmation, so the run stopped after <ph id="0" equiv="approved" disp="approved"/> of <ph id="1" equiv="total" disp="total"/> tools of <ph id="2" equiv="server" disp="name"/>. Run the batch again.</source>
@@ -1823,7 +1823,7 @@
     </unit>
     <unit id="admin.batchDone">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:938</note>
+        <note category="location">src/app/features/admin/admin-page.ts:955</note>
       </notes>
       <segment>
         <source>Approved <ph id="0" equiv="approved" disp="approved"/> of <ph id="1" equiv="total" disp="total"/> tools of <ph id="2" equiv="server" disp="name"/>.</source>
@@ -1831,7 +1831,7 @@
     </unit>
     <unit id="admin.batchPartial">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:942</note>
+        <note category="location">src/app/features/admin/admin-page.ts:959</note>
       </notes>
       <segment>
         <source>Approved <ph id="0" equiv="approved" disp="approved"/> of <ph id="1" equiv="total" disp="total"/> tools of <ph id="2" equiv="server" disp="name"/>. The others are marked in the list.</source>
@@ -1839,7 +1839,7 @@
     </unit>
     <unit id="admin.batchConfirm.message">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:953</note>
+        <note category="location">src/app/features/admin/admin-page.ts:970</note>
       </notes>
       <segment>
         <source>The definitions of <ph id="0" equiv="count" disp="count"/> tools of <ph id="1" equiv="server" disp="name"/> are approved as the list shows them, without opening the differences. A definition that changes before its turn is refused.</source>
@@ -1847,7 +1847,7 @@
     </unit>
     <unit id="admin.batchConfirm.changed">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:957</note>
+        <note category="location">src/app/features/admin/admin-page.ts:974</note>
       </notes>
       <segment>
         <source>Changed definitions: <ph id="0" equiv="count" disp="changed"/>, their differences are not shown here.</source>
@@ -1855,7 +1855,7 @@
     </unit>
     <unit id="admin.batchConfirm.server">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:962</note>
+        <note category="location">src/app/features/admin/admin-page.ts:979</note>
       </notes>
       <segment>
         <source>Reported by the running server, not reviewed in code: <ph id="0" equiv="count" disp="fromServer"/>.</source>
@@ -1863,7 +1863,7 @@
     </unit>
     <unit id="admin.batchConfirm.hints">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:977</note>
+        <note category="location">src/app/features/admin/admin-page.ts:994</note>
       </notes>
       <segment>
         <source>The risk hints of <ph id="0" equiv="server" disp="name"/> are applied as the classification of <ph id="1" equiv="count" disp="total"/> tools: <ph id="2" equiv="counts" disp="counts"/>. To give a tool a higher risk, cancel and classify it on its own.</source>
@@ -1871,7 +1871,7 @@
     </unit>
     <unit id="admin.batchConfirm.mfa">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:978</note>
+        <note category="location">src/app/features/admin/admin-page.ts:995</note>
       </notes>
       <segment>
         <source>Classifying needs a fresh confirmation of your identity (MFA). One confirmation covers the whole run.</source>
@@ -1879,7 +1879,7 @@
     </unit>
     <unit id="admin.batchConfirm.title">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:985</note>
+        <note category="location">src/app/features/admin/admin-page.ts:1002</note>
       </notes>
       <segment>
         <source>Approve the selected tools?</source>
@@ -1887,7 +1887,7 @@
     </unit>
     <unit id="admin.batchConfirm.confirm">
       <notes>
-        <note category="location">src/app/features/admin/admin-page.ts:987</note>
+        <note category="location">src/app/features/admin/admin-page.ts:1004</note>
       </notes>
       <segment>
         <source>Approve <ph id="0" equiv="count" disp="count"/></source>
@@ -2383,7 +2383,7 @@
     </unit>
     <unit id="admin.diff.unclassified">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:158</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:159</note>
       </notes>
       <segment>
         <source>risk and action: to be assigned by an administrator</source>
@@ -2391,7 +2391,7 @@
     </unit>
     <unit id="admin.diff.additionalGroup">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:161</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:164</note>
       </notes>
       <segment>
         <source>additional group: <ph id="0" equiv="group" disp="quoted(entry.additionalGroup)"/></source>
@@ -2399,7 +2399,7 @@
     </unit>
     <unit id="admin.diff.resource">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:166</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:170</note>
       </notes>
       <segment>
         <source>resource: argument <ph id="0" equiv="argument" disp="quoted(ref.argument)"/> (<ph id="1" equiv="type" disp="quoted(ref.type)"/>)</source>
@@ -2407,7 +2407,7 @@
     </unit>
     <unit id="admin.diff.schema">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:171</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:175</note>
       </notes>
       <segment>
         <source>schema.<ph id="0" equiv="line" disp="line"/></source>
@@ -2415,7 +2415,7 @@
     </unit>
     <unit id="admin.diff.outputSchema">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:176</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:180</note>
       </notes>
       <segment>
         <source>output schema.<ph id="0" equiv="line" disp="line"/></source>
@@ -2423,7 +2423,7 @@
     </unit>
     <unit id="admin.diff.annotations">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:183</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:186</note>
       </notes>
       <segment>
         <source>hints.<ph id="0" equiv="line" disp="line"/></source>
@@ -2431,7 +2431,7 @@
     </unit>
     <unit id="admin.riskRaised">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:274</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:276</note>
       </notes>
       <segment>
         <source>Risk goes up: <ph id="0" equiv="from" disp="from"/> to <ph id="1" equiv="to" disp="to"/>.</source>
@@ -2439,7 +2439,7 @@
     </unit>
     <unit id="admin.riskLowered">
       <notes>
-        <note category="location">src/app/features/admin/definition-diff.ts:275</note>
+        <note category="location">src/app/features/admin/definition-diff.ts:277</note>
       </notes>
       <segment>
         <source>Risk goes down: <ph id="0" equiv="from" disp="from"/> to <ph id="1" equiv="to" disp="to"/>. The gateway does not approve risk lowering.</source>
@@ -4466,28 +4466,28 @@
         <note category="location">src/app/features/admin/security-page.html:29,32</note>
       </notes>
       <segment>
-        <source>Window of the fresh MFA (seconds)</source>
+        <source>Fresh MFA window (seconds)</source>
       </segment>
     </unit>
     <unit id="security.windowHint">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:46,48</note>
+        <note category="location">src/app/features/admin/security-page.html:46,50</note>
       </notes>
       <segment>
-        <source>How old your last login may be for an operation that needs a fresh MFA. Allowed now: <ph id="0" equiv="INTERPOLATION" disp="{{ b.adminMfaMaxAge.min }}"/> to <ph id="1" equiv="INTERPOLATION_1" disp="{{ b.adminMfaMaxAge.max }}"/> seconds.</source>
+        <source>How old your last login may be for an operation that needs a fresh MFA, where the gateway does the check. Some portal operations (lifting an emergency switch, server writes) still use the portal&apos;s own limit of 5 minutes. Allowed now: <ph id="0" equiv="INTERPOLATION" disp="{{ seconds(b.adminMfaMaxAge.min) }}"/> to <ph id="1" equiv="INTERPOLATION_1" disp="{{ seconds(b.adminMfaMaxAge.max) }}"/>.</source>
       </segment>
     </unit>
     <unit id="security.windowLocked">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:52,54</note>
+        <note category="location">src/app/features/admin/security-page.html:54,56</note>
       </notes>
       <segment>
-        <source> Fixed by the operator limit: the window is <ph id="0" equiv="INTERPOLATION" disp="{{ b.adminMfaMaxAge.max }}"/> seconds. </source>
+        <source> Fixed by the operator limit: the fresh MFA window is <ph id="0" equiv="INTERPOLATION" disp="{{ seconds(b.adminMfaMaxAge.max) }}"/>. </source>
       </segment>
     </unit>
     <unit id="security.floor">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:64,66</note>
+        <note category="location">src/app/features/admin/security-page.html:66,68</note>
       </notes>
       <segment>
         <source>Lowest level of the code</source>
@@ -4495,15 +4495,15 @@
     </unit>
     <unit id="security.floorHint">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:79,81</note>
+        <note category="location">src/app/features/admin/security-page.html:81,83</note>
       </notes>
       <segment>
-        <source> Nobody asks for less than this, whatever they choose themselves. </source>
+        <source> Nobody has a lower level than this, whatever they choose themselves. </source>
       </segment>
     </unit>
     <unit id="security.floorLocked">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:83,85</note>
+        <note category="location">src/app/features/admin/security-page.html:85,87</note>
       </notes>
       <segment>
         <source> Levels below &quot;<ph id="0" equiv="INTERPOLATION" disp="{{ levelName(b.confirmationFloorMinimum) }}"/>&quot; are closed by the operator limit or the minimum of the profile. </source>
@@ -4511,7 +4511,7 @@
     </unit>
     <unit id="security.default">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:94,97</note>
+        <note category="location">src/app/features/admin/security-page.html:96,99</note>
       </notes>
       <segment>
         <source>Default level of the code</source>
@@ -4519,7 +4519,7 @@
     </unit>
     <unit id="security.defaultHint">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:112,114</note>
+        <note category="location">src/app/features/admin/security-page.html:114,116</note>
       </notes>
       <segment>
         <source> For a user who chose nothing. It cannot be lower than the lowest level. </source>
@@ -4527,7 +4527,7 @@
     </unit>
     <unit id="security.choice">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:130,132</note>
+        <note category="location">src/app/features/admin/security-page.html:132,134</note>
       </notes>
       <segment>
         <source>Let users choose their own level</source>
@@ -4535,7 +4535,7 @@
     </unit>
     <unit id="security.choiceHint">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:133,136</note>
+        <note category="location">src/app/features/admin/security-page.html:135,138</note>
       </notes>
       <segment>
         <source> A user can only choose at or above the lowest level. Turned off, a level a user raised stays and lower choices stop counting. </source>
@@ -4543,7 +4543,7 @@
     </unit>
     <unit id="security.choiceLocked">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:138,141</note>
+        <note category="location">src/app/features/admin/security-page.html:140,143</note>
       </notes>
       <segment>
         <source> Closed by the operator of this installation. </source>
@@ -4551,7 +4551,7 @@
     </unit>
     <unit id="security.mfaAll">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:157,159</note>
+        <note category="location">src/app/features/admin/security-page.html:159,161</note>
       </notes>
       <segment>
         <source>Require MFA for every approval</source>
@@ -4559,15 +4559,15 @@
     </unit>
     <unit id="security.mfaAllHint">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:160,163</note>
+        <note category="location">src/app/features/admin/security-page.html:162,165</note>
       </notes>
       <segment>
-        <source> Today an approval asks for MFA only when it lowers a risk or classifies a tool of a foreign server. Turned on, every approval of a tool, resource or prompt asks for it, and automatic acceptance of description changes does nothing. </source>
+        <source> Turned on, every approval of a tool asks for a fresh MFA, and automatic acceptance of description changes does nothing. </source>
       </segment>
     </unit>
     <unit id="security.auto">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:177,179</note>
+        <note category="location">src/app/features/admin/security-page.html:178,180</note>
       </notes>
       <segment>
         <source>Accept description-only changes automatically</source>
@@ -4575,7 +4575,7 @@
     </unit>
     <unit id="security.autoHint">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:180,183</note>
+        <note category="location">src/app/features/admin/security-page.html:181,184</note>
       </notes>
       <segment>
         <source> When only the title or description of an approved tool, resource or prompt changes, it stays available without waiting for you. Off by default. </source>
@@ -4583,15 +4583,15 @@
     </unit>
     <unit id="security.autoWarning">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:184,188</note>
+        <note category="location">src/app/features/admin/security-page.html:185,189</note>
       </notes>
       <segment>
-        <source> The model reads these descriptions. An approved server could change a description to steer the model, and nobody would read it first. Risk, input schema and annotations still need your approval. </source>
+        <source> The model reads these descriptions. An approved server could change a description to steer the model, and nobody would read it first. Risk, input schema and annotations still need your approval, and the checks for hidden characters in the text still apply. </source>
       </segment>
     </unit>
     <unit id="security.autoLocked">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:190,193</note>
+        <note category="location">src/app/features/admin/security-page.html:191,194</note>
       </notes>
       <segment>
         <source> Closed by the operator of this installation. </source>
@@ -4599,7 +4599,7 @@
     </unit>
     <unit id="security.save">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:200,201</note>
+        <note category="location">src/app/features/admin/security-page.html:201,202</note>
       </notes>
       <segment>
         <source>Save</source>
@@ -4607,7 +4607,7 @@
     </unit>
     <unit id="security.discard">
       <notes>
-        <note category="location">src/app/features/admin/security-page.html:209,210</note>
+        <note category="location">src/app/features/admin/security-page.html:210,211</note>
       </notes>
       <segment>
         <source>Discard changes</source>
@@ -4639,7 +4639,7 @@
     </unit>
     <unit id="security.saved">
       <notes>
-        <note category="location">src/app/features/admin/security-page.ts:261</note>
+        <note category="location">src/app/features/admin/security-page.ts:266</note>
       </notes>
       <segment>
         <source>Saved the security settings.</source>
@@ -4647,7 +4647,7 @@
     </unit>
     <unit id="security.rejWindowRange">
       <notes>
-        <note category="location">src/app/features/admin/security-page.ts:326</note>
+        <note category="location">src/app/features/admin/security-page.ts:342</note>
       </notes>
       <segment>
         <source>The gateway accepts <ph id="0" equiv="min" disp="min"/> to <ph id="1" equiv="max" disp="max"/> seconds now.</source>
@@ -4655,15 +4655,15 @@
     </unit>
     <unit id="security.rejWindow">
       <notes>
-        <note category="location">src/app/features/admin/security-page.ts:327</note>
+        <note category="location">src/app/features/admin/security-page.ts:343</note>
       </notes>
       <segment>
-        <source>The window is outside the range the gateway accepts now.</source>
+        <source>The fresh MFA window is outside the range the gateway accepts now.</source>
       </segment>
     </unit>
     <unit id="security.rejFloorMinimum">
       <notes>
-        <note category="location">src/app/features/admin/security-page.ts:331</note>
+        <note category="location">src/app/features/admin/security-page.ts:347</note>
       </notes>
       <segment>
         <source>The lowest level cannot be below &quot;<ph id="0" equiv="minimum" disp="levelLabel(failure.minimum)"/>&quot; now.</source>
@@ -4671,7 +4671,7 @@
     </unit>
     <unit id="security.rejFloor">
       <notes>
-        <note category="location">src/app/features/admin/security-page.ts:332</note>
+        <note category="location">src/app/features/admin/security-page.ts:348</note>
       </notes>
       <segment>
         <source>The lowest level is below the minimum the gateway accepts now.</source>
@@ -4679,7 +4679,7 @@
     </unit>
     <unit id="security.rejDefault">
       <notes>
-        <note category="location">src/app/features/admin/security-page.ts:334</note>
+        <note category="location">src/app/features/admin/security-page.ts:350</note>
       </notes>
       <segment>
         <source>The default level cannot be lower than the lowest level.</source>
@@ -4687,7 +4687,7 @@
     </unit>
     <unit id="security.rejChoice">
       <notes>
-        <note category="location">src/app/features/admin/security-page.ts:336</note>
+        <note category="location">src/app/features/admin/security-page.ts:352</note>
       </notes>
       <segment>
         <source>The operator of this installation does not allow users to choose.</source>
@@ -4695,7 +4695,7 @@
     </unit>
     <unit id="security.rejAutoAccept">
       <notes>
-        <note category="location">src/app/features/admin/security-page.ts:338</note>
+        <note category="location">src/app/features/admin/security-page.ts:354</note>
       </notes>
       <segment>
         <source>The operator of this installation does not allow this.</source>

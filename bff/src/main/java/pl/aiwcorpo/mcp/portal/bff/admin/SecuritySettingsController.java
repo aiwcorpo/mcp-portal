@@ -22,7 +22,7 @@ import tools.jackson.databind.JsonNode;
 /**
  * The security settings of the installation and the marks of tools that always need a code (C12 over C5). The portal does
  * not decide what loosens: a document that loosens anything, and the removal of a mark, need a fresh MFA, which the gateway
- * judges against the window it has now, and its {@code 401 step_up_required} becomes the portal's own with the login to
+ * judges against the window an administrator set, and its {@code 401 step_up_required} becomes the portal's own with the login to
  * take. Both writes change the access of everyone, so they must come from the portal page itself.
  */
 @RestController
@@ -80,7 +80,7 @@ class SecuritySettingsController {
         return operations.write(null, authentication, request, response, () -> {
             AdminTargets.requireTarget(serverId, tool);
             return new Op(Upstream.GATEWAY, HttpMethod.DELETE, MARK, new Object[] {serverId, tool}, null,
-                    AdminPreconditions.NONE, true, true, null, null, null);
+                    AdminPreconditions.NONE, false, true, null, null, null);
         });
     }
 }

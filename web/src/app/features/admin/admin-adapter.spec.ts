@@ -226,7 +226,9 @@ describe('AdminPage: tools of an adapter', () => {
       await harness.navigateByUrl('/catalog');
       await harness.navigateByUrl('/admin?mfa=ok');
 
-      await until(() => expect(text()).toContain('Approved the definition of jira__transition_issue.'));
+      await until(() =>
+        expect(text()).toContain('Approved the definition of jira__transition_issue.'),
+      );
       expect(bodies.at(-1)).toEqual({
         definitionHash: expect.stringMatching(/^sha256:/),
         acceptRiskLowering: true,

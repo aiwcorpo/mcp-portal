@@ -26,7 +26,7 @@
   <form class="settings" (ngSubmit)="save()" novalidate>
     <div class="setting">
       <label class="title" for="sec-window" i18n="@@security.window"
-        >Window of the fresh MFA (seconds)</label
+        >Fresh MFA window (seconds)</label
       >
       <input
         id="sec-window"
@@ -43,13 +43,15 @@
       />
       <p id="sec-window-hint" class="muted hint">
         <ng-container i18n="@@security.windowHint"
-          >How old your last login may be for an operation that needs a fresh MFA. Allowed now:
-          {{ b.adminMfaMaxAge.min }} to {{ b.adminMfaMaxAge.max }} seconds.</ng-container
+          >How old your last login may be for an operation that needs a fresh MFA, where the gateway
+          does the check. Some portal operations (lifting an emergency switch, server writes) still
+          use the portal's own limit of 5 minutes. Allowed now:
+          {{ seconds(b.adminMfaMaxAge.min) }} to {{ seconds(b.adminMfaMaxAge.max) }}.</ng-container
         >
       </p>
       @if (windowLocked()) {
         <p class="locked" i18n="@@security.windowLocked">
-          Fixed by the operator limit: the window is {{ b.adminMfaMaxAge.max }} seconds.
+          Fixed by the operator limit: the fresh MFA window is {{ seconds(b.adminMfaMaxAge.max) }}.
         </p>
       }
       @if (windowError(); as message) {
@@ -76,7 +78,7 @@
         }
       </select>
       <p id="sec-floor-hint" class="muted hint" i18n="@@security.floorHint">
-        Nobody asks for less than this, whatever they choose themselves.
+        Nobody has a lower level than this, whatever they choose themselves.
       </p>
       @if (floorDisabled(levels[0]) || floorLocked()) {
         <p class="locked" i18n="@@security.floorLocked">
@@ -157,9 +159,8 @@
         <span i18n="@@security.mfaAll">Require MFA for every approval</span>
       </label>
       <p id="sec-mfa-all-hint" class="muted hint" i18n="@@security.mfaAllHint">
-        Today an approval asks for MFA only when it lowers a risk or classifies a tool of a foreign
-        server. Turned on, every approval of a tool, resource or prompt asks for it, and automatic
-        acceptance of description changes does nothing.
+        Turned on, every approval of a tool asks for a fresh MFA, and automatic acceptance of
+        description changes does nothing.
       </p>
     </div>
 
@@ -183,7 +184,7 @@
       <p id="sec-auto-warning" class="warning" i18n="@@security.autoWarning">
         The model reads these descriptions. An approved server could change a description to steer
         the model, and nobody would read it first. Risk, input schema and annotations still need
-        your approval.
+        your approval, and the checks for hidden characters in the text still apply.
       </p>
       @if (!b.autoAcceptDescriptionChangesAllowed) {
         <p class="locked" i18n="@@security.autoLocked">

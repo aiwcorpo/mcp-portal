@@ -68,6 +68,10 @@ class ConfirmationLevelController {
     @PutMapping("/api/v1/me/confirmation-level")
     ResponseEntity<Object> put(Authentication authentication, HttpServletRequest request, HttpServletResponse response) {
         PortalUser.from(authentication);
+        // Lowering the own level widens access, so it must come from the portal page itself, like an approval.
+        if (!"same-origin".equals(request.getHeader("Sec-Fetch-Site"))) {
+            throw new ApiException(HttpStatus.FORBIDDEN, ApiError.of(ApiError.CSRF_INVALID));
+        }
         JsonNode body = level(request);
         if (body == null) {
             throw ApiException.badRequest();

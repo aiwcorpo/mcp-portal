@@ -558,7 +558,7 @@
       </notes>
       <segment>
         <source>The confirmation window is outside the range the gateway accepts now.</source>
-        <target>Okno potwierdzenia jest poza zakresem, który gateway przyjmuje teraz.</target>
+        <target>Okno świeżego MFA jest poza zakresem, który gateway przyjmuje teraz.</target>
       </segment>
     </unit>
     <unit id="error.confirmation_floor_below_minimum">
@@ -5034,7 +5034,7 @@
       </notes>
       <segment>
         <source>How old your last login may be for an operation that needs a fresh MFA. Allowed now: <ph id="0" equiv="INTERPOLATION" disp="{{ b.adminMfaMaxAge.min }}"/> to <ph id="1" equiv="INTERPOLATION_1" disp="{{ b.adminMfaMaxAge.max }}"/> seconds.</source>
-        <target>Jak stare może być ostatnie logowanie przy operacji, która wymaga świeżego MFA. Teraz dozwolone: od <ph id="0" equiv="INTERPOLATION" disp="{{ b.adminMfaMaxAge.min }}"/> do <ph id="1" equiv="INTERPOLATION_1" disp="{{ b.adminMfaMaxAge.max }}"/> sekund.</target>
+        <target>Jak stare może być ostatnie logowanie przy operacji, która wymaga świeżego MFA, tam gdzie sprawdza to gateway. Niektóre operacje w portalu (zdjęcie wyłącznika awaryjnego, zapisy serwerów) nadal używają własnego limitu portalu, 5 minut. Teraz dozwolone: od <ph id="0" equiv="INTERPOLATION" disp="{{ seconds(b.adminMfaMaxAge.min) }}"/> do <ph id="1" equiv="INTERPOLATION_1" disp="{{ seconds(b.adminMfaMaxAge.max) }}"/>.</target>
       </segment>
     </unit>
     <unit id="security.windowLocked">
@@ -5043,7 +5043,7 @@
       </notes>
       <segment>
         <source> Fixed by the operator limit: the window is <ph id="0" equiv="INTERPOLATION" disp="{{ b.adminMfaMaxAge.max }}"/> seconds. </source>
-        <target> Ustalone limitem operatora: okno to <ph id="0" equiv="INTERPOLATION" disp="{{ b.adminMfaMaxAge.max }}"/> sekund. </target>
+        <target> Ustalone limitem operatora: okno świeżego MFA to <ph id="0" equiv="INTERPOLATION" disp="{{ seconds(b.adminMfaMaxAge.max) }}"/>. </target>
       </segment>
     </unit>
     <unit id="security.floor">
@@ -5061,7 +5061,7 @@
       </notes>
       <segment>
         <source> Nobody asks for less than this, whatever they choose themselves. </source>
-        <target> Nikt nie dostaje mniej niż to, cokolwiek sam wybierze. </target>
+        <target> Nikt nie ma niższego poziomu, niezależnie od własnego wyboru. </target>
       </segment>
     </unit>
     <unit id="security.floorLocked">
@@ -5133,7 +5133,7 @@
       </notes>
       <segment>
         <source> Today an approval asks for MFA only when it lowers a risk or classifies a tool of a foreign server. Turned on, every approval of a tool, resource or prompt asks for it, and automatic acceptance of description changes does nothing. </source>
-        <target> Dziś zatwierdzenie prosi o MFA tylko wtedy, gdy obniża ryzyko albo klasyfikuje narzędzie serwera obcego. Po włączeniu prosi o nie każde zatwierdzenie narzędzia, zasobu lub promptu, a automatyczne przyjmowanie zmian opisu nic nie robi. </target>
+        <target> Po włączeniu każde zatwierdzenie narzędzia prosi o świeże MFA, a automatyczne przyjmowanie zmian opisu nic nie robi. </target>
       </segment>
     </unit>
     <unit id="security.auto">
@@ -5160,7 +5160,7 @@
       </notes>
       <segment>
         <source> The model reads these descriptions. An approved server could change a description to steer the model, and nobody would read it first. Risk, input schema and annotations still need your approval. </source>
-        <target> Opisy czyta model. Zatwierdzony serwer mógłby zmienić opis tak, żeby sterował modelem, i nikt by go wcześniej nie przeczytał. Ryzyko, schemat wejścia i adnotacje nadal wymagają Twojego zatwierdzenia. </target>
+        <target> Opisy czyta model. Zatwierdzony serwer mógłby zmienić opis tak, żeby sterował modelem, i nikt by go wcześniej nie przeczytał. Ryzyko, schemat wejścia i adnotacje nadal wymagają Twojego zatwierdzenia, a kontrola ukrytych znaków w tekście nadal działa. </target>
       </segment>
     </unit>
     <unit id="security.autoLocked">
@@ -5241,7 +5241,7 @@
       </notes>
       <segment>
         <source>The window is outside the range the gateway accepts now.</source>
-        <target>Okno jest poza zakresem, który gateway przyjmuje teraz.</target>
+        <target>Okno świeżego MFA jest poza zakresem, który gateway przyjmuje teraz.</target>
       </segment>
     </unit>
     <unit id="security.rejFloorMinimum">

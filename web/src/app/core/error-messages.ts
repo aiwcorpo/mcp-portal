@@ -70,7 +70,7 @@ const MESSAGES: Record<PortalErrorCode, () => string> = {
   precondition_required: () =>
     $localize`:@@error.precondition_required:The data has to be loaded before it can be changed. Reload the page.`,
   admin_mfa_max_age_out_of_range: () =>
-    $localize`:@@error.admin_mfa_max_age_out_of_range:The confirmation window is outside the range the gateway accepts now.`,
+    $localize`:@@error.admin_mfa_max_age_out_of_range:The fresh MFA window is outside the range the gateway accepts now.`,
   confirmation_floor_below_minimum: () =>
     $localize`:@@error.confirmation_floor_below_minimum:The lowest level is below the minimum the gateway accepts now.`,
   confirmation_default_below_floor: () =>

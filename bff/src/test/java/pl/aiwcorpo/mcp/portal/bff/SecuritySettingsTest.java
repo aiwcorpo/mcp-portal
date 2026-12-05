@@ -300,8 +300,8 @@ class SecuritySettingsTest extends PortalHarness {
     }
 
     @Test
-    void removingAMarkNeedsAFreshMfaBeforeAnythingIsSent() {
-        stub("DELETE", GATEWAY_MARK, 204, "");
+    void removingAMarkLeavesTheFreshMfaToTheGatewayAndMapsItsStepUp() {
+        stub("DELETE", GATEWAY_MARK, 401, "{\"error\":\"step_up_required\"}");
 
         HttpResponse<String> stale = adminWithStaleLogin().request("DELETE", MARK_PATH, null, true,
                 Map.of("Sec-Fetch-Site", "same-origin", "Referer", "https://mcp-gateway.internal/admin/servers"));
@@ -310,15 +310,46 @@ class SecuritySettingsTest extends PortalHarness {
         assertThat(stale.statusCode()).isEqualTo(401);
         assertThat(JSON.readTree(stale.body()).get("stepUpUrl").asString())
                 .isEqualTo("/api/v1/auth/login?stepUp=true&returnPath=/admin/servers");
-        assertThat(sent(GATEWAY_MARK)).isEmpty();
+        assertThat(sent(GATEWAY_MARK)).as("the window of the administrator governs, so the gateway was asked").hasSize(1);
 
-        HttpResponse<String> removed = admin().request("DELETE", MARK_PATH, null, true, SAME_ORIGIN);
+        stub("DELETE", GATEWAY_MARK, 204, "");
+        HttpResponse<String> removed = adminWithStaleLogin().request("DELETE", MARK_PATH, null, true, SAME_ORIGIN);
         C12.assertResponse("DELETE", MARK, removed);
         assertThat(removed.statusCode()).isEqualTo(204);
-        assertThat(sent(GATEWAY_MARK)).hasSize(1);
+
+        stub("DELETE", GATEWAY_MARK, 401, "{\"error\":\"unauthenticated\"}");
+        assertThat(admin().request("DELETE", MARK_PATH, null, true, SAME_ORIGIN).statusCode())
+                .as("a 401 that is no step-up is the portal's problem").isEqualTo(503);
 
         HttpResponse<String> foreign = admin().request("DELETE", MARK_PATH, null, true, Map.of());
         assertThat(foreign.statusCode()).as("lifting a mark must come from the page").isEqualTo(403);
+    }
+
+    @Test
+    void aGateway401ThatIsNoStepUpIsAnUpstreamFailureOnTheSettingsAndTheLevelWrites() {
+        stub("PUT", GATEWAY_SETTINGS, 401, "{\"error\":\"unauthenticated\"}");
+        assertThat(putSettings(admin(), settingsBody(), sameOriginWithMatch()).statusCode()).isEqualTo(503);
+
+        stub("PUT", GATEWAY_LEVEL, 401, "{\"error\":\"unauthenticated\"}");
+        TestBrowser alice = login(ALICE, Instant.now());
+        alice.get("/api/v1/me");
+        assertThat(alice.request("PUT", LEVEL, "{\"level\":\"writes\"}", true, SAME_ORIGIN).statusCode())
+                .isEqualTo(503);
+    }
+
+    @Test
+    void theOwnLevelIsOnlyWrittenFromThePortalPageAndWithTheCsrfToken() {
+        stub("PUT", GATEWAY_LEVEL, 200, C12.responseExample("PUT", LEVEL, 200, "raised").toString());
+        TestBrowser alice = login(ALICE, Instant.now());
+        alice.get("/api/v1/me");
+
+        HttpResponse<String> elsewhere = alice.request("PUT", LEVEL, "{\"level\":\"writes\"}", true, Map.of());
+        HttpResponse<String> noToken = alice.request("PUT", LEVEL, "{\"level\":\"writes\"}", false, SAME_ORIGIN);
+
+        assertThat(elsewhere.statusCode()).isEqualTo(403);
+        assertThat(JSON.readTree(elsewhere.body()).get("error").asString()).isEqualTo("csrf_invalid");
+        assertThat(noToken.statusCode()).isEqualTo(403);
+        assertThat(sent(GATEWAY_LEVEL)).isEmpty();
     }
 
     @Test
@@ -357,30 +388,30 @@ class SecuritySettingsTest extends PortalHarness {
         TestBrowser alice = login(ALICE, Instant.now());
         alice.get("/api/v1/me");
 
-        HttpResponse<String> response = alice.request("PUT", LEVEL, "{\"level\":\"writes\"}", true, Map.of());
+        HttpResponse<String> response = alice.request("PUT", LEVEL, "{\"level\":\"writes\"}", true, SAME_ORIGIN);
         C12.assertResponse("PUT", LEVEL, response);
         assertThat(response.statusCode()).isEqualTo(200);
         assertThat(JSON.readTree(sent(GATEWAY_LEVEL).getLast().getBodyAsString()).get("level").asString()).isEqualTo("writes");
 
-        assertThat(alice.request("PUT", LEVEL, "{\"level\":null}", true, Map.of()).statusCode()).isEqualTo(200);
+        assertThat(alice.request("PUT", LEVEL, "{\"level\":null}", true, SAME_ORIGIN).statusCode()).isEqualTo(200);
         for (String body : List.of("{\"level\":\"all\"}", "{\"level\":\"writes\",\"x\":1}", "{}", "[]", "")) {
-            assertThat(alice.request("PUT", LEVEL, body, true, Map.of()).statusCode()).as(body).isEqualTo(400);
+            assertThat(alice.request("PUT", LEVEL, body, true, SAME_ORIGIN).statusCode()).as(body).isEqualTo(400);
         }
 
         stub("PUT", GATEWAY_LEVEL, 409, "{\"error\":\"confirmation_level_fixed\"}");
-        HttpResponse<String> fixed = alice.request("PUT", LEVEL, "{\"level\":\"writes\"}", true, Map.of());
+        HttpResponse<String> fixed = alice.request("PUT", LEVEL, "{\"level\":\"writes\"}", true, SAME_ORIGIN);
         C12.assertResponse("PUT", LEVEL, fixed);
         assertThat(fixed.statusCode()).isEqualTo(409);
         assertThat(JSON.readTree(fixed.body()).get("error").asString()).isEqualTo("confirmation_level_fixed");
 
         stub("PUT", GATEWAY_LEVEL, 422, "{\"error\":\"confirmation_level_below_floor\"}");
-        HttpResponse<String> below = alice.request("PUT", LEVEL, "{\"level\":\"none\"}", true, Map.of());
+        HttpResponse<String> below = alice.request("PUT", LEVEL, "{\"level\":\"none\"}", true, SAME_ORIGIN);
         C12.assertResponse("PUT", LEVEL, below);
         assertThat(below.statusCode()).isEqualTo(422);
 
         stub("PUT", GATEWAY_LEVEL, 401, "{\"error\":\"step_up_required\"}");
         HttpResponse<String> stepUp = alice.request("PUT", LEVEL, "{\"level\":\"none\"}", true,
-                Map.of("Referer", "https://mcp-gateway.internal/settings"));
+                Map.of("Sec-Fetch-Site", "same-origin", "Referer", "https://mcp-gateway.internal/settings"));
         C12.assertResponse("PUT", LEVEL, stepUp);
         assertThat(stepUp.statusCode()).isEqualTo(401);
         assertThat(JSON.readTree(stepUp.body()).get("stepUpUrl").asString())

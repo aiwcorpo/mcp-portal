@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { HttpResponse, http } from 'msw';
 import { SessionService } from '../../core/session.service';
 import { useMockApi } from '../../../testing/mock-api';
 import { Recorded, recordWrites } from '../../../testing/forms';
@@ -105,5 +106,57 @@ describe('AdminPage: tools that always need a code', () => {
     await until(() => expect(text()).toContain('The tool no longer always asks for a code.'));
     expect(writes.map((write) => `${write.method} ${write.url}`)).toEqual([`DELETE ${MARKS}`]);
     await until(() => expect(toggle('confluence__update_page').checked).toBe(false));
+  });
+
+  it('puts the box back when setting the mark fails', async () => {
+    server.use(
+      http.put(MARKS, () => HttpResponse.json({ error: 'upstream_unavailable' }, { status: 503 })),
+    );
+    await open();
+    await showTools();
+
+    toggle('confluence__update_page').click();
+
+    await until(() => expect(text()).toContain('The service is temporarily unavailable.'));
+    await until(() => expect(toggle('confluence__update_page').checked).toBe(false));
+  });
+
+  it('puts the box back when removing the mark fails', async () => {
+    store.update({
+      mfaFresh: true,
+      security: { ...store.state.security, marks: ['mcp-confluence/update_page'] },
+    });
+    server.use(
+      http.delete(MARKS, () =>
+        HttpResponse.json({ error: 'upstream_unavailable' }, { status: 503 }),
+      ),
+    );
+    await open();
+    await showTools();
+
+    toggle('confluence__update_page').click();
+
+    await until(() => expect(text()).toContain('The service is temporarily unavailable.'));
+    await until(() => expect(toggle('confluence__update_page').checked).toBe(true));
+  });
+
+  it('drops a removal kept for a login that was abandoned when the page opens normally', async () => {
+    store.update({
+      security: { ...store.state.security, marks: ['mcp-confluence/old_tool'] },
+    });
+    const { navigation, harness } = await open();
+    button(/^Remove \(confluence__old_tool\)/).click();
+    await until(() => expect(navigation.assign).toHaveBeenCalledTimes(1));
+
+    await harness.navigateByUrl('/catalog');
+    await harness.navigateByUrl('/admin');
+    await until(() => expect(text()).toContain('Tools that always need a code'));
+    store.update({ mfaFresh: true });
+    await harness.navigateByUrl('/catalog');
+    await harness.navigateByUrl('/admin?mfa=ok');
+
+    await until(() => expect(text()).toContain('Identity confirmed.'));
+    expect(store.state.security.marks).toEqual(['mcp-confluence/old_tool']);
+    expect(writes.filter((write) => write.method === 'DELETE')).toHaveLength(1);
   });
 });

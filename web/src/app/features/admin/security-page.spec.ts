@@ -34,7 +34,7 @@ describe('SecurityPage', () => {
     await open();
 
     expect((field('sec-window') as HTMLInputElement).value).toBe('300');
-    expect(text()).toContain('Allowed now: 300 to 900 seconds.');
+    expect(text()).toContain('Allowed now: 300 s (5 min) to 900 s (15 min).');
     expect((field('sec-floor') as HTMLSelectElement).value).toBe('destructive');
     expect(tick('choice').checked).toBe(true);
     expect(tick('mfaAll').checked).toBe(false);
@@ -45,7 +45,7 @@ describe('SecurityPage', () => {
     narrowBounds({ adminMfaMaxAge: { min: 300, max: 600 } });
     await open();
 
-    expect(text()).toContain('Allowed now: 300 to 600 seconds.');
+    expect(text()).toContain('Allowed now: 300 s (5 min) to 600 s (10 min).');
     fill('sec-window', '700');
     await until(() => expect(text()).toContain('Enter a whole number of seconds from 300 to 600.'));
     expect(button('Save').getAttribute('aria-disabled')).toBe('true');
@@ -56,7 +56,7 @@ describe('SecurityPage', () => {
     await open();
 
     expect((field('sec-window') as HTMLInputElement).disabled).toBe(true);
-    expect(text()).toContain('Fixed by the operator limit: the window is 300 seconds.');
+    expect(text()).toContain('Fixed by the operator limit: the fresh MFA window is 300 s (5 min).');
   });
 
   it('closes the levels below the minimum and the controls the operator closed', async () => {
@@ -207,7 +207,36 @@ describe('SecurityPage', () => {
 
     await until(() => expect(text()).toContain('The gateway accepts 300 to 600 seconds now.'));
     expect((field('sec-window') as HTMLInputElement).value).toBe('800');
-    expect(text()).toContain('Allowed now: 300 to 600 seconds.');
+    expect(text()).toContain('Allowed now: 300 s (5 min) to 600 s (10 min).');
+  });
+
+  it('keeps the ETag it read after a 422, so a change made meanwhile is refused with 412', async () => {
+    await open();
+    fill('sec-window', '800');
+    await until(() => expect(button('Save').getAttribute('aria-disabled')).not.toBe('true'));
+    narrowBounds({ adminMfaMaxAge: { min: 300, max: 600 } });
+    store.update({ mfaFresh: true });
+    button('Save').click();
+    await until(() => expect(text()).toContain('The gateway accepts 300 to 600 seconds now.'));
+
+    store.update({
+      security: {
+        ...store.state.security,
+        settings: { ...store.state.security.settings, requireMfaForAllApprovals: true },
+        revision: 2,
+      },
+    });
+    fill('sec-window', '500');
+    await until(() => expect(button('Save').getAttribute('aria-disabled')).not.toBe('true'));
+    button('Save').click();
+
+    await until(() => expect(text()).toContain('Someone changed this in the meantime'));
+    await until(() => expect(tick('mfaAll').checked).toBe(true));
+    expect(writes.map((write) => write.headers)).toEqual([
+      { 'if-match': '"settings-1"' },
+      { 'if-match': '"settings-1"' },
+    ]);
+    expect(store.state.security.settings.adminMfaMaxAge).toBe(300);
   });
 
   it('names the minimum when the floor is below it (422)', async () => {

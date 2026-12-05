@@ -413,6 +413,7 @@ export class AdminPage implements OnInit {
     } else {
       // A batch kept for an IdP round trip that was abandoned must not come back with a later ?mfa=ok.
       this.resumeStore.discard('approve-batch');
+      this.resumeStore.discard('admin-draft');
     }
   }
 
@@ -471,12 +472,28 @@ export class AdminPage implements OnInit {
   }
 
   /** Setting the mark tightens and needs no second factor; removing it needs one. */
-  protected async toggleMark(server: RegistryServer, tool: ToolRow): Promise<void> {
+  protected async toggleMark(
+    server: RegistryServer,
+    tool: ToolRow,
+    input: HTMLInputElement,
+  ): Promise<void> {
     if (tool.marked) {
       await this.removeMark(server.serverId, tool.tool.name, false);
     } else {
       await this.setMark(server.serverId, tool.tool.name, tool.name);
     }
+    // The box shows what the gateway holds: after a refusal or a step-up it goes back, after a change the list says so.
+    input.checked = this.isMarked(server.serverId, tool.tool.name);
+  }
+
+  private isMarked(serverId: string, tool: string): boolean {
+    const state = this.registry();
+    return (
+      state.status === 'ready' &&
+      state.value
+        .find((server) => server.serverId === serverId)
+        ?.tools.find((candidate) => candidate.name === tool)?.alwaysConfirm === true
+    );
   }
 
   protected removeListedMark(mark: MarkRow): Promise<void> {

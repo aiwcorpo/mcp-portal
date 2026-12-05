@@ -219,6 +219,11 @@ export class SecurityPage implements OnInit {
     });
   }
 
+  /** "300 s (5 min)": the window is stored in seconds, people think in minutes. */
+  protected seconds(value: number): string {
+    return `${value} s (${Math.round(value / 6) / 10} min)`;
+  }
+
   protected setWindow(value: unknown): void {
     this.change({ adminMfaMaxAge: typeof value === 'number' ? value : Number.NaN });
   }
@@ -290,11 +295,22 @@ export class SecurityPage implements OnInit {
     this.notifications.failure(failure);
   }
 
+  /**
+   * Takes the bounds of the document as they are now and nothing else: the values and the ETag stay those the form was
+   * edited from, so a save after someone else's change is refused with 412 instead of silently undoing it.
+   */
   private async refreshBounds(): Promise<void> {
     try {
       const response = await firstValueFrom(this.adminApi.getAdminSecuritySettings('response'));
-      if (response.body) {
-        this.state.set({ status: 'ready', value: { view: response.body, etag: etagOf(response) } });
+      const current = this.state();
+      if (response.body && current.status === 'ready') {
+        this.state.set({
+          status: 'ready',
+          value: {
+            view: { ...current.value.view, bounds: response.body.bounds },
+            etag: current.value.etag,
+          },
+        });
       }
     } catch {
       // The error of the field is still shown; the next load shows the failure of the read.
@@ -324,7 +340,7 @@ export class SecurityPage implements OnInit {
         const { min, max } = failure;
         return min !== undefined && max !== undefined
           ? $localize`:@@security.rejWindowRange:The gateway accepts ${min}:min: to ${max}:max: seconds now.`
-          : $localize`:@@security.rejWindow:The window is outside the range the gateway accepts now.`;
+          : $localize`:@@security.rejWindow:The fresh MFA window is outside the range the gateway accepts now.`;
       }
       case 'confirmation_floor_below_minimum':
         return failure.minimum
