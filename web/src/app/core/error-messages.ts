@@ -59,6 +59,8 @@ const MESSAGES: Record<PortalErrorCode, () => string> = {
     $localize`:@@error.service_account_key_rejected:The credential broker did not accept the service account key. Nothing was saved.`,
   server_exists: () =>
     $localize`:@@error.server_exists:A server with this identifier already exists.`,
+  connection_discovery_empty: () =>
+    $localize`:@@error.connection_discovery_empty:The service did not return any site for your account. Check that your account has access to a site of this system and connect again.`,
   connection_changed: () =>
     $localize`:@@error.connection_changed:The certificate presented by the server changed since you opened the card. Check the new one and approve again.`,
   no_pending_connection: () =>

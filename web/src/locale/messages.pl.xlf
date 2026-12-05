@@ -507,6 +507,15 @@
         <target>Serwer o tym identyfikatorze już istnieje.</target>
       </segment>
     </unit>
+    <unit id="error.connection_discovery_empty">
+      <notes>
+        <note category="location">src/app/core/error-messages.ts:62</note>
+      </notes>
+      <segment>
+        <source>The service did not return any site for your account. Check that your account has access to a site of this system and connect again.</source>
+        <target>Usługa nie zwróciła żadnej witryny dla Twojego konta. Sprawdź, czy konto ma dostęp do witryny tego systemu, i połącz się ponownie.</target>
+      </segment>
+    </unit>
     <unit id="error.connection_changed">
       <notes>
         <note category="location">src/app/core/error-messages.ts:63</note>
