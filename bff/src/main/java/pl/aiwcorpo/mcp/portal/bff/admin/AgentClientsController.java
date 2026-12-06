@@ -27,8 +27,8 @@ import tools.jackson.databind.JsonNode;
  * recording a key rotation and resuming need a fresh MFA, which the portal asks for before the call and the gateway
  * checks again; suspending needs none, so an incident does not wait for a second factor. The owner of an agent sees it
  * and suspends it without the administrator group (the gateway narrows the list with {@code owner=me} and answers
- * {@code 404} for another person's agent); only an administrator resumes it. Changes that widen what an agent may do
- * (registering, changing, resuming) must come from the portal page itself. The text of a suspension reason goes to the
+ * {@code 404} for another person's agent); only an administrator resumes it. Every write except suspending
+ * must come from the portal page itself. The text of a suspension reason goes to the
  * gateway only: it is in no log and no audit event of the portal.
  */
 @RestController
@@ -99,25 +99,25 @@ class AgentClientsController {
         });
     }
 
-    /** Idempotent at the gateway ({@code 204} also for an agent that is not there); removal narrows access, so it may come from anywhere. */
+    /** Idempotent at the gateway ({@code 204} also for an agent that is not there). Like the other fresh-MFA writes it must come from the portal page itself. */
     @DeleteMapping("/api/v1/admin/agent-clients/{clientId}")
     ResponseEntity<Object> delete(@PathVariable String clientId, Authentication authentication, HttpServletRequest request,
                                   HttpServletResponse response) {
         return operations.write(null, authentication, request, response, () -> {
             requireClientId(clientId);
             return new Op(Upstream.GATEWAY, HttpMethod.DELETE, ONE, new Object[] {clientId}, null, AdminPreconditions.NONE,
-                    true, false, null, null, null);
+                    true, true, null, null, null);
         });
     }
 
-    /** Only a record kept by the administrator (the gateway does not see the key), so it needs the fresh MFA and nothing more. */
+    /** Only a record kept by the administrator (the gateway does not see the key); a fresh-MFA write, so the portal page itself. */
     @PostMapping("/api/v1/admin/agent-clients/{clientId}/key-rotated")
     ResponseEntity<Object> keyRotated(@PathVariable String clientId, Authentication authentication,
                                       HttpServletRequest request, HttpServletResponse response) {
         return operations.write(null, authentication, request, response, () -> {
             requireClientId(clientId);
             return new Op(Upstream.GATEWAY, HttpMethod.POST, "/admin/v1/agent-clients/{clientId}/key-rotated",
-                    new Object[] {clientId}, null, AdminPreconditions.NONE, true, false, null, null, null);
+                    new Object[] {clientId}, null, AdminPreconditions.NONE, true, true, null, null, null);
         });
     }
 

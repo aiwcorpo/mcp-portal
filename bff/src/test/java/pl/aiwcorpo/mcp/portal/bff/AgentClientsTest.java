@@ -329,14 +329,21 @@ class AgentClientsTest extends PortalHarness {
     }
 
     @Test
-    void resumingAnAgentNeedsThePortalPageItself() {
+    void everyFreshMfaWriteNeedsThePortalPageItself() {
         stub("DELETE", GATEWAY_SWITCH, 204, "");
+        stub("DELETE", GATEWAY_ONE, 204, "");
+        stub("POST", GATEWAY_KEY, 204, "");
+        TestBrowser admin = admin();
 
-        HttpResponse<String> response = admin().request("DELETE", path(SWITCH), null, true, Map.of());
-
-        assertThat(response.statusCode()).isEqualTo(403);
-        assertThat(errorOf(response)).isEqualTo("csrf_invalid");
+        for (String[] call : List.of(new String[] {"DELETE", SWITCH}, new String[] {"DELETE", ONE},
+                new String[] {"POST", KEY})) {
+            HttpResponse<String> response = admin.request(call[0], path(call[1]), null, true, Map.of());
+            assertThat(response.statusCode()).as(call[0] + " " + call[1]).isEqualTo(403);
+            assertThat(errorOf(response)).isEqualTo("csrf_invalid");
+        }
         assertThat(sent(GATEWAY_SWITCH)).isEmpty();
+        assertThat(sent(GATEWAY_ONE)).isEmpty();
+        assertThat(sent(GATEWAY_KEY)).isEmpty();
     }
 
     @Test
