@@ -358,6 +358,83 @@ class AgentClientsTest extends PortalHarness {
     }
 
     @Test
+    void everyWriteWithoutTheCsrfTokenIs403AndNothingIsSentUpstream() {
+        TestBrowser admin = admin();
+        TestBrowser alice = owner();
+        String one = path(ONE);
+
+        List<HttpResponse<String>> responses = List.of(
+                admin.request("POST", LIST, createBody(), false, SAME_ORIGIN),
+                admin.request("PATCH", one, patchBody(), false, SAME_ORIGIN_MATCH),
+                admin.request("DELETE", one, null, false, SAME_ORIGIN),
+                admin.request("POST", path(KEY), null, false, SAME_ORIGIN),
+                admin.request("PUT", path(SWITCH), switchBody(), false, SAME_ORIGIN),
+                admin.request("DELETE", path(SWITCH), null, false, SAME_ORIGIN),
+                alice.request("PUT", path(MINE_SWITCH), switchBody(), false, SAME_ORIGIN));
+
+        for (HttpResponse<String> response : responses) {
+            assertThat(response.statusCode()).isEqualTo(403);
+        }
+        assertThat(GATEWAY.getAllServeEvents()).isEmpty();
+    }
+
+    @Test
+    void aChangeWithoutThePortalPageIsRefusedBeforeAnyCall() {
+        stub("PATCH", GATEWAY_ONE, 200, agent().toString(), "ETag", OTHER_ETAG);
+
+        HttpResponse<String> response = admin().request("PATCH", path(ONE), patchBody(), true, Map.of("If-Match", ETAG));
+
+        assertThat(response.statusCode()).isEqualTo(403);
+        assertThat(errorOf(response)).isEqualTo("csrf_invalid");
+        assertThat(sent(GATEWAY_ONE)).isEmpty();
+    }
+
+    @Test
+    void anOversizedBodyOnTheOwnerRouteIsRefusedAndAnOversizedBodyOfANonAdminOnTheAdminRouteIs403() {
+        stub("PUT", GATEWAY_SWITCH, 204, "");
+        String huge = "{\"reason\":\"" + "x".repeat(70 * 1024) + "\"}";
+        TestBrowser alice = owner();
+
+        assertThat(alice.request("PUT", path(MINE_SWITCH), huge, true, Map.of()).statusCode()).isEqualTo(400);
+        HttpResponse<String> foreign = alice.request("PUT", path(SWITCH), huge, true, Map.of());
+        assertThat(foreign.statusCode()).isEqualTo(403);
+        assertThat(errorOf(foreign)).isEqualTo("access_denied");
+        assertThat(alice.request("POST", LIST, "{\"pad\":\"" + "x".repeat(70 * 1024) + "\"}", true, SAME_ORIGIN)
+                .statusCode()).isEqualTo(403);
+        assertThat(sent(GATEWAY_SWITCH)).isEmpty();
+        assertThat(sent(GATEWAY_LIST)).isEmpty();
+    }
+
+    @Test
+    void theOwnerRouteMapsAGateway403To404AndNeverPointsToAStepUp() {
+        TestBrowser alice = owner();
+
+        stub("PUT", GATEWAY_SWITCH, 403, "{\"error\":\"access_denied\",\"message\":\"secret detail\"}");
+        HttpResponse<String> denied = alice.request("PUT", path(MINE_SWITCH), switchBody(), true, Map.of());
+        C12.assertResponse("PUT", MINE_SWITCH, denied);
+        assertThat(denied.statusCode()).isEqualTo(404);
+        assertThat(errorOf(denied)).isEqualTo("not_found_or_denied");
+        assertThat(denied.body()).doesNotContain("secret detail");
+
+        stub("PUT", GATEWAY_SWITCH, 401, "{\"error\":\"step_up_required\"}");
+        HttpResponse<String> stepUp = alice.request("PUT", path(MINE_SWITCH), switchBody(), true, Map.of());
+        assertThat(stepUp.statusCode()).isEqualTo(503);
+        assertThat(stepUp.body()).doesNotContain("stepUpUrl");
+    }
+
+    @Test
+    void aRefusedAgentCarriesOnlyTheFieldsOfTheClosedAgentRejected() {
+        stub("POST", GATEWAY_LIST, 422, "{\"error\":\"agent_rejected\",\"reason\":\"max_risk_not_allowed\","
+                + "\"manifestReason\":\"x\",\"min\":1,\"max\":2,\"minimum\":\"none\"}");
+
+        HttpResponse<String> response = admin().request("POST", LIST, createBody(), true, SAME_ORIGIN);
+
+        assertThat(response.statusCode()).isEqualTo(422);
+        C12.assertResponse("POST", LIST, response);
+        assertThat(JSON.readTree(response.body()).propertyNames()).doesNotContain("manifestReason", "min", "max", "minimum");
+    }
+
+    @Test
     void theUpstreamFindingTheTokenNotFreshSendsTheBrowserToTheStepUp() {
         TestBrowser admin = admin();
         stub("DELETE", GATEWAY_ONE, 401, "{\"error\":\"step_up_required\"}");
@@ -483,7 +560,7 @@ class AgentClientsTest extends PortalHarness {
         suspended.put("status", "suspended");
         suspended.put("suspendedBy", "3c1d6b7e-5a43-4f49-9d4f-0a7b1a1f2c11");
         suspended.put("suspendedAt", "2026-11-21T14:30:00Z");
-        suspended.put("suspendReason", "Unexpected‮volume");
+        suspended.put("suspendReason", "Unexpected\u202Evolume");
         suspended.put("keyRotatedAt", "2026-11-22T08:00:00Z");
         stub("GET", GATEWAY_ONE, 200, suspended.toString(), "ETag", ETAG);
 
@@ -493,7 +570,7 @@ class AgentClientsTest extends PortalHarness {
         JsonNode shown = JSON.readTree(response.body());
         assertThat(shown.get("status").asString()).isEqualTo("suspended");
         assertThat(shown.get("keyRotatedAt").asString()).isEqualTo("2026-11-22T08:00:00Z");
-        assertThat(shown.get("suspendReason").asString()).doesNotContain("‮");
+        assertThat(shown.get("suspendReason").asString()).isEqualTo("Unexpected<U+202E>volume");
     }
 
     @Test

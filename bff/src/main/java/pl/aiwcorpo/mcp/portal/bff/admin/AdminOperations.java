@@ -63,21 +63,30 @@ class AdminOperations {
      * @param conflict    the {@code error} of its 409 that C12 passes on (several separated by commas), or null when the
      *                    operation has none
      * @param stepUp      the operation needs a fresh MFA of the administrator
-     * @param sameOrigin  the call must come from the portal page itself (it widens access for everyone)
+     * @param sameOrigin  the call must come from the portal page itself (it widens access for everyone, or it is a fresh-MFA write of the agent registry)
      * @param view        the check of the answer (null: no body expected)
      * @param audit       what an audit event of a refused attempt says about an emergency override (null for other calls)
      * @param suppressUpstreamMessage never forward the free text of an upstream refusal, only its error and reason (the
      *                    operations that carry a secret: no check on the text can know every form of the secret)
+     * @param ownerView   the call is open to the owner of the thing without the administrator group, and C12 lists no 403
+     *                    or step-up for it: a gateway 403 is the same {@code 404} as a stranger's agent, a step-up is not expected
      */
     record Op(Upstream upstream, HttpMethod method, String uri, Object[] variables, JsonNode body,
               AdminPreconditions preconditions, boolean stepUp, boolean sameOrigin, UnaryOperator<JsonNode> view,
-              String rejection, String conflict, AuditRef audit, boolean suppressUpstreamMessage) {
+              String rejection, String conflict, AuditRef audit, boolean suppressUpstreamMessage, boolean ownerView) {
 
         Op(Upstream upstream, HttpMethod method, String uri, Object[] variables, JsonNode body,
            AdminPreconditions preconditions, boolean stepUp, boolean sameOrigin, UnaryOperator<JsonNode> view,
            String rejection, String conflict, AuditRef audit) {
             this(upstream, method, uri, variables, body, preconditions, stepUp, sameOrigin, view, rejection, conflict, audit,
-                    false);
+                    false, false);
+        }
+
+        Op(Upstream upstream, HttpMethod method, String uri, Object[] variables, JsonNode body,
+           AdminPreconditions preconditions, boolean stepUp, boolean sameOrigin, UnaryOperator<JsonNode> view,
+           String rejection, String conflict, AuditRef audit, boolean suppressUpstreamMessage) {
+            this(upstream, method, uri, variables, body, preconditions, stepUp, sameOrigin, view, rejection, conflict, audit,
+                    suppressUpstreamMessage, false);
         }
 
         Op(Upstream upstream, HttpMethod method, String uri, Object[] variables, JsonNode body,
@@ -256,12 +265,12 @@ class AdminOperations {
             case 400:
                 return ApiException.badRequest();
             case 401:
-                if ("step_up_required".equals(e.error())) {
+                if (!op.ownerView() && "step_up_required".equals(e.error())) {
                     return stepUp.required(ReturnPaths.pageOf(request, publicUrls, returnPath));
                 }
                 return e;
             case 403:
-                return AdminTargets.forbidden();
+                return op.ownerView() ? AdminTargets.notFound() : AdminTargets.forbidden();
             case 404:
                 return AdminTargets.notFound();
             case 409:
@@ -291,8 +300,12 @@ class AdminOperations {
     }
 
     private static Rejected rejected(UpstreamException e, boolean suppressMessage) {
+        boolean closed = "agent_rejected".equals(e.error());
         String message = e.upstreamMessage() == null || suppressMessage ? null
                 : TextHygiene.cutAtNotation(TextHygiene.neutralize(e.upstreamMessage()), 500);
+        if (closed) {
+            return new Rejected(e.error(), e.reason(), null, null, message, null, null, null);
+        }
         return new Rejected(e.error(), e.reason(), e.manifestReason(), e.connectorReason(), message, e.min(), e.max(),
                 e.minimum());
     }

@@ -46,12 +46,12 @@ public final class ContractValues {
     /** {@code SystemWhoami.usernameField}: a top-level field name or an RFC 6901 pointer of at most eight steps. */
     public static final Pattern WHOAMI_USERNAME_FIELD = Pattern
             .compile("^(?:[A-Za-z_][A-Za-z0-9_-]{0,63}|(?:/[A-Za-z0-9_~-]{1,64}){1,8})$");
-    /** {@code DefinitionHash} and {@code policiesHash}. */
     /** {@code AgentClientId}: the client_id of an agent in the IdP, always with the {@code agent-} prefix. */
     public static final Pattern AGENT_CLIENT_ID = Pattern.compile("^agent-[a-z][a-z0-9]*(-[a-z0-9]+)*$");
     public static final int AGENT_CLIENT_ID_MAX = 64;
     /** {@code serviceAccountSub}: any sub except an internal {@code system:} one. */
     public static final Pattern SERVICE_ACCOUNT_SUB = Pattern.compile("^(?!system:).+$");
+    /** {@code DefinitionHash} and {@code policiesHash}. */
     public static final Pattern HASH = Pattern.compile("^sha256:[0-9a-f]{64}$");
 
     private ContractValues() {

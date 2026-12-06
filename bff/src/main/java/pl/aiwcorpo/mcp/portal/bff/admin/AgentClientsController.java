@@ -28,8 +28,8 @@ import tools.jackson.databind.JsonNode;
  * checks again; suspending needs none, so an incident does not wait for a second factor. The owner of an agent sees it
  * and suspends it without the administrator group (the gateway narrows the list with {@code owner=me} and answers
  * {@code 404} for another person's agent); only an administrator resumes it. Every write except suspending
- * must come from the portal page itself. The text of a suspension reason goes to the
- * gateway only: it is in no log and no audit event of the portal.
+ * must come from the portal page itself. The text of a suspension reason goes to the gateway only: it is in no log and
+ * no audit event of the portal, and it is shown back only as {@code suspendReason} of the agent ({@code AgentClient} of C12).
  */
 @RestController
 class AgentClientsController {
@@ -54,7 +54,11 @@ class AgentClientsController {
     @PutMapping("/api/v1/agent-clients/{clientId}/kill-switch")
     ResponseEntity<Object> suspendMine(@PathVariable String clientId, Authentication authentication,
                                        HttpServletRequest request, HttpServletResponse response) {
-        return operations.writeAsUser(authentication, request, response, () -> suspendOp(clientId, request));
+        return operations.writeAsUser(authentication, request, response, () -> {
+            Op op = suspendOp(clientId, request);
+            return new Op(op.upstream(), op.method(), op.uri(), op.variables(), op.body(), op.preconditions(), false, false,
+                    null, null, null, null, true, true);
+        });
     }
 
     @GetMapping("/api/v1/admin/agent-clients")

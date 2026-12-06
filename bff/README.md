@@ -311,7 +311,7 @@ operation lists, `412`, `422` with `reason` and a neutralized `message`, `428`; 
 | `GET .../registry/servers/{serverId}/policies` (approved), `GET .../policies/pending`, `POST .../policies/approve` | C5 | approve (also needs `Sec-Fetch-Site: same-origin`) |
 | `GET /api/v1/admin/systems`, `GET`, `PUT`, `DELETE .../systems/{system}` | C4 `/v1/admin/systems` | `PUT` and `DELETE` |
 | `GET`, `PUT`, `DELETE .../systems/{system}/service-account-key` | C4 `/v1/admin/systems/{system}/service-account-key` | `PUT` and `DELETE` |
-| `GET`, `POST /api/v1/admin/agent-clients`, `GET`, `PATCH`, `DELETE .../agent-clients/{clientId}`, `POST .../key-rotated`, `PUT`, `DELETE .../kill-switch` | C5 `/admin/v1/agent-clients` | `POST`, `PATCH`, `DELETE`, `key-rotated` and the `DELETE` of the switch; suspending (`PUT`) needs none. every write except suspending also needs `Sec-Fetch-Site: same-origin` |
+| `GET`, `POST /api/v1/admin/agent-clients`, `GET`, `PATCH`, `DELETE .../agent-clients/{clientId}`, `POST .../key-rotated`, `PUT`, `DELETE .../kill-switch` | C5 `/admin/v1/agent-clients` | `POST`, `PATCH`, `DELETE`, `key-rotated` and the `DELETE` of the switch; suspending (`PUT`) needs none. Every write except suspending also needs `Sec-Fetch-Site: same-origin` |
 | `GET /api/v1/agent-clients`, `PUT /api/v1/agent-clients/{clientId}/kill-switch` | C5 `/admin/v1/agent-clients?owner=me` and `.../kill-switch` | none; open to every signed-in user, no administrator group. The gateway lists only the agents whose `ownerSub` is the `sub` of the token and answers `404` for another person's agent |
 
 - Fresh MFA is `StepUpPolicy.requireFresh`, the mechanism and window of lifting a kill switch, with `returnPath` from the page that sent
