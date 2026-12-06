@@ -263,6 +263,61 @@ final class AdminInput {
         return fits ? in : null;
     }
 
+    private static final Set<String> RISKS = Set.of("READ_ONLY", "UPDATE", "DESTRUCTIVE");
+
+    /**
+     * {@code AgentClientCreateRequest}. {@code DESTRUCTIVE} and the groups an agent may not have pass here on purpose: the
+     * gateway refuses them with {@code 422 agent_rejected} and a reason the administrator is shown.
+     */
+    static JsonNode agentCreate(byte[] raw) {
+        ObjectNode in = object(raw);
+        if (in == null || !only(in, "clientId", "serviceAccountSub", "ownerSub", "maxRisk", "allowedGroups", "delegationAllowed")
+                || !ContractValues.isAgentClientId(string(in, "clientId"))
+                || !bounded(string(in, "serviceAccountSub"), 255)
+                || !ContractValues.SERVICE_ACCOUNT_SUB.matcher(string(in, "serviceAccountSub")).matches()
+                || !bounded(string(in, "ownerSub"), 255)) {
+            return null;
+        }
+        return agentSettings(in) ? in : null;
+    }
+
+    /** {@code AgentClientPatch}: at least one of the four settings. The id and the service account never change. */
+    static JsonNode agentPatch(byte[] raw) {
+        ObjectNode in = object(raw);
+        if (in == null || in.isEmpty() || !only(in, "maxRisk", "allowedGroups", "delegationAllowed", "ownerSub")
+                || in.has("ownerSub") && !bounded(string(in, "ownerSub"), 255)) {
+            return null;
+        }
+        return agentSettings(in) ? in : null;
+    }
+
+    private static boolean agentSettings(ObjectNode in) {
+        if (in.has("maxRisk") && !RISKS.contains(string(in, "maxRisk"))
+                || in.has("delegationAllowed") && !in.get("delegationAllowed").isBoolean()) {
+            return false;
+        }
+        if (!in.has("allowedGroups")) {
+            return true;
+        }
+        JsonNode groups = in.get("allowedGroups");
+        return groups.isArray() && groups.size() <= 100
+                && groups.valueStream().allMatch(g -> g.isString() && AdminViews.validGroup(g.asString()))
+                && groups.valueStream().map(JsonNode::asString).distinct().count() == groups.size();
+    }
+
+    /**
+     * {@code KillSwitchRequest}: the reason is typed by a person, so a hidden or control character is almost certainly a
+     * mistake and is refused here; the gateway keeps its own range check.
+     */
+    static JsonNode killSwitch(byte[] raw) {
+        ObjectNode in = object(raw);
+        if (in == null || in.size() != 1 || !in.has("reason")) {
+            return null;
+        }
+        String reason = string(in, "reason");
+        return !reason.isEmpty() && reason.length() <= 200 && TextHygiene.isClean(reason, false) ? in : null;
+    }
+
     private static boolean bounded(String value, int max) {
         return !value.isEmpty() && value.length() <= max;
     }

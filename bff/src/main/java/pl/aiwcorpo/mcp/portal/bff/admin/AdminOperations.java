@@ -123,7 +123,25 @@ class AdminOperations {
      */
     ResponseEntity<Object> read(Authentication authentication, HttpServletRequest request, HttpServletResponse response,
                                 Supplier<Op> prepare) {
-        AdminTargets.requireAdmin(authentication);
+        return read(true, authentication, request, response, prepare);
+    }
+
+    /**
+     * A read open to every signed-in user, for the views whose scope the gateway narrows to the caller (the agents the
+     * caller owns). The group is not checked here; the gateway decides on the token.
+     */
+    ResponseEntity<Object> readAsUser(Authentication authentication, HttpServletRequest request,
+                                      HttpServletResponse response, Supplier<Op> prepare) {
+        return read(false, authentication, request, response, prepare);
+    }
+
+    private ResponseEntity<Object> read(boolean adminOnly, Authentication authentication, HttpServletRequest request,
+                                        HttpServletResponse response, Supplier<Op> prepare) {
+        if (adminOnly) {
+            AdminTargets.requireAdmin(authentication);
+        } else {
+            PortalUser.from(authentication);
+        }
         Op op = prepare.get();
         try {
             return execute(op, authentication, request, response);
@@ -144,13 +162,28 @@ class AdminOperations {
     /** As above for the operations on an emergency override: {@code overrideId} is the id of the path when it is a valid one. */
     ResponseEntity<Object> write(String serverId, String overrideId, Authentication authentication,
                                  HttpServletRequest request, HttpServletResponse response, Supplier<Op> prepare) {
+        return write(true, serverId, overrideId, authentication, request, response, prepare);
+    }
+
+    /**
+     * A write open to every signed-in user, for the one the gateway also allows to the owner of the thing (suspending an
+     * agent). Everything else, including the audit of a refused attempt, is as for an administrator.
+     */
+    ResponseEntity<Object> writeAsUser(Authentication authentication, HttpServletRequest request,
+                                       HttpServletResponse response, Supplier<Op> prepare) {
+        return write(false, null, null, authentication, request, response, prepare);
+    }
+
+    private ResponseEntity<Object> write(boolean adminOnly, String serverId, String overrideId,
+                                         Authentication authentication, HttpServletRequest request,
+                                         HttpServletResponse response, Supplier<Op> prepare) {
         PortalUser user = PortalUser.from(authentication);
         String requestId = RequestIds.of(request);
         long started = clock.millis();
         AuditRef[] ref = {new AuditRef(overrideId, null, null)};
         Consumer<AuditLog.Outcome> refused = outcome -> audit.adminChangeFailed(requestId, user, serverId,
                 ref[0].overrideId(), ref[0].overrideTarget(), ref[0].textSha256(), outcome, clock.millis() - started);
-        if (!user.isAdmin()) {
+        if (adminOnly && !user.isAdmin()) {
             refused.accept(AuditLog.Outcome.notAdmin());
             throw AdminTargets.forbidden();
         }
