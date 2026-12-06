@@ -8,7 +8,8 @@ const DIRECTORY = join(
   'node_modules/@aiwcorpo/mcp-contracts/test-vectors/mcp-endpoint',
 );
 
-interface Vector {
+/** What GET /api/v1/me/mcp-endpoint answers (C12): the wizard's URL, filter, tool count and client commands. */
+interface EndpointVector {
   description: string;
   input: {
     publicBaseUrl: string;
@@ -19,16 +20,63 @@ interface Vector {
   expected: { status: number; body: unknown };
 }
 
-const vectors = readdirSync(DIRECTORY)
+/** A vector of the gateway's MCP server (resources, prompts, links, capabilities), tagged with a `kind`. */
+interface GatewayVector {
+  description: string;
+  kind: string;
+  input: Record<string, unknown>;
+}
+
+type Vector = EndpointVector | GatewayVector;
+
+/**
+ * The directory is shared: since 8.0.0 it also holds the vectors of the MCP server behind /mcp (resources/read,
+ * prompts/get, resource links, capabilities per protocol era, rate limiting). They describe how the gateway
+ * answers a JSON-RPC call; the portal mock answers none, it only mocks the wizard's endpoint answer. Their
+ * counterpart is in the gateway tests, and the BFF's McpEndpointVectorsTest skips them the same way. Every
+ * vector of the wizard's answer has `publicBaseUrl` and no `kind`; a vector outside that shape has to carry one
+ * of the kinds below, so a new shape fails here instead of being skipped silently.
+ */
+const GATEWAY_KINDS = [
+  'read',
+  'links',
+  'capabilities',
+  'method',
+  'result-fields',
+  'prompt-get',
+  'rate-limited',
+];
+
+function isEndpointVector(vector: Vector): vector is EndpointVector {
+  return 'publicBaseUrl' in vector.input;
+}
+
+const all = readdirSync(DIRECTORY)
   .filter((file) => file.endsWith('.json'))
   .map((file): [string, Vector] => [
     file,
     JSON.parse(readFileSync(join(DIRECTORY, file), 'utf8')) as Vector,
   ]);
 
+const vectors = all.filter((entry): entry is [string, EndpointVector] =>
+  isEndpointVector(entry[1]),
+);
+const gatewayVectors = all.filter(([, vector]) => !isEndpointVector(vector));
+
 describe('mock of getMcpEndpoint against the contract vectors (5.1.0)', () => {
   it('runs every vector of the directory', () => {
     expect(vectors.length).toBeGreaterThanOrEqual(15);
+  });
+
+  it('leaves out only the vectors of the gateway MCP server', () => {
+    expect(all.length).toBe(vectors.length + gatewayVectors.length);
+    expect(gatewayVectors.length).toBeGreaterThan(0);
+    for (const [file, vector] of gatewayVectors) {
+      expect(GATEWAY_KINDS, file).toContain((vector as GatewayVector).kind);
+    }
+    for (const [file, vector] of vectors) {
+      expect('kind' in vector, file).toBe(false);
+    }
   });
 
   it.each(vectors)('%s', (_file, vector) => {
