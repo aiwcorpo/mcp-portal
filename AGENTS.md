@@ -48,7 +48,9 @@ runs `./mvnw -B verify`. On a laptop the BFF verify (about 640 tests) and `npm r
   and needs a person's approval before it is implemented here. No hand-written API types in `web/`.
 - The portal holds no list of systems, servers or resource types; they come from the gateway and the broker. Do not add one.
 - The browser never receives a token or a secret. The BFF never logs, audits or returns a system secret, the login of a
-  `Basic` secret, an OIDC client secret or the `reason` text of a kill switch.
+  `Basic` secret, an OIDC client secret or the `reason` text of a kill switch. One exception: the reason of an agent's
+  suspension is returned as `suspendReason` of `AgentClient` (C12) to the people who may see that agent, and nowhere else;
+  it is still never logged or audited by the BFF.
 - Keep the fresh MFA (step-up) on the operations listed in README, "Fresh MFA (2.0.0)"; the gateway and the broker check
   `auth_time` and `acr`/`amr` of the token again. The BFF refuses bodies over 64 KB on `/api/v1/admin/**` before reading them; keep that order.
 - Interface texts are English, through `$localize` with an id, plus the Polish entry in `messages.pl.xlf`.
