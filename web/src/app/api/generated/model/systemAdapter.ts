@@ -10,7 +10,7 @@
 
 
 /**
- * How the broker talks to the backend of a system. `hub` (since 9.0.0) is a connector of the connector hub: the broker knows the provider only from the system (the OAuth profile in `oauth`, the whoami in `whoami`, the connection parameters in `connection`); `supportedTypes` is a non-empty subset of `[user-oauth, user-secret]` (otherwise `credential_type_not_supported_by_adapter`), and `user-oauth` needs `whoami` (`whoami_required`). The name is not `connector`, which is the component that serves foreign servers. `mcp-foreign` is the system of a foreign MCP server served by the connector: `supportedTypes` is exactly one of `[user-secret]`, `[service-account]` and `[token-exchange]` (otherwise `422 system_rejected`, reason `credential_type_not_supported_by_adapter`), `whoami` is forbidden, `userSecretScheme` is allowed with `user-secret`, `token-exchange` needs `oauth` and `exchangeAudience` as for any system, and `baseUrl` is the address of the foreign server for information only (the broker never calls it). 
+ * How the broker talks to the backend of a system. `mcp-foreign` is the system of a foreign MCP server served by the connector: `supportedTypes` is exactly one of `[user-secret]`, `[service-account]` and `[token-exchange]` (otherwise `422 system_rejected`, reason `credential_type_not_supported_by_adapter`), `whoami` is forbidden, `userSecretScheme` is allowed with `user-secret`, `token-exchange` needs `oauth` and `exchangeAudience` as for any system, and `baseUrl` is the address of the foreign server for information only (the broker never calls it). 
  */
 export const SystemAdapter = {
     AtlassianDc: 'atlassian-dc',
@@ -18,7 +18,6 @@ export const SystemAdapter = {
     Opensearch: 'opensearch',
     GenericRest: 'generic-rest',
     McpForeign: 'mcp-foreign',
-    Hub: 'hub',
 } as const;
 export type SystemAdapter = typeof SystemAdapter[keyof typeof SystemAdapter];
 

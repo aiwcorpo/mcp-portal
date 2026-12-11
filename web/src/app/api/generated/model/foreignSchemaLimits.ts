@@ -22,13 +22,5 @@ export interface ForeignSchemaLimits {
     propertyDescriptionMaxLength?: number;
     enumValueMaxLength?: number;
     schemaMaxNodes?: number;
-    /**
-     * maxProperties the connector gives a map (an object whose additionalProperties is a schema) that has none or a larger one. Since 9.0.0; the object is closed, so a connector built before these fields refuses a configuration that carries them.
-     */
-    mapMaxProperties?: number;
-    /**
-     * maxLength of propertyNames the connector gives a map that has none or a larger one. Since 9.0.0.
-     */
-    propertyNameMaxLength?: number;
 }
 

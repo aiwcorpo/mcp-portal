@@ -22,9 +22,5 @@ export interface PutSecretRequest {
      * ISO 8601 date-time in UTC (suffix Z).
      */
     expiresAt?: string;
-    /**
-     * The connection parameters of a `hub` system, by the rules of the OAuth start; a `client-id` or `path-segment` parameter belongs to `user-oauth` and is never given here.
-     */
-    connection?: { [key: string]: string; };
 }
 

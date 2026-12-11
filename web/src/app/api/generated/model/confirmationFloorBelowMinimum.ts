@@ -11,7 +11,7 @@ import { ConfirmationLevel } from './confirmationLevel';
 
 
 /**
- * Body of the 422 that a write of the confirmation floor answers when the floor is below the lowest one accepted now (since 9.0.0). minimum is that level, so a client can offer it: the minimum of the profile (cloud: destructive, enterprise: none), raised to the floor the operator configured. The gateway refuses MCP_CONFIRMATION_FLOOR below the minimum of the profile at start-up with the same reason, and putSecuritySettings answers with this body. Reference scripts/lib/confirmation-level.mjs (installationPolicy) and scripts/lib/security-settings.mjs, vectors confirmation-level/policy-cloud-floor-none-refused and security-settings/write-cloud-floor-none-refused.
+ * Body of the 422 that a write of the confirmation floor answers when the floor is below the lowest one accepted now (since 9.0.0). minimum is that level, so a client can offer it: the minimum of the profile (cloud: destructive, enterprise: none), raised to the floor the operator set explicitly. The gateway refuses MCP_CONFIRMATION_FLOOR below the minimum of the profile at start-up with the same reason, and putSecuritySettings answers with this body. Reference scripts/lib/confirmation-level.mjs (installationPolicy) and scripts/lib/security-settings.mjs, vectors confirmation-level/policy-cloud-floor-none-refused and security-settings/write-cloud-floor-none-refused.
  */
 export interface ConfirmationFloorBelowMinimum { 
     error: any | null;

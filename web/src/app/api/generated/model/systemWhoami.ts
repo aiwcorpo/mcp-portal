@@ -15,33 +15,5 @@
 export interface SystemWhoami { 
     path: string;
     usernameField: string;
-    /**
-     * Adapter `hub` only. `GET` (default) or `POST` without a body.
-     */
-    method?: SystemWhoami.MethodEnum;
-    /**
-     * Adapter `hub` only. A JSON pointer whose value must be true in the answer.
-     */
-    okPointer?: string;
-    /**
-     * Adapter `hub` only. The Authorization header with `{credential}` exactly once and otherwise only a scheme name; `Bearer {credential}` when absent.
-     */
-    headerFormat?: string;
-    /**
-     * Adapter `hub` only. An absolute `https` address used instead of `baseUrl` + `path` when the provider names the user elsewhere (an OpenID userinfo endpoint). For a system with a `path-segment` parameter it is required and, as `discovery.url`, has no userinfo and exactly the authority (host and port) of `baseUrl`, because it gets the new token before the site is chosen (`422 connection_param_invalid`).
-     */
-    url?: string;
-    /**
-     * Adapter `hub` only. The media type asked for, when the provider wants its own.
-     */
-    accept?: string;
 }
-export namespace SystemWhoami {
-    export const MethodEnum = {
-        Get: 'GET',
-        Post: 'POST',
-    } as const;
-    export type MethodEnum = typeof MethodEnum[keyof typeof MethodEnum];
-}
-
 

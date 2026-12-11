@@ -10,13 +10,12 @@
 
 
 /**
- * Value of `connectError` appended to returnPath after a failed OAuth connection (CC-022, CC-086). Closed list. cancelled = the user cancelled at the provider (error=access_denied). connection_discovery_empty (since 9.0.0, CC-283) = the discovery of a `path-segment` parameter found no usable site, nothing was stored.
+ * Value of `connectError` appended to returnPath after a failed OAuth connection (CC-022, CC-086). Closed list. cancelled = the user cancelled at the provider (error=access_denied).
  */
 export const ConnectErrorCode = {
     FlowInvalid: 'flow_invalid',
     ProviderError: 'provider_error',
     Cancelled: 'cancelled',
-    ConnectionDiscoveryEmpty: 'connection_discovery_empty',
 } as const;
 export type ConnectErrorCode = typeof ConnectErrorCode[keyof typeof ConnectErrorCode];
 

@@ -67,13 +67,10 @@ model/confirmationLevelRequest.ts
 model/confirmationLevelView.ts
 model/confirmationView.ts
 model/connectErrorCode.ts
-model/connectOAuthChoices.ts
 model/connectOAuthRequest.ts
 model/connectOAuthResponse.ts
-model/connectOAuthSelectRequest.ts
 model/connection.ts
 model/connectionApproveRequest.ts
-model/connectionChoice.ts
 model/connectionStatus.ts
 model/credentialScheme.ts
 model/credentialType.ts
@@ -108,12 +105,6 @@ model/mcpToolDefinition.ts
 model/me.ts
 model/modelError.ts
 model/models.ts
-model/oAuthCompleteResponse.ts
-model/oauthPkce.ts
-model/oauthRefresh.ts
-model/oauthScopeSeparator.ts
-model/oauthTokenEndpointAuth.ts
-model/oauthTokenResponse.ts
 model/override.ts
 model/overrideRejected.ts
 model/overrideRequest.ts
@@ -169,8 +160,6 @@ model/stepUpRequired.ts
 model/systemAdapter.ts
 model/systemAdminRequest.ts
 model/systemAdminView.ts
-model/systemConnectionDiscovery.ts
-model/systemConnectionParam.ts
 model/systemOauthClient.ts
 model/systemOauthClientView.ts
 model/systemProduct.ts
