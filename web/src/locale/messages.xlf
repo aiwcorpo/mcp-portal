@@ -450,17 +450,9 @@
         <source>A server with this identifier already exists.</source>
       </segment>
     </unit>
-    <unit id="error.connection_discovery_empty">
-      <notes>
-        <note category="location">src/app/core/error-messages.ts:63</note>
-      </notes>
-      <segment>
-        <source>The service did not return any site for your account. Check that your account has access to a site of this system and connect again.</source>
-      </segment>
-    </unit>
     <unit id="error.connection_changed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:65</note>
+        <note category="location">src/app/core/error-messages.ts:63</note>
       </notes>
       <segment>
         <source>The certificate presented by the server changed since you opened the card. Check the new one and approve again.</source>
@@ -468,7 +460,7 @@
     </unit>
     <unit id="error.no_pending_connection">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:67</note>
+        <note category="location">src/app/core/error-messages.ts:65</note>
       </notes>
       <segment>
         <source>No connection of this server is waiting for approval. Refresh the view.</source>
@@ -476,7 +468,7 @@
     </unit>
     <unit id="error.refresh_too_frequent">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:69</note>
+        <note category="location">src/app/core/error-messages.ts:67</note>
       </notes>
       <segment>
         <source>The server was checked a moment ago. Wait a few seconds and try again.</source>
@@ -484,7 +476,7 @@
     </unit>
     <unit id="error.precondition_failed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:71</note>
+        <note category="location">src/app/core/error-messages.ts:69</note>
       </notes>
       <segment>
         <source>Someone changed this in the meantime. Reload the data and make your change again.</source>
@@ -492,7 +484,7 @@
     </unit>
     <unit id="error.precondition_required">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:73</note>
+        <note category="location">src/app/core/error-messages.ts:71</note>
       </notes>
       <segment>
         <source>The data has to be loaded before it can be changed. Reload the page.</source>
@@ -500,7 +492,7 @@
     </unit>
     <unit id="error.admin_mfa_max_age_out_of_range">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:75</note>
+        <note category="location">src/app/core/error-messages.ts:73</note>
       </notes>
       <segment>
         <source>The fresh MFA window is outside the range the gateway accepts now.</source>
@@ -508,7 +500,7 @@
     </unit>
     <unit id="error.confirmation_floor_below_minimum">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:77</note>
+        <note category="location">src/app/core/error-messages.ts:75</note>
       </notes>
       <segment>
         <source>The lowest level is below the minimum the gateway accepts now.</source>
@@ -516,7 +508,7 @@
     </unit>
     <unit id="error.confirmation_default_below_floor">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:79</note>
+        <note category="location">src/app/core/error-messages.ts:77</note>
       </notes>
       <segment>
         <source>The default level cannot be lower than the lowest level.</source>
@@ -524,7 +516,7 @@
     </unit>
     <unit id="error.confirmation_user_choice_not_allowed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:81</note>
+        <note category="location">src/app/core/error-messages.ts:79</note>
       </notes>
       <segment>
         <source>The operator of this installation does not allow users to choose their level.</source>
@@ -532,7 +524,7 @@
     </unit>
     <unit id="error.auto_accept_not_allowed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:83</note>
+        <note category="location">src/app/core/error-messages.ts:81</note>
       </notes>
       <segment>
         <source>The operator of this installation does not allow accepting description changes automatically.</source>
@@ -540,7 +532,7 @@
     </unit>
     <unit id="error.always_confirm_not_applicable">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:85</note>
+        <note category="location">src/app/core/error-messages.ts:83</note>
       </notes>
       <segment>
         <source>A tool that only reads has no code to require.</source>
@@ -548,7 +540,7 @@
     </unit>
     <unit id="error.tool_not_approved">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:87</note>
+        <note category="location">src/app/core/error-messages.ts:85</note>
       </notes>
       <segment>
         <source>Approve the tool first. Only an approved tool can be marked.</source>
@@ -556,7 +548,7 @@
     </unit>
     <unit id="error.confirmation_level_fixed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:89</note>
+        <note category="location">src/app/core/error-messages.ts:87</note>
       </notes>
       <segment>
         <source>This installation does not let users choose their level.</source>
@@ -564,7 +556,7 @@
     </unit>
     <unit id="error.confirmation_level_below_floor">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:91</note>
+        <note category="location">src/app/core/error-messages.ts:89</note>
       </notes>
       <segment>
         <source>That level is below the lowest one this installation allows.</source>
@@ -572,7 +564,7 @@
     </unit>
     <unit id="error.flow_invalid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:93</note>
+        <note category="location">src/app/core/error-messages.ts:91</note>
       </notes>
       <segment>
         <source>The connection link expired or was already used. Start again.</source>
@@ -580,7 +572,7 @@
     </unit>
     <unit id="error.provider_error">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:95</note>
+        <note category="location">src/app/core/error-messages.ts:93</note>
       </notes>
       <segment>
         <source>The system did not respond correctly. Try again in a moment.</source>
@@ -588,7 +580,7 @@
     </unit>
     <unit id="error.cancelled">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:96</note>
+        <note category="location">src/app/core/error-messages.ts:94</note>
       </notes>
       <segment>
         <source>Connection cancelled.</source>
@@ -596,7 +588,7 @@
     </unit>
     <unit id="error.risk_lowered">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:106</note>
+        <note category="location">src/app/core/error-messages.ts:104</note>
       </notes>
       <segment>
         <source>The new definition lowers the tool&apos;s risk level, so it will not be approved. Fix the risk in the manifest and redeploy the server.</source>
@@ -604,7 +596,7 @@
     </unit>
     <unit id="error.environment_mismatch">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:108</note>
+        <note category="location">src/app/core/error-messages.ts:106</note>
       </notes>
       <segment>
         <source>The manifest is meant for a different environment and was rejected.</source>
@@ -612,7 +604,7 @@
     </unit>
     <unit id="error.credential_type_mismatch">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:110</note>
+        <note category="location">src/app/core/error-messages.ts:108</note>
       </notes>
       <segment>
         <source>The manifest does not match the credential type configured for the system and was rejected.</source>
@@ -620,7 +612,7 @@
     </unit>
     <unit id="error.classification_inconsistent">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:112</note>
+        <note category="location">src/app/core/error-messages.ts:110</note>
       </notes>
       <segment>
         <source>Risk and action do not match. Read pairs with the read action, write with update or admin, delete with delete or admin.</source>
@@ -628,7 +620,7 @@
     </unit>
     <unit id="error.classification_required">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:114</note>
+        <note category="location">src/app/core/error-messages.ts:112</note>
       </notes>
       <segment>
         <source>This tool comes from an adapter and needs classification: choose a risk and an action.</source>
@@ -636,7 +628,7 @@
     </unit>
     <unit id="error.classification_not_allowed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:116</note>
+        <note category="location">src/app/core/error-messages.ts:114</note>
       </notes>
       <segment>
         <source>The gateway does not accept this classification. The adapter is read-only: its tool can only be approved as Read (read), and definitions from other sources are not classified.</source>
@@ -644,7 +636,7 @@
     </unit>
     <unit id="error.adapter_mode_mismatch">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:118</note>
+        <note category="location">src/app/core/error-messages.ts:116</note>
       </notes>
       <segment>
         <source>The server mode in the gateway does not match the manifest source. Check the adapter configuration.</source>
@@ -652,7 +644,7 @@
     </unit>
     <unit id="error.manifest_invalid_environment">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:127</note>
+        <note category="location">src/app/core/error-messages.ts:125</note>
       </notes>
       <segment>
         <source>The manifest of the server is meant for a different environment and was rejected.</source>
@@ -660,7 +652,7 @@
     </unit>
     <unit id="error.manifest_invalid_credential">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:129</note>
+        <note category="location">src/app/core/error-messages.ts:127</note>
       </notes>
       <segment>
         <source>The manifest does not match the credential type of the system and was rejected.</source>
@@ -668,7 +660,7 @@
     </unit>
     <unit id="error.manifest_invalid_policies">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:131</note>
+        <note category="location">src/app/core/error-messages.ts:129</note>
       </notes>
       <segment>
         <source>The policies in the manifest of the server are not valid.</source>
@@ -676,7 +668,7 @@
     </unit>
     <unit id="error.manifest_invalid_types">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:133</note>
+        <note category="location">src/app/core/error-messages.ts:131</note>
       </notes>
       <segment>
         <source>The resource type declarations in the manifest of the server are not valid.</source>
@@ -684,7 +676,7 @@
     </unit>
     <unit id="error.manifest_invalid_adapter">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:135</note>
+        <note category="location">src/app/core/error-messages.ts:133</note>
       </notes>
       <segment>
         <source>The manifest source differs from the one the server was added with.</source>
@@ -692,7 +684,7 @@
     </unit>
     <unit id="error.manifest_invalid_foreign">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:137</note>
+        <note category="location">src/app/core/error-messages.ts:135</note>
       </notes>
       <segment>
         <source>The manifest the connector received does not match this foreign server (another system or kind of source).</source>
@@ -700,7 +692,7 @@
     </unit>
     <unit id="error.manifest_invalid_adapter_foreign">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:139</note>
+        <note category="location">src/app/core/error-messages.ts:137</note>
       </notes>
       <segment>
         <source>This address is an adapter in front of a foreign MCP server. Add it as a foreign server.</source>
@@ -708,7 +700,7 @@
     </unit>
     <unit id="error.manifest_invalid_primitives">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:143</note>
+        <note category="location">src/app/core/error-messages.ts:141</note>
       </notes>
       <segment>
         <source>The prompts, resources or resource templates in the manifest are not valid.</source>
@@ -716,7 +708,7 @@
     </unit>
     <unit id="error.manifest_invalid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:145</note>
+        <note category="location">src/app/core/error-messages.ts:143</note>
       </notes>
       <segment>
         <source>The manifest of the server failed the checks of the gateway.</source>
@@ -724,7 +716,7 @@
     </unit>
     <unit id="error.address_refused">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:156</note>
+        <note category="location">src/app/core/error-messages.ts:154</note>
       </notes>
       <segment>
         <source>The gateway does not connect to this address: it resolves to a loopback, link-local, unspecified or multicast address.</source>
@@ -732,7 +724,7 @@
     </unit>
     <unit id="error.plain_http_not_allowed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:158</note>
+        <note category="location">src/app/core/error-messages.ts:156</note>
       </notes>
       <segment>
         <source>An http address needs the &quot;Allow plain HTTP&quot; option.</source>
@@ -740,7 +732,7 @@
     </unit>
     <unit id="error.tls_handshake_failed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:160</note>
+        <note category="location">src/app/core/error-messages.ts:158</note>
       </notes>
       <segment>
         <source>The gateway could not complete a TLS handshake with this address. Check the host, the port and that the server speaks HTTPS.</source>
@@ -748,7 +740,7 @@
     </unit>
     <unit id="error.manifest_unreachable">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:162</note>
+        <note category="location">src/app/core/error-messages.ts:160</note>
       </notes>
       <segment>
         <source>The gateway reached the server but could not read its manifest at /.well-known/mcp-manifest. Check that the server runs the current starter and trusts the gateway keys.</source>
@@ -756,7 +748,7 @@
     </unit>
     <unit id="error.namespace_conflict">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:166</note>
+        <note category="location">src/app/core/error-messages.ts:164</note>
       </notes>
       <segment>
         <source>Another server already owns the policy namespace of this server.</source>
@@ -764,7 +756,7 @@
     </unit>
     <unit id="error.tls_mode_not_allowed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:168</note>
+        <note category="location">src/app/core/error-messages.ts:166</note>
       </notes>
       <segment>
         <source>The certificate does not allow this trust mode. Choose pinned, or fix the certificate for the host.</source>
@@ -772,7 +764,7 @@
     </unit>
     <unit id="error.system_mismatch">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:170</note>
+        <note category="location">src/app/core/error-messages.ts:168</note>
       </notes>
       <segment>
         <source>The server claims another system than the one you entered, so it was not added. Check the address, or clear the System field.</source>
@@ -780,7 +772,7 @@
     </unit>
     <unit id="error.system_reserved">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:172</note>
+        <note category="location">src/app/core/error-messages.ts:170</note>
       </notes>
       <segment>
         <source>This system identifier is reserved for a component of the platform.</source>
@@ -788,7 +780,7 @@
     </unit>
     <unit id="error.credential_types_mixed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:174</note>
+        <note category="location">src/app/core/error-messages.ts:172</note>
       </notes>
       <segment>
         <source>A service account cannot be combined with a user credential type.</source>
@@ -796,7 +788,7 @@
     </unit>
     <unit id="error.credential_type_not_accepted">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:176</note>
+        <note category="location">src/app/core/error-messages.ts:174</note>
       </notes>
       <segment>
         <source>The credential type in use has to be one of the accepted types.</source>
@@ -804,7 +796,7 @@
     </unit>
     <unit id="error.internal_url_path_invalid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:178</note>
+        <note category="location">src/app/core/error-messages.ts:176</note>
       </notes>
       <segment>
         <source>The gateway cannot use the path in this address.</source>
@@ -812,7 +804,7 @@
     </unit>
     <unit id="error.connector_not_configured">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:180</note>
+        <note category="location">src/app/core/error-messages.ts:178</note>
       </notes>
       <segment>
         <source>No connector is configured in the gateway, so it cannot serve a foreign server. Ask the platform administrators to set the connector address.</source>
@@ -820,7 +812,7 @@
     </unit>
     <unit id="error.foreign_unreachable">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:184</note>
+        <note category="location">src/app/core/error-messages.ts:182</note>
       </notes>
       <segment>
         <source>The connector could not connect to the foreign server at this address. Nothing was added. Check the host, the port and the firewall between them.</source>
@@ -828,7 +820,7 @@
     </unit>
     <unit id="error.foreign_tls_handshake_failed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:186</note>
+        <note category="location">src/app/core/error-messages.ts:184</note>
       </notes>
       <segment>
         <source>The connector could not complete a TLS handshake with the foreign server. Nothing was added. Check that the server speaks HTTPS on this port and that a CA the connector trusts issued its certificate.</source>
@@ -836,7 +828,7 @@
     </unit>
     <unit id="error.foreign_address_refused">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:188</note>
+        <note category="location">src/app/core/error-messages.ts:186</note>
       </notes>
       <segment>
         <source>The connector refuses to connect to this address (loopback, link-local or another forbidden range). Nothing was added.</source>
@@ -844,7 +836,7 @@
     </unit>
     <unit id="error.foreign_catalog_pending">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:190</note>
+        <note category="location">src/app/core/error-messages.ts:188</note>
       </notes>
       <segment>
         <source>The connector is still reading the tools of the foreign server. Open the server in a moment and refresh it.</source>
@@ -852,7 +844,7 @@
     </unit>
     <unit id="error.connector_policy_mismatch">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:192</note>
+        <note category="location">src/app/core/error-messages.ts:190</note>
       </notes>
       <segment>
         <source>The connector and gateway configuration do not match. Report it to the platform administrators.</source>
@@ -860,7 +852,7 @@
     </unit>
     <unit id="error.foreign_server_managed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:194</note>
+        <note category="location">src/app/core/error-messages.ts:192</note>
       </notes>
       <segment>
         <source>This is a foreign server. Change it on its own screen, not in the server list.</source>
@@ -868,7 +860,7 @@
     </unit>
     <unit id="error.discovery_secret">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:198</note>
+        <note category="location">src/app/core/error-messages.ts:196</note>
       </notes>
       <segment>
         <source>The secret for listing the foreign server&apos;s tools is missing, invalid or not bound to this server.</source>
@@ -876,7 +868,7 @@
     </unit>
     <unit id="error.variable_pattern_refused">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:200</note>
+        <note category="location">src/app/core/error-messages.ts:198</note>
       </notes>
       <segment>
         <source>A resource variable pattern could match a path that leaves the allowed area (for example &quot;..&quot;) and was refused.</source>
@@ -884,7 +876,7 @@
     </unit>
     <unit id="error.credential_mode_not_configured">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:202</note>
+        <note category="location">src/app/core/error-messages.ts:200</note>
       </notes>
       <segment>
         <source>The credential broker has no such authentication mode for this system. Choose another one, or ask the platform administrators to configure the system first.</source>
@@ -892,7 +884,7 @@
     </unit>
     <unit id="error.header_name_not_allowed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:204</note>
+        <note category="location">src/app/core/error-messages.ts:202</note>
       </notes>
       <segment>
         <source>This header name is not allowed. Use Authorization, Api-Key, Private-Token or a name that starts with X- and is not reserved.</source>
@@ -900,7 +892,7 @@
     </unit>
     <unit id="error.header_template_invalid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:206</note>
+        <note category="location">src/app/core/error-messages.ts:204</note>
       </notes>
       <segment>
         <source>The header value template is not valid. It needs exactly one <ph id="0" equiv="credential" disp="TEMPLATE_CREDENTIAL"/> and at most one <ph id="1" equiv="scheme" disp="TEMPLATE_SCHEME"/>, printable ASCII only, up to 256 characters.</source>
@@ -908,7 +900,7 @@
     </unit>
     <unit id="error.header_required">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:208</note>
+        <note category="location">src/app/core/error-messages.ts:206</note>
       </notes>
       <segment>
         <source>This authentication mode needs the name of the header and a value template.</source>
@@ -916,7 +908,7 @@
     </unit>
     <unit id="error.header_not_applicable">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:210</note>
+        <note category="location">src/app/core/error-messages.ts:208</note>
       </notes>
       <segment>
         <source>Without authentication there is no header to send. Remove the header settings.</source>
@@ -924,7 +916,7 @@
     </unit>
     <unit id="error.none_not_acknowledged">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:212</note>
+        <note category="location">src/app/core/error-messages.ts:210</note>
       </notes>
       <segment>
         <source>Confirm that you know the server runs without authentication.</source>
@@ -932,7 +924,7 @@
     </unit>
     <unit id="error.adopt_not_applicable">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:214</note>
+        <note category="location">src/app/core/error-messages.ts:212</note>
       </notes>
       <segment>
         <source>Only an existing adapter server can be taken over as a foreign server.</source>
@@ -940,7 +932,7 @@
     </unit>
     <unit id="error.config_limits_over_budget">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:224</note>
+        <note category="location">src/app/core/error-messages.ts:222</note>
       </notes>
       <segment>
         <source>The connector refused the limits: concurrent calls times response size is more than it can hold in memory. Lower one of them. Nothing was added.</source>
@@ -948,7 +940,7 @@
     </unit>
     <unit id="error.config_schema_invalid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:226</note>
+        <note category="location">src/app/core/error-messages.ts:224</note>
       </notes>
       <segment>
         <source>The connector refused the settings as not valid. Nothing was added.</source>
@@ -956,7 +948,7 @@
     </unit>
     <unit id="error.config_pattern">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:229</note>
+        <note category="location">src/app/core/error-messages.ts:227</note>
       </notes>
       <segment>
         <source>The connector refused a resource pattern that could leave the allowed area or change the host of the address. Nothing was added.</source>
@@ -964,7 +956,7 @@
     </unit>
     <unit id="error.config_identity">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:232</note>
+        <note category="location">src/app/core/error-messages.ts:230</note>
       </notes>
       <segment>
         <source>The connector expected a different system or server identifier. Nothing was added.</source>
@@ -972,7 +964,7 @@
     </unit>
     <unit id="error.config_revision">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:234</note>
+        <note category="location">src/app/core/error-messages.ts:232</note>
       </notes>
       <segment>
         <source>The connector and the gateway have different revisions of the settings. Try again.</source>
@@ -980,7 +972,7 @@
     </unit>
     <unit id="error.config_rejected">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:236</note>
+        <note category="location">src/app/core/error-messages.ts:234</note>
       </notes>
       <segment>
         <source>The connector refused the settings of the foreign server. Nothing was added.</source>
@@ -988,7 +980,7 @@
     </unit>
     <unit id="error.unknown_resource_type">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:243</note>
+        <note category="location">src/app/core/error-messages.ts:241</note>
       </notes>
       <segment>
         <source>No registered server declares the resource type of one of the scopes. Nothing was saved.</source>
@@ -996,7 +988,7 @@
     </unit>
     <unit id="error.scope_not_grantable">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:245</note>
+        <note category="location">src/app/core/error-messages.ts:243</note>
       </notes>
       <segment>
         <source>The server declares no scope pattern for the type of one of the scopes, so it cannot be granted. Nothing was saved.</source>
@@ -1004,7 +996,7 @@
     </unit>
     <unit id="error.scope_invalid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:247</note>
+        <note category="location">src/app/core/error-messages.ts:245</note>
       </notes>
       <segment>
         <source>The part after the slash does not match the scope pattern of its type. Nothing was saved.</source>
@@ -1012,7 +1004,7 @@
     </unit>
     <unit id="error.group_duplicate">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:249</note>
+        <note category="location">src/app/core/error-messages.ts:247</note>
       </notes>
       <segment>
         <source>A group appears twice. Nothing was saved.</source>
@@ -1020,7 +1012,7 @@
     </unit>
     <unit id="error.not_forbid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:258</note>
+        <note category="location">src/app/core/error-messages.ts:256</note>
       </notes>
       <segment>
         <source>An override can only forbid. Use a forbid policy.</source>
@@ -1028,7 +1020,7 @@
     </unit>
     <unit id="error.not_one_policy">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:260</note>
+        <note category="location">src/app/core/error-messages.ts:258</note>
       </notes>
       <segment>
         <source>The text has to hold exactly one policy.</source>
@@ -1036,7 +1028,7 @@
     </unit>
     <unit id="error.id_invalid">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:262</note>
+        <note category="location">src/app/core/error-messages.ts:260</note>
       </notes>
       <segment>
         <source>The identifier has to look like override- followed by a name.</source>
@@ -1044,7 +1036,7 @@
     </unit>
     <unit id="error.target_mismatch">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:264</note>
+        <note category="location">src/app/core/error-messages.ts:262</note>
       </notes>
       <segment>
         <source>The policy does not fit the target: for the gateway it has to decide the call action on a tool, for a server it must not mention the tool or the call action.</source>
@@ -1052,7 +1044,7 @@
     </unit>
     <unit id="error.invalid_policy">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:266</note>
+        <note category="location">src/app/core/error-messages.ts:264</note>
       </notes>
       <segment>
         <source>The policy does not parse or does not validate against the schema of its target.</source>
@@ -1060,7 +1052,7 @@
     </unit>
     <unit id="error.id_mismatch">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:268</note>
+        <note category="location">src/app/core/error-messages.ts:266</note>
       </notes>
       <segment>
         <source>The @id annotation in the text has to equal the identifier of the override.</source>
@@ -1068,7 +1060,7 @@
     </unit>
     <unit id="error.target_unknown">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:270</note>
+        <note category="location">src/app/core/error-messages.ts:268</note>
       </notes>
       <segment>
         <source>There is no server with this identifier in the registry.</source>
@@ -1076,7 +1068,7 @@
     </unit>
     <unit id="error.client_secret_required">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:279</note>
+        <note category="location">src/app/core/error-messages.ts:277</note>
       </notes>
       <segment>
         <source>The client secret has to be entered again when the base address, the authorization or token address or the client identifier changes.</source>
@@ -1084,7 +1076,7 @@
     </unit>
     <unit id="error.token_url_not_settable">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:281</note>
+        <note category="location">src/app/core/error-messages.ts:279</note>
       </notes>
       <segment>
         <source>A token exchange system takes no token address: the broker uses the one of its identity provider.</source>
@@ -1092,7 +1084,7 @@
     </unit>
     <unit id="error.credential_type_not_supported_by_adapter">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:283</note>
+        <note category="location">src/app/core/error-messages.ts:281</note>
       </notes>
       <segment>
         <source>A generic REST system takes user secrets or a service account, not both, and no OAuth.</source>
@@ -1100,7 +1092,7 @@
     </unit>
     <unit id="error.audience_not_allowed">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:285</note>
+        <note category="location">src/app/core/error-messages.ts:283</note>
       </notes>
       <segment>
         <source>This audience is not on the list of audiences that the operator allowed in the broker configuration.</source>
@@ -1108,7 +1100,7 @@
     </unit>
     <unit id="error.product_required">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:287</note>
+        <note category="location">src/app/core/error-messages.ts:285</note>
       </notes>
       <segment>
         <source>This adapter needs the product (Jira or Confluence).</source>
@@ -1116,7 +1108,7 @@
     </unit>
     <unit id="error.exchange_audience_required">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:289</note>
+        <note category="location">src/app/core/error-messages.ts:287</note>
       </notes>
       <segment>
         <source>A token exchange system needs the audience of the token.</source>
@@ -1124,7 +1116,7 @@
     </unit>
     <unit id="error.system_reserved_system">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:291</note>
+        <note category="location">src/app/core/error-messages.ts:289</note>
       </notes>
       <segment>
         <source>This system identifier is reserved for a component of the platform.</source>
@@ -1132,7 +1124,7 @@
     </unit>
     <unit id="error.default_type_not_supported">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:293</note>
+        <note category="location">src/app/core/error-messages.ts:291</note>
       </notes>
       <segment>
         <source>The default credential type has to be one of the supported types.</source>
@@ -1140,7 +1132,7 @@
     </unit>
     <unit id="error.credential_types_mixed_system">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:295</note>
+        <note category="location">src/app/core/error-messages.ts:293</note>
       </notes>
       <segment>
         <source>A service account cannot be combined with a user credential type.</source>
@@ -1148,7 +1140,7 @@
     </unit>
     <unit id="error.oauth_required">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:297</note>
+        <note category="location">src/app/core/error-messages.ts:295</note>
       </notes>
       <segment>
         <source>OAuth needs the client settings: identifier, secret and the authorization and token addresses.</source>
@@ -1156,7 +1148,7 @@
     </unit>
     <unit id="error.system_not_service_account">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:306</note>
+        <note category="location">src/app/core/error-messages.ts:304</note>
       </notes>
       <segment>
         <source>This system does not take a service account. Add the credential type service account to it first.</source>
@@ -1164,7 +1156,7 @@
     </unit>
     <unit id="error.basic_scheme_required">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:308</note>
+        <note category="location">src/app/core/error-messages.ts:306</note>
       </notes>
       <segment>
         <source>A login and password can only be saved for a system in the Basic scheme. Enter the key as a single value instead.</source>
@@ -1172,7 +1164,7 @@
     </unit>
     <unit id="error.value_not_basic_credential">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:310</note>
+        <note category="location">src/app/core/error-messages.ts:308</note>
       </notes>
       <segment>
         <source>A value for a system in the Basic scheme has to be the base64 of login:password. Enter the login and the password instead.</source>
@@ -1180,7 +1172,7 @@
     </unit>
     <unit id="error.expires_at_in_past">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:312</note>
+        <note category="location">src/app/core/error-messages.ts:310</note>
       </notes>
       <segment>
         <source>The expiry has to be in the future.</source>
@@ -1188,7 +1180,7 @@
     </unit>
     <unit id="error.invalid_filter">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:338</note>
+        <note category="location">src/app/core/error-messages.ts:336</note>
       </notes>
       <segment>
         <source>This filter cannot be saved in the address. Change the selection.</source>
@@ -1196,7 +1188,7 @@
     </unit>
     <unit id="error.rate_limited_retry">
       <notes>
-        <note category="location">src/app/core/error-messages.ts:341</note>
+        <note category="location">src/app/core/error-messages.ts:339</note>
       </notes>
       <segment>
         <source>Too many requests. Try again in <ph id="0" equiv="seconds" disp="failure.retryAfterSeconds"/> s.</source>
