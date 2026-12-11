@@ -5,6 +5,7 @@ import java.util.regex.Pattern;
 
 import pl.aiwcorpo.mcp.portal.bff.upstream.AdminViews;
 import pl.aiwcorpo.mcp.portal.bff.upstream.ContractValues;
+import pl.aiwcorpo.mcp.portal.bff.upstream.SettingsViews;
 import pl.aiwcorpo.mcp.portal.bff.upstream.TextHygiene;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.StreamReadFeature;
@@ -245,6 +246,76 @@ final class AdminInput {
     /** The contract counts characters (code points), not UTF-16 units: an astral character is one. */
     private static int codePoints(String value) {
         return value.codePointCount(0, value.length());
+    }
+
+    /** {@code SecuritySettings}: the six settings, all of them. Whether the values fit the bounds of the moment is the gateway's to say (422). */
+    static JsonNode securitySettings(byte[] raw) {
+        ObjectNode in = object(raw);
+        if (in == null || in.size() != 6 || !only(in, "adminMfaMaxAge", "confirmationFloor", "confirmationDefault",
+                "confirmationUserChoice", "requireMfaForAllApprovals", "autoAcceptDescriptionChanges")) {
+            return null;
+        }
+        boolean fits = in.get("adminMfaMaxAge").isInt() && in.get("adminMfaMaxAge").asInt() > 0
+                && SettingsViews.LEVELS.contains(string(in, "confirmationFloor"))
+                && SettingsViews.LEVELS.contains(string(in, "confirmationDefault"))
+                && in.get("confirmationUserChoice").isBoolean() && in.get("requireMfaForAllApprovals").isBoolean()
+                && in.get("autoAcceptDescriptionChanges").isBoolean();
+        return fits ? in : null;
+    }
+
+    private static final Set<String> RISKS = Set.of("READ_ONLY", "UPDATE", "DESTRUCTIVE");
+
+    /**
+     * {@code AgentClientCreateRequest}. {@code DESTRUCTIVE} and the groups an agent may not have pass here on purpose: the
+     * gateway refuses them with {@code 422 agent_rejected} and a reason the administrator is shown.
+     */
+    static JsonNode agentCreate(byte[] raw) {
+        ObjectNode in = object(raw);
+        if (in == null || !only(in, "clientId", "serviceAccountSub", "ownerSub", "maxRisk", "allowedGroups", "delegationAllowed")
+                || !ContractValues.isAgentClientId(string(in, "clientId"))
+                || !bounded(string(in, "serviceAccountSub"), 255)
+                || !ContractValues.SERVICE_ACCOUNT_SUB.matcher(string(in, "serviceAccountSub")).matches()
+                || !bounded(string(in, "ownerSub"), 255)) {
+            return null;
+        }
+        return agentSettings(in) ? in : null;
+    }
+
+    /** {@code AgentClientPatch}: at least one of the four settings. The id and the service account never change. */
+    static JsonNode agentPatch(byte[] raw) {
+        ObjectNode in = object(raw);
+        if (in == null || in.isEmpty() || !only(in, "maxRisk", "allowedGroups", "delegationAllowed", "ownerSub")
+                || in.has("ownerSub") && !bounded(string(in, "ownerSub"), 255)) {
+            return null;
+        }
+        return agentSettings(in) ? in : null;
+    }
+
+    private static boolean agentSettings(ObjectNode in) {
+        if (in.has("maxRisk") && !RISKS.contains(string(in, "maxRisk"))
+                || in.has("delegationAllowed") && !in.get("delegationAllowed").isBoolean()) {
+            return false;
+        }
+        if (!in.has("allowedGroups")) {
+            return true;
+        }
+        JsonNode groups = in.get("allowedGroups");
+        return groups.isArray() && groups.size() <= 100
+                && groups.valueStream().allMatch(g -> g.isString() && AdminViews.validGroup(g.asString()))
+                && groups.valueStream().map(JsonNode::asString).distinct().count() == groups.size();
+    }
+
+    /**
+     * {@code KillSwitchRequest}: the reason is typed by a person, so a hidden or control character is almost certainly a
+     * mistake and is refused here; the gateway keeps its own range check.
+     */
+    static JsonNode killSwitch(byte[] raw) {
+        ObjectNode in = object(raw);
+        if (in == null || in.size() != 1 || !in.has("reason")) {
+            return null;
+        }
+        String reason = string(in, "reason");
+        return !reason.isEmpty() && reason.length() <= 200 && TextHygiene.isClean(reason, false) ? in : null;
     }
 
     private static boolean bounded(String value, int max) {

@@ -176,6 +176,12 @@
               <tr role="row" class="tool batch-bar">
                 <td role="cell" class="c-toggle"></td>
                 <td role="cell" colspan="4">
+                  @if (row.byHint) {
+                    <p class="note muted batch-hint" i18n="@@admin.batchByHint">
+                      The tools of this server come without a risk. A batch gives each one its risk
+                      hint as the classification and asks for your identity (MFA) once.
+                    </p>
+                  }
                   <div class="batch-actions">
                     <button
                       mat-flat-button
@@ -184,9 +190,15 @@
                       [disabled]="batch() !== null || !hasReadOnly(row)"
                       (click)="selectAll(row, true)"
                     >
-                      <ng-container i18n="@@admin.batchSelectReadOnly"
-                        >Select all read-only</ng-container
-                      >
+                      @if (row.byHint) {
+                        <ng-container i18n="@@admin.batchSelectReadOnlyHint"
+                          >Select all read-only by hint</ng-container
+                        >
+                      } @else {
+                        <ng-container i18n="@@admin.batchSelectReadOnly"
+                          >Select all read-only</ng-container
+                        >
+                      }
                       <span class="visually-hidden"> ({{ row.name }})</span>
                     </button>
                     <button
@@ -248,6 +260,9 @@
                       item.exclusionText
                     }}</span>
                   }
+                  @if (item.hintText) {
+                    <span class="note muted">{{ item.hintText }}</span>
+                  }
                   @if (batchFailures().get(item.key); as failure) {
                     <app-state [kind]="failure.tone">{{ failure.text }}</app-state>
                   }
@@ -271,6 +286,19 @@
                   {{ item.state }}
                 </td>
                 <td role="cell" class="c-actions">
+                  @if (item.markable) {
+                    <label class="mark">
+                      <input
+                        #box
+                        type="checkbox"
+                        [checked]="item.marked"
+                        [disabled]="markBusy().has(item.key)"
+                        [attr.aria-label]="item.markLabel"
+                        (change)="toggleMark(row.server, item, box)"
+                      />
+                      <span i18n="@@admin.markToggle">Always require a code</span>
+                    </label>
+                  }
                   @if (item.pending) {
                     <button
                       mat-flat-button
@@ -297,6 +325,7 @@
                       [serverId]="row.server.serverId"
                       [tool]="item.tool.name"
                       [toolName]="item.name"
+                      [foreign]="row.foreign"
                       [mfaReturned]="mfaReturned()"
                       [resume]="resumeApproval()"
                       (resumeHandled)="onResumeHandled()"
@@ -322,4 +351,37 @@
   } @else {
     <p class="muted" role="status" i18n="@@admin.empty">The registry has no servers.</p>
   }
+  <section class="marks" aria-labelledby="marks-title">
+    <h2 id="marks-title" class="section" i18n="@@admin.marksTitle">
+      Tools that always need a code
+    </h2>
+    <p class="muted" i18n="@@admin.marksLead">
+      Asked for even when the level of the person calling would not ask. Only approved tools that
+      change something can be marked. Removing a mark needs a fresh MFA.
+    </p>
+    @if (markRows().length) {
+      <ul class="mark-list">
+        @for (mark of markRows(); track mark.key) {
+          <li>
+            <code>{{ mark.name }}</code>
+            @if (!mark.registered) {
+              <span class="muted" i18n="@@admin.markGone">no longer in the registry</span>
+            }
+            <button
+              mat-flat-button
+              type="button"
+              class="quiet"
+              [disabled]="markBusy().has(mark.key)"
+              (click)="removeListedMark(mark)"
+            >
+              <ng-container i18n="@@admin.markRemove">Remove</ng-container>
+              <span class="visually-hidden"> ({{ mark.name }})</span>
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="muted" role="status" i18n="@@admin.marksNone">No tool is marked.</p>
+    }
+  </section>
 }

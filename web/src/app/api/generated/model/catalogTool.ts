@@ -39,7 +39,7 @@ export interface CatalogTool {
     disabled?: boolean;
     disabledBy?: DisabledBy;
     /**
-     * True when every call needs a confirmation (C11): risk UPDATE or DESTRUCTIVE (CC-257). Computed by the gateway (CC-081).
+     * True when a call of the calling user needs a confirmation code (C11): the confirmation level of that user asks for one for the risk of the tool, or the tool carries the mark always-confirm. Computed by the gateway for the caller.
      */
     requiresConfirmation?: boolean;
 }

@@ -12,7 +12,22 @@ import { Risk } from './risk';
 import { ErrorCode } from './errorCode';
 
 
+/**
+ * One call of a client. Since 8.0.0 a row can also be the read of a resource or the get of a prompt (CC-265, CC-264), and then it has no `tool`. `tool` is required for kind tool (and when `kind` is absent) and must be absent for the other kinds. A client generated from an earlier contract treats `tool` as required and breaks on such a row, so the portal is released before the first emission of the new claims.
+ */
 export interface ActivityCall { 
+    /**
+     * What was called. Absent means tool. `tool` is present for kind tool and absent for the others; `resource` (the identifier of the resource read) is present for kind resource.
+     */
+    kind?: ActivityCall.KindEnum;
+    /**
+     * Present for kind resource, the name of the resource or resource template that answered the read (same field as in the audit event, CC-264).
+     */
+    resourceTemplate?: string;
+    /**
+     * Present for kind prompt, the name the client used.
+     */
+    prompt?: string;
     /**
      * requestId of the first request of the call (the one that created a pending confirmation, if any).
      */
@@ -32,14 +47,14 @@ export interface ActivityCall {
     /**
      * Tool name as seen by MCP clients, in C5 and C12: <system>__<tool>, with the system pattern of SystemId.
      */
-    tool: string;
+    tool?: string;
     risk?: Risk;
     /**
      * Same shape and limits as resource in the audit event (C8), including the exclusion of control and bidirectional characters in id (CC-031).
      */
     resource?: Resource;
     /**
-     * Final state of the call. Known values: ok, error, denied_not_granted, denied_filter_scope, denied_policy, tool_disabled, credential_required, rate_limited, step_up_required, confirmation_pending, confirmed, expired, confirmation_failed, superseded, blocked_by_pending, cancelled. A client must show an unknown value as a generic label. 
+     * Final state of the call. The refusals of an agent by the registry (the reasons agent_max_risk, agent_suspended and principal_not_eligible, CC-266, CC-261) are denied_not_granted. Known values: ok, error, denied_not_granted, denied_filter_scope, denied_policy, tool_disabled, credential_required, rate_limited, step_up_required, confirmation_pending, confirmed, expired, confirmation_failed, superseded, blocked_by_pending, cancelled. A client must show an unknown value as a generic label. 
      */
     result: string;
     /**
@@ -49,6 +64,12 @@ export interface ActivityCall {
     errorCode?: ErrorCode | null;
 }
 export namespace ActivityCall {
+    export const KindEnum = {
+        Tool: 'tool',
+        Resource: 'resource',
+        Prompt: 'prompt',
+    } as const;
+    export type KindEnum = typeof KindEnum[keyof typeof KindEnum];
 }
 
 

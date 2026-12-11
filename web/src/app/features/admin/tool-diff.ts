@@ -30,7 +30,7 @@ import { Loading } from '../../shared/loading';
 import { StateLine } from '../../shared/state-line';
 import { riskLabel, riskOrUnclassified } from '../../shared/labels';
 import { ADMIN_PATH } from './admin-path';
-import { Classification } from './classification';
+import { Classification, belowFloor, knownFloor } from './classification';
 import { ClassifyDialog, ClassifyDialogData } from './classify-dialog';
 import {
   RISK_ORDER,
@@ -79,6 +79,8 @@ export class ToolDiff {
   readonly tool = input.required<string>();
   /** Gateway-prefixed name, for texts and labels. */
   readonly toolName = input.required<string>();
+  /** The server is of kind foreign, as the list of servers says; the hint of the gateway only raises the floor. */
+  readonly foreign = input(false);
   /** True right after the return from the fresh MFA: a second step_up_required is then an error, not a loop. */
   readonly mfaReturned = input(false);
   /**
@@ -111,12 +113,17 @@ export class ToolDiff {
     const { approvedEntry, pendingEntry } = state.value;
     const change = riskChange(approvedEntry, pendingEntry);
     const diff = diffDefinitions(approvedEntry, pendingEntry);
+    // Only an entry of a foreign server carries a hint. It is the floor of the classification.
+    const riskHint = state.value.riskHint ?? null;
+    const foreign = this.foreign() || riskHint !== null;
     return {
       value: state.value,
       diff,
       riskText: riskChangeText(change, approvedEntry, pendingEntry),
-      // The gateway's flag (the risk floor, CC-167) is the authority; the local comparison only adds to it.
+      // The gateway's flag (the risk floor) is the authority; the local comparison only adds to it.
       riskLowered: state.value.riskLowered === true || change === 'lowered',
+      riskHint,
+      foreign,
       riskFrom: approvedEntry?.risk ?? null,
       riskTo: pendingEntry.risk ?? null,
       // An adapter entry has no risk of its own: the administrator gives it in the dialog, before the approval.
@@ -213,17 +220,18 @@ export class ToolDiff {
         return;
       }
       // A lower classification than the one given earlier is a lowering like any other (CC-167): the fresh MFA comes first.
-      const lowering =
-        view.riskLowered ||
-        (view.riskFrom !== null && RISK_ORDER[choice.risk] < RISK_ORDER[view.riskFrom]);
-      if (lowering && !(await this.confirmRiskLowering(view.riskFrom, choice.risk))) {
+      const lowering = view.foreign
+        ? belowFloor(choice.risk, knownFloor(view.riskHint, view.previous?.risk ?? view.riskFrom))
+        : view.riskLowered ||
+          (view.riskFrom !== null && RISK_ORDER[choice.risk] < RISK_ORDER[view.riskFrom]);
+      if (lowering && !(await this.confirmRiskLowering(this.loweredFrom(view), choice.risk))) {
         return;
       }
       let outcome = await this.send(choice, lowering);
       if (outcome.kind === 'lowering-required') {
         // The gateway did not flag the entry (riskLowered), yet refuses the classification as a lowering (422 risk_lowered):
         // it is one, so the administrator confirms it and the request goes again with acceptRiskLowering (and the fresh MFA).
-        if (!(await this.confirmRiskLowering(view.riskFrom, choice.risk))) {
+        if (!(await this.confirmRiskLowering(this.loweredFrom(view), choice.risk))) {
           return;
         }
         outcome = await this.send(choice, true);
@@ -235,6 +243,14 @@ export class ToolDiff {
     }
   }
 
+  /**
+   * The risk the confirmation names as the starting point. A foreign tool is held to the highest level the gateway recorded,
+   * which the portal may not know (the 422 is how it learns it), so it is worded as a floor and names no single level.
+   */
+  private loweredFrom(view: NonNullable<ReturnType<typeof this.view>>): Risk | null {
+    return view.foreign ? null : view.riskFrom;
+  }
+
   private async askClassification(
     view: NonNullable<ReturnType<typeof this.view>>,
     retry: ClassifyDialogData['retry'],
@@ -242,7 +258,14 @@ export class ToolDiff {
     const chosen = await firstValueFrom(
       this.dialog
         .open<ClassifyDialog, ClassifyDialogData, Classification>(ClassifyDialog, {
-          data: { toolName: this.toolName(), hints: view.hints, previous: view.previous, retry },
+          data: {
+            toolName: this.toolName(),
+            hints: view.hints,
+            riskHint: view.riskHint,
+            foreign: view.foreign,
+            previous: view.previous,
+            retry,
+          },
         })
         .afterClosed(),
     );

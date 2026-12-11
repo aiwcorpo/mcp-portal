@@ -11,17 +11,21 @@ import { ResourceTypeDeclarationClassification } from './resourceTypeDeclaration
 
 
 /**
- * Everything the entity builder knows about a resource type of this server; there is no built-in type (cedar/entity-builder.md).
+ * Everything the entity builder knows about a resource type of this server; there is no built-in type (cedar/entity-builder.md). A type with valueOnly true only limits a value (a file path, a ref): it has just type and idPattern, no entity and no attributes.
  */
 export interface ResourceTypeDeclaration { 
     /**
-     * Cedar entity type of a resource, declared by a server in the resourceTypes of its manifest (C6): <Namespace>::<Name>, where the namespace is the Cedar namespace of the server. No type is built in.
+     * Cedar entity type of a resource, declared by a server in the resourceTypes of its manifest (C6): <Namespace>::<Name>, where the namespace is the Cedar namespace of the server. No type is built in. The second part must not be a name of the base schema: User, UserGroup, ResourceScope, Tool, McpResource, McpPrompt or RequestContext (CC-262; the rule resource-type-name-reserved checks it, because a type of that name would shadow the base type).
      */
     type: string;
     /**
+     * True: the type has no Cedar entity, no scopes and no resolver; it may appear only in variables[].type of a resource template and argumentRules[].type of a prompt, never in resourceRefs (CC-258). Allowed members then: type, idPattern and valueOnly.
+     */
+    valueOnly?: boolean;
+    /**
      * Attributes the server\'s resolver fills from the system (Cedar entity attributes), without the parent attribute and without scopes, which the builder adds.
      */
-    attributes: Array<string>;
+    attributes?: Array<string>;
     /**
      * Type of the containing resource, declared in this manifest, same namespace.
      */

@@ -3,16 +3,34 @@
   <p class="tool">
     <code>{{ data.toolName }}</code>
   </p>
-  <p i18n="@@classify.lead">
-    This tool comes from a foreign server that does not say how dangerous the operation is. The
-    adapter is read only: you can approve the tool only as Read (read). A tool that writes or
-    deletes data will not pass through the adapter, so do not approve it.
-  </p>
+  @if (foreign) {
+    <p i18n="@@classify.leadForeign">
+      This tool comes from a foreign server that does not say how dangerous it is. You decide. The
+      risk sets who may call the tool and whether a code from the Authenticator is asked before each
+      call. Approving needs confirmation of your identity (MFA).
+    </p>
+  } @else {
+    <p i18n="@@classify.lead">
+      This tool comes from a foreign server that does not say how dangerous the operation is. The
+      adapter is read only: you can approve the tool only as Read (read). A tool that writes or
+      deletes data will not pass through the adapter, so do not approve it.
+    </p>
+  }
 
   @if (data.retry; as retry) {
     <app-state kind="error">{{ retry.message }}</app-state>
   }
 
+  @if (data.riskHint) {
+    <p class="risk-hint">
+      <strong i18n="@@classify.riskHint">Hint from the annotations and the name:</strong>
+      {{ hintLabel }} <code class="muted">{{ data.riskHint }}</code
+      >.
+      <span class="muted" i18n="@@classify.riskHintNote"
+        >Only a hint. Choosing a lower risk needs confirmation.</span
+      >
+    </p>
+  }
   @if (data.hints.length) {
     <section class="hints" aria-labelledby="classify-hints">
       <h3 id="classify-hints" class="hint-title" i18n="@@classify.hints">
@@ -46,6 +64,16 @@
       </label>
     }
   </fieldset>
+
+  @if (lowers()) {
+    <app-state kind="warning">
+      <strong i18n="@@classify.lowersTitle">Below the hint.</strong>&ngsp;
+      <ng-container i18n="@@classify.lowersText"
+        >Lower than the hint. For a tool that changes data, users will no longer enter an
+        Authenticator code.</ng-container
+      >
+    </app-state>
+  }
 
   <fieldset [disabled]="!risk()">
     <legend i18n="@@classify.action">Action</legend>

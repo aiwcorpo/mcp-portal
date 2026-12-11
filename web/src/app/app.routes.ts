@@ -55,6 +55,11 @@ export const routes: Routes = [
       import('./features/authenticator/register-page').then((m) => m.AuthenticatorRegisterPage),
   },
   {
+    path: 'settings',
+    title: $localize`:@@route.settings:Settings`,
+    loadComponent: () => import('./features/settings/settings-page').then((m) => m.SettingsPage),
+  },
+  {
     path: 'confirm/:id',
     title: $localize`:@@route.confirm:Operation waiting for a code`,
     loadComponent: () => import('./features/confirm/confirm-page').then((m) => m.ConfirmPage),

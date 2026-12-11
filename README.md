@@ -165,7 +165,7 @@ in the commit, not what lies in the working directory. It pushes nothing to a re
   for one server; adding one needs no second factor.
 - **Fresh MFA (2.0.0).** The same step-up as for lifting a kill switch is required for adding, changing (except a body that only
   disables the server) and removing a server, saving the scope mapping, removing an override, approving policies, saving or
-  removing a system, and setting or deleting the service account key. The form is kept through the trip to the identity provider
+  removing a system, setting or deleting the service account key, and, through the API only (the portal has no agent page yet), registering, changing and removing an agent, recording a key rotation and resuming a suspended agent. Suspending an agent needs none. The form is kept through the trip to the identity provider
   (never the client secret or the key) and the approval of policies carries itself out afterwards. The gateway and the broker check `auth_time` and the proof of MFA (`acr` or `amr`) of
   the token again; what the identity provider has to put into the exchanged tokens is in
   [bff/README.md](bff/README.md#fresh-mfa-for-the-administration-operations-identity-provider-settings).

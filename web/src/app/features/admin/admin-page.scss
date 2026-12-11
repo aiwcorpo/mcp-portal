@@ -214,3 +214,30 @@ thead th {
   margin-top: 4px;
   overflow-wrap: anywhere;
 }
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 12px;
+  font-size: 13px;
+}
+
+.marks {
+  margin-top: 24px;
+}
+
+.mark-list {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mark-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}

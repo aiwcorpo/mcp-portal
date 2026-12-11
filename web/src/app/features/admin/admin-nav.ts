@@ -50,6 +50,13 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
         i18n="@@adminNav.killSwitches"
         >Emergency switches</a
       >
+      <a
+        routerLink="/admin/security"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        i18n="@@adminNav.security"
+        >Security settings</a
+      >
     </nav>
   `,
   styles: `

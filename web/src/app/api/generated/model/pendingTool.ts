@@ -8,6 +8,7 @@
  * Do not edit the class manually.
  */
 import { PendingToolPendingEntry } from './pendingToolPendingEntry';
+import { Risk } from './risk';
 import { ToolEntry } from './toolEntry';
 
 
@@ -24,6 +25,10 @@ export interface PendingTool {
      * True when the pending entry has a risk below the risk floor, the highest risk ever reported for the tool (CC-167); approve needs acceptRiskLowering true then. Absent means false.
      */
     riskLowered?: boolean;
+    /**
+     * Hint computed by `riskHint(annotations, name)` from the annotations and the name of the entry. Present only for an entry with source adapter of a server of kind `foreign`. Never applied by itself: approve still needs an explicit `risk`.
+     */
+    riskHint?: Risk;
     /**
      * Where the pending entry comes from (CC-162, CC-193, CC-249). manifest is an entry from a manifest that the gateway pulled (add, refresh, runtime loop); server is a definition that the running server presented in tools/list; adapter is an entry from the manifest of an adapter (the sidecar of a foreign MCP server), never approved automatically and without risk and action until an administrator classifies it. A server entry never replaces a manifest entry, see the README, \"Rejestr i przypinanie definicji\".
      */

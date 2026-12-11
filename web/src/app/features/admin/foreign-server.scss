@@ -1,0 +1,33 @@
+.refusal,
+.wide {
+  grid-column: 1 / -1;
+}
+
+.mode-box {
+  display: grid;
+  gap: 8px;
+  grid-column: 1 / -1;
+  padding: 8px 12px;
+  border: 1px solid var(--pm-border);
+  border-radius: var(--pm-radius);
+}
+
+.mode-box.none-box {
+  border-color: var(--pm-danger);
+}
+
+.section-title {
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.code-input {
+  font-family: var(--pm-mono);
+}
+
+.cert-sans {
+  margin: 0;
+  padding-left: 18px;
+}

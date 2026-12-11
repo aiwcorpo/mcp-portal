@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   AuthenticatorEnrollmentError,
+  ConfirmationLevel,
   ConnectErrorCode,
   ErrorCode,
   PutSecretError,
@@ -30,6 +31,15 @@ const C12_ERROR_CODES = [
   'refresh_too_frequent',
   'precondition_failed',
   'precondition_required',
+  'admin_mfa_max_age_out_of_range',
+  'confirmation_floor_below_minimum',
+  'confirmation_default_below_floor',
+  'confirmation_user_choice_not_allowed',
+  'auto_accept_not_allowed',
+  'always_confirm_not_applicable',
+  'tool_not_approved',
+  'confirmation_level_fixed',
+  'confirmation_level_below_floor',
 ] as const;
 
 const DECLARED_ERROR_CODES = [
@@ -63,11 +73,18 @@ export interface ApiFailure {
   reason?: string;
   /** `manifestReason` of a `server_rejected` with the reason `manifest_invalid` (CC-249), closed form like `reason`. */
   manifestReason?: string;
+  /** `connectorReason` of a `server_rejected` with the reason `config_rejected`: why the connector refused the settings. */
+  connectorReason?: string;
   /**
    * `message` of a 422 of an administrator write (server, scope mapping, override, system): the BFF has already
    * neutralised and shortened it, and the page shows it once more through neutraliseText as a detail under its own text.
    */
   message?: string;
+  /** `min` and `max` of `admin_mfa_max_age_out_of_range`: the window the gateway accepts now, in seconds. */
+  min?: number;
+  max?: number;
+  /** `minimum` of `confirmation_floor_below_minimum`: the lowest floor the gateway accepts now. */
+  minimum?: ConfirmationLevel;
 }
 
 /** Codes of the 422 bodies of the administrator writes: each carries a closed `reason` and a free `message`. */
@@ -159,12 +176,33 @@ export function toApiFailure(error: unknown): ApiFailure {
     failure.manifestReason = body['manifestReason'];
   }
   if (
+    code === 'server_rejected' &&
+    typeof body['connectorReason'] === 'string' &&
+    /^[a-z][a-z0-9_]*$/.test(body['connectorReason'])
+  ) {
+    failure.connectorReason = body['connectorReason'];
+  }
+  if (
     ADMIN_REJECTION_CODES.has(code) &&
     typeof body['message'] === 'string' &&
     body['message'].length > 0 &&
     body['message'].length <= 500
   ) {
     failure.message = body['message'];
+  }
+  if (code === 'admin_mfa_max_age_out_of_range') {
+    for (const field of ['min', 'max'] as const) {
+      const value = body[field];
+      if (typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 86400) {
+        failure[field] = value;
+      }
+    }
+  }
+  if (
+    code === 'confirmation_floor_below_minimum' &&
+    (Object.values(ConfirmationLevel) as unknown[]).includes(body['minimum'])
+  ) {
+    failure.minimum = body['minimum'] as ConfirmationLevel;
   }
   if (code === 'rate_limited' || code === 'refresh_too_frequent') {
     const retryAfter = Number(body['retryAfterSeconds'] ?? error.headers.get('Retry-After'));

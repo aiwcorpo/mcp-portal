@@ -6,6 +6,8 @@
 const RESERVED =
   'gateway|offboarding|portal|broker|prometheus|platform|admin|registry|adapter|internal|ci';
 
+export const RESERVED_SYSTEMS: readonly string[] = RESERVED.split('|');
+
 export const SYSTEM_ID = new RegExp(`^(?!(?:${RESERVED})$)[a-z][a-z0-9]{1,30}$`);
 export const SERVER_ID = new RegExp(`^mcp-(?!(?:${RESERVED})$)[a-z][a-z0-9]{1,30}$`);
 export const GROUP_NAME = /^mcp-[A-Za-z0-9][A-Za-z0-9._-]*$/;

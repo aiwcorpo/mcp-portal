@@ -19,6 +19,14 @@ public final class AdminViews {
 
     private static final Set<String> SERVER_FIELDS = Set.of("serverId", "system", "internalUrl", "allowPlainHttp", "credential",
             "enabled", "adapter", "status", "lastCheckedAt", "lastError", "connection", "pendingConnection");
+    /** Absent while they hold their default (R1 of the 9.0.0 package), so a server of 8.0.0 has none of them. */
+    private static final Set<String> SERVER_OPTIONAL_FIELDS = Set.of("wellKnownLocation", "jwtHeader", "intermediary", "kind",
+            "foreign");
+    private static final Set<String> INTERMEDIARY_FIELDS = Set.of("credentialRef", "tokenUrl", "clientId", "scope", "audience",
+            "resource", "lastTokenError");
+    private static final Set<String> FOREIGN_FIELDS = Set.of("foreignUrl", "allowPlainHttp", "authMode");
+    private static final Pattern HEADER_NAME = Pattern.compile("^[A-Za-z][A-Za-z0-9-]{0,63}$");
+    private static final Pattern CREDENTIAL_REF = Pattern.compile("^[a-z][a-z0-9-]{0,62}$");
     private static final Set<String> SERVER_STATUSES = Set.of("pending_approval", "connected", "unreachable",
             "certificate_changed", "manifest_invalid");
     private static final Set<String> TLS_MODES = Set.of("ca", "pinned", "plain");
@@ -45,7 +53,8 @@ public final class AdminViews {
             "clientSecretSet");
     private static final Set<String> USER_SECRET_SCHEMES = Set.of("Bearer", "Basic");
     private static final Set<String> CREDENTIAL_SCHEMES = Set.of("Bearer", "Basic", "Token", "ApiKey");
-    private static final Pattern SERVER_URL = Pattern.compile("^https?://\\S{1,247}$");
+    private static final Pattern SERVER_URL = Pattern.compile("^https?://\\S+$");
+    private static final int SERVER_URL_MAX = 255;
     private static final Pattern OVERRIDE_ID = Pattern.compile("^override-[a-z0-9][a-z0-9-]{0,54}$");
     private static final Pattern NAMESPACE = Pattern.compile("^[A-Z][A-Za-z0-9]{0,30}$");
     private static final Pattern FILE_NAME = Pattern.compile("^[a-z0-9][a-z0-9._-]{0,63}\\.cedar$");
@@ -61,12 +70,17 @@ public final class AdminViews {
         return list(list, AdminViews::server);
     }
 
+    /** {@code ForeignServerView}, the answer of {@code getForeignServer} and {@code updateForeignServer}. */
+    public static JsonNode foreignServer(JsonNode node) {
+        return ForeignViews.foreignServer(node);
+    }
+
     public static JsonNode server(JsonNode node) {
-        boolean fits = node != null && node.isObject() && RegistryData.onlyFields(node, SERVER_FIELDS)
+        boolean fits = node != null && node.isObject() && onlyServerFields(node)
                 && SERVER_FIELDS.stream().allMatch(node::has)
                 && ContractValues.isServerId(RegistryData.text(node.get("serverId")))
                 && ContractValues.isSystemId(RegistryData.text(node.get("system")))
-                && SERVER_URL.matcher(RegistryData.text(node.get("internalUrl"))).matches()
+                && serverUrl(RegistryData.text(node.get("internalUrl")))
                 && node.get("allowPlainHttp").isBoolean()
                 && node.get("enabled").isBoolean() && node.get("adapter").isBoolean()
                 && serverCredential(node.get("credential"))
@@ -75,8 +89,47 @@ public final class AdminViews {
                 && (node.get("lastError").isNull() || REASON.matcher(RegistryData.text(node.get("lastError"))).matches()
                         && RegistryData.text(node.get("lastError")).length() <= 64)
                 && (node.get("connection").isNull() || connection(node.get("connection"), false))
-                && (node.get("pendingConnection").isNull() || connection(node.get("pendingConnection"), true));
+                && (node.get("pendingConnection").isNull() || connection(node.get("pendingConnection"), true))
+                && serverOptions(node);
         return fits ? RegistryData.neutralized(node) : null;
+    }
+
+    private static boolean onlyServerFields(JsonNode node) {
+        return node.propertyNames().stream().allMatch(name -> SERVER_FIELDS.contains(name) || SERVER_OPTIONAL_FIELDS.contains(name));
+    }
+
+    /** {@code kind} and {@code foreign} come together; the connection options are what C5 shows next to the address. */
+    private static boolean serverOptions(JsonNode node) {
+        boolean foreign = node.has("kind") && "foreign".equals(RegistryData.text(node.get("kind")));
+        return (node.has("kind") == node.has("foreign")) && (!node.has("kind") || foreign && foreignSummary(node.get("foreign")))
+                && (!node.has("wellKnownLocation")
+                        || Set.of("origin", "path").contains(RegistryData.text(node.get("wellKnownLocation"))))
+                && (!node.has("jwtHeader") || HEADER_NAME.matcher(RegistryData.text(node.get("jwtHeader"))).matches())
+                && (!node.has("intermediary") || intermediary(node.get("intermediary")));
+    }
+
+    private static boolean serverUrl(String text) {
+        return text.length() <= SERVER_URL_MAX && SERVER_URL.matcher(text).matches();
+    }
+
+    private static boolean foreignSummary(JsonNode node) {
+        return node != null && node.isObject() && RegistryData.onlyFields(node, FOREIGN_FIELDS)
+                && FOREIGN_FIELDS.stream().allMatch(node::has)
+                && serverUrl(RegistryData.text(node.get("foreignUrl")))
+                && node.get("allowPlainHttp").isBoolean()
+                && ForeignShapes.AUTH_MODES.contains(RegistryData.text(node.get("authMode")));
+    }
+
+    private static boolean intermediary(JsonNode node) {
+        if (node == null || !node.isObject() || !RegistryData.onlyFields(node, INTERMEDIARY_FIELDS)
+                || !CREDENTIAL_REF.matcher(RegistryData.text(node.get("credentialRef"))).matches() || !node.has("lastTokenError")
+                || !(node.get("lastTokenError").isNull()
+                        || REASON.matcher(RegistryData.text(node.get("lastTokenError"))).matches()
+                                && RegistryData.text(node.get("lastTokenError")).length() <= 64)) {
+            return false;
+        }
+        return Set.of("tokenUrl", "clientId", "scope", "audience", "resource").stream()
+                .allMatch(field -> !node.has(field) || node.get(field).isString());
     }
 
     /**
@@ -110,11 +163,17 @@ public final class AdminViews {
                 && node.valueStream().allMatch(v -> v.isString() && boundedText(v, 255));
     }
 
+    /** Without accepted types (authentication mode none of a foreign server) there is no default type and nothing is required. */
     private static boolean serverCredential(JsonNode node) {
-        return node != null && node.isObject() && RegistryData.onlyFields(node, CREDENTIAL_FIELDS)
-                && CREDENTIAL_FIELDS.stream().allMatch(node::has) && node.get("required").isBoolean()
-                && credentialTypes(node.get("acceptedTypes"))
-                && BrokerData.CREDENTIAL_TYPES.contains(RegistryData.text(node.get("type")));
+        if (node == null || !node.isObject() || !RegistryData.onlyFields(node, CREDENTIAL_FIELDS) || !node.has("required")
+                || !node.get("required").isBoolean() || !node.has("acceptedTypes")) {
+            return false;
+        }
+        JsonNode accepted = node.get("acceptedTypes");
+        if (accepted.isArray() && accepted.isEmpty()) {
+            return !node.has("type") && !node.get("required").asBoolean();
+        }
+        return credentialTypes(accepted) && BrokerData.CREDENTIAL_TYPES.contains(RegistryData.text(node.get("type")));
     }
 
     private static boolean credentialTypes(JsonNode node) {

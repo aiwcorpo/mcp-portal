@@ -17,7 +17,7 @@ export interface PolicyDiff {
 export const MAX_LINES = 1500;
 
 function describeType(type: ResourceTypeDeclaration): string[] {
-  const lines = [`type: ${type.type}`, `  attributes: ${type.attributes.join(', ')}`];
+  const lines = [`type: ${type.type}`, `  attributes: ${(type.attributes ?? []).join(', ')}`];
   if (type.parent) {
     lines.push(`  parent: ${type.parent} (attribute ${type.parentAttribute ?? 'missing'})`);
   }

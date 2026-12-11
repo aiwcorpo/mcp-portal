@@ -6,7 +6,7 @@ import { Risk, ToolAction } from '../api/generated';
  * What the user asked for just before the browser left for the fresh MFA (step_up_required). After the return the
  * portal carries it out once, so the user does not click the same button twice (U12). The parameters are
  * identifiers only: never a token, a key or a password, which is why a form with a secret is not resumable.
- * `admin-draft` keeps the fields of an administration form (no secret among them) so that the edit is not lost on the
+ * `admin-draft` keeps the fields of an administration form (or of the page of the user's own settings) (no secret among them) so that the edit is not lost on the
  * way to the IdP; the page fills the form again and the administrator saves with one more click.
  */
 export type ResumeIntent =
@@ -18,6 +18,12 @@ export type ResumeIntent =
       acceptRiskLowering: boolean;
       /** The classification the administrator chose for a tool of an adapter; both or neither. */
       classification?: { risk: Risk; action: ToolAction };
+    }
+  | {
+      kind: 'approve-batch';
+      serverId: string;
+      /** The tools the administrator confirmed, each with the hash it saw and the classification the batch sends. */
+      items: { tool: string; hash: string; classification?: { risk: Risk; action: ToolAction } }[];
     }
   | { kind: 'lift-kill-switch'; serverId: string; tool: string | null; setAt: string }
   | { kind: 'admin-draft'; page: string; draft: string }
@@ -33,9 +39,11 @@ export const RESUME_TTL_MS = 5 * 60_000;
 
 const IDENTIFIER = /^[A-Za-z0-9._:-]{1,128}$/;
 const TIMESTAMP = /^[0-9TZ:.+-]{1,40}$/;
-const ADMIN_PAGE = /^\/admin(?:\/[a-z-]{1,40})?$/;
+const ADMIN_PAGE = /^\/(?:admin(?:\/[a-z-]{1,40}){0,3}|settings)$/;
 /** An edit form of the administration without secrets; a bigger one is not kept and the user types it again. */
 export const DRAFT_MAX = 16_000;
+/** A batch kept for the way to the IdP; sessionStorage holds far more, the limit only keeps a damaged slot small. */
+export const BATCH_MAX_ITEMS = 500;
 export const HASH = /^[A-Za-z0-9+/=_:-]{1,200}$/;
 const RISKS: readonly unknown[] = ['READ_ONLY', 'UPDATE', 'DESTRUCTIVE'];
 const ACTIONS: readonly unknown[] = ['read', 'update', 'delete', 'admin'];
@@ -90,6 +98,28 @@ function valid(intent: unknown): intent is ResumeIntent {
         typeof candidate['acceptRiskLowering'] === 'boolean' &&
         validClassification(candidate['classification'])
       );
+    case 'approve-batch': {
+      const items = candidate['items'];
+      return (
+        typeof candidate['serverId'] === 'string' &&
+        IDENTIFIER.test(candidate['serverId']) &&
+        Array.isArray(items) &&
+        items.length > 0 &&
+        items.length <= BATCH_MAX_ITEMS &&
+        items.every((item: unknown) => {
+          const entry = item as Record<string, unknown> | null;
+          return (
+            entry !== null &&
+            typeof entry === 'object' &&
+            typeof entry['tool'] === 'string' &&
+            IDENTIFIER.test(entry['tool']) &&
+            typeof entry['hash'] === 'string' &&
+            HASH.test(entry['hash']) &&
+            validClassification(entry['classification'])
+          );
+        })
+      );
+    }
     case 'lift-kill-switch':
       return (
         typeof candidate['serverId'] === 'string' &&
@@ -190,6 +220,18 @@ export class ResumeIntentStore {
       // Damaged slot: treated as empty.
     }
     return null;
+  }
+
+  /** Drops the slot when it holds an intent of this kind, whoever saved it; any other kind stays. */
+  discard(kind: ResumeKind): void {
+    try {
+      const raw = this.storage?.getItem(STORAGE_KEY) ?? null;
+      if (raw !== null && (JSON.parse(raw) as Partial<Stored>).intent?.kind === kind) {
+        this.storage?.removeItem(STORAGE_KEY);
+      }
+    } catch {
+      // Damaged or blocked storage: nothing to discard.
+    }
   }
 
   clear(): void {

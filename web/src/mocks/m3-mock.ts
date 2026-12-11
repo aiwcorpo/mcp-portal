@@ -593,7 +593,7 @@ export function createM3Handlers(store: MockStore, ctx: MockContext): HttpHandle
         .filter(
           (call) =>
             !needle ||
-            call.tool.toLowerCase().includes(needle) ||
+            (call.tool ?? '').toLowerCase().includes(needle) ||
             (call.resource?.id.toLowerCase().includes(needle) ?? false),
         );
       const page = rows.slice(offset, offset + limit);

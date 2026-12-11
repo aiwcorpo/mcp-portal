@@ -7,7 +7,10 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { RegistryResourceTemplate } from './registryResourceTemplate';
 import { RegistryTool } from './registryTool';
+import { RegistryPrompt } from './registryPrompt';
+import { RegistryResource } from './registryResource';
 
 
 export interface RegistryServer { 
@@ -37,6 +40,9 @@ export interface RegistryServer {
      */
     pendingPoliciesHash?: string;
     tools: Array<RegistryTool>;
+    resources?: Array<RegistryResource>;
+    resourceTemplates?: Array<RegistryResourceTemplate>;
+    prompts?: Array<RegistryPrompt>;
 }
 export namespace RegistryServer {
     export const PoliciesStatusEnum = {

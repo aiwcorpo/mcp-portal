@@ -29,6 +29,14 @@
           The adapter gave the version {{ v.value.pendingVersion | safeText }}, nobody reviewed the
           definition in code, and agents cannot see the tool until you assign a risk and an action.
         </ng-container>
+        @if (v.riskHint; as hint) {
+          &ngsp;
+          <ng-container i18n="@@admin.riskHintLine"
+            >Hint from the annotations and the name: {{ riskName(hint) }}. Only a hint. Choosing a
+            lower risk needs confirmation. Classifying a foreign tool needs identity confirmation
+            (MFA).</ng-container
+          >
+        }
       </app-state>
     } @else if (v.fromServer) {
       <app-state kind="warning">

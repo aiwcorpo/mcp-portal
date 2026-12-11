@@ -8,9 +8,14 @@
  * Do not edit the class manually.
  */
 import { KillSwitch } from './killSwitch';
+import { AgentSwitch } from './agentSwitch';
 
 
 export interface KillSwitchList { 
     switches: Array<KillSwitch>;
+    /**
+     * Switches of agents, oldest first (CC-266). Absent when the gateway has none.
+     */
+    agentSwitches?: Array<AgentSwitch>;
 }
 

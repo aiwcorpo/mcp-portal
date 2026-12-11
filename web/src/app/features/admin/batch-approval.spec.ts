@@ -1,6 +1,13 @@
 import { RegistryTool } from '../../api/generated';
 import { ApiFailure } from '../../core/api-error';
-import { BatchItem, approveSequentially, batchExclusion, inBatch } from './batch-approval';
+import {
+  BatchItem,
+  BatchServer,
+  approveSequentially,
+  batchClassification,
+  batchExclusion,
+  inBatch,
+} from './batch-approval';
 
 function pendingTool(overrides: Partial<RegistryTool> = {}): RegistryTool {
   return {
@@ -53,6 +60,73 @@ describe('batchExclusion', () => {
     const approved = pendingTool({ status: 'approved', change: undefined, source: undefined });
     expect(batchExclusion(approved)).toBeNull();
     expect(inBatch(approved)).toBe(false);
+  });
+});
+
+describe('a pending tool of a foreign server', () => {
+  const foreign = (hint: BatchServer['hint']): BatchServer => ({ foreign: true, hint });
+  const unclassified = (overrides: Partial<RegistryTool> = {}) =>
+    pendingTool({ source: 'adapter', risk: undefined, action: undefined, ...overrides });
+
+  it('joins a batch with its hint, whatever the hint is', () => {
+    for (const hint of ['READ_ONLY', 'UPDATE', 'DESTRUCTIVE'] as const) {
+      expect(batchExclusion(unclassified(), foreign(hint))).toBeNull();
+      expect(inBatch(unclassified(), foreign(hint))).toBe(true);
+    }
+  });
+
+  it('stays out while the hint is not known, with its own reason', () => {
+    expect(batchExclusion(unclassified(), foreign(null))).toBe('hint-unknown');
+    expect(inBatch(unclassified({ riskLowered: true }), foreign(null))).toBe(false);
+  });
+
+  it('is sent with the hint as risk and the first fitting action', () => {
+    expect(batchClassification(unclassified(), foreign('READ_ONLY'))).toEqual({
+      risk: 'READ_ONLY',
+      action: 'read',
+    });
+    expect(batchClassification(unclassified(), foreign('UPDATE'))).toEqual({
+      risk: 'UPDATE',
+      action: 'update',
+    });
+    expect(batchClassification(unclassified(), foreign('DESTRUCTIVE'))).toEqual({
+      risk: 'DESTRUCTIVE',
+      action: 'delete',
+    });
+  });
+
+  it('is not classified by the batch when the entry has a risk of its own, or the server is no foreign one', () => {
+    expect(batchClassification(pendingTool(), foreign('UPDATE'))).toBeNull();
+    expect(batchClassification(unclassified(), { foreign: false, hint: 'UPDATE' })).toBeNull();
+    expect(batchClassification(unclassified(), foreign(null))).toBeNull();
+  });
+
+  it('keeps an entry the gateway flags as lowered out, whatever the hint is', () => {
+    for (const hint of ['READ_ONLY', 'UPDATE', 'DESTRUCTIVE'] as const) {
+      expect(batchExclusion(unclassified({ riskLowered: true }), foreign(hint))).toBe(
+        'risk-lowered',
+      );
+    }
+  });
+
+  it('takes an entry without the flag in, also when its hint is above READ_ONLY', () => {
+    expect(batchExclusion(unclassified(), foreign('UPDATE'))).toBeNull();
+    expect(batchExclusion(unclassified(), foreign('DESTRUCTIVE'))).toBeNull();
+  });
+
+  it('keeps a risk lowering of an entry that is not from the connector out, as before', () => {
+    expect(batchExclusion(pendingTool({ riskLowered: true }), foreign('UPDATE'))).toBe(
+      'risk-lowered',
+    );
+  });
+
+  it('keeps an adapter 2.x tool with the single-item dialog, a hint or not', () => {
+    expect(batchExclusion(unclassified(), { foreign: false, hint: null })).toBe(
+      'needs-classification',
+    );
+    expect(batchExclusion(unclassified(), { foreign: false, hint: 'READ_ONLY' })).toBe(
+      'needs-classification',
+    );
   });
 });
 

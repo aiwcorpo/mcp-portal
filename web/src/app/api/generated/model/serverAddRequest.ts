@@ -8,6 +8,8 @@
  * Do not edit the class manually.
  */
 import { ServerCredentialConfig } from './serverCredentialConfig';
+import { WellKnownLocation } from './wellKnownLocation';
+import { IntermediaryAuth } from './intermediaryAuth';
 
 
 export interface ServerAddRequest { 
@@ -27,5 +29,20 @@ export interface ServerAddRequest {
      * Optional. The system the administrator expects the server to serve. When given and the manifest names another system, the add is refused (`422 server_rejected`, reason `system_mismatch`) and nothing is created. Without it the manifest decides, which lets a server claim a system whose users already hold credentials; the portal offers the field for that reason.
      */
     expectedSystem?: string;
+    /**
+     * Where the well-known paths of the server are. `origin` (default) keeps the paths at the origin of `internalUrl`; `path` puts them next to the MCP endpoint, for an intermediary that tells servers apart by path.
+     */
+    wellKnownLocation?: WellKnownLocation;
+    /**
+     * Header that carries the internal JWT: `Authorization` (default) or a name matching `^X-[A-Za-z0-9-]{1,62}$` that is not reserved, otherwise `422 server_rejected`, reason `jwt_header_not_allowed`.
+     */
+    jwtHeader?: string;
+    /**
+     * Token of an intermediary in `Authorization`; needs `jwtHeader` other than `Authorization`.
+     */
+    intermediary?: IntermediaryAuth;
 }
+export namespace ServerAddRequest {
+}
+
 

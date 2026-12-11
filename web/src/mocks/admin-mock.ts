@@ -13,6 +13,7 @@ import type {
 import type { MockContext } from './m3-mock';
 import { POLICY_FIXTURES } from './dynamic-mock';
 import type { MockStore } from './portal-mock';
+import { initialSecurity, type SecurityMockState } from './settings-mock';
 
 /** Mock layer for contracts 4.0.0: registry view, pending definitions and approval (C12 admin, C5 behind it). */
 
@@ -34,6 +35,12 @@ export interface AdminState {
   batch: boolean;
   /** Servers whose pending policies the administrator approved in the mock. */
   policiesApproved: string[];
+  /** Foreign servers the administrator added in the mock: each brings three tools that wait for a classification. */
+  foreignServers: string[];
+  /** A classification of a foreign tool keeps the fresh MFA, as the 300 s window of the gateway does, instead of using it up. */
+  mfaWindow: boolean;
+  /** The security settings document, its bounds and revision, the marks of tools and the level of the user. */
+  security: SecurityMockState;
 }
 
 export function initialAdminState(): AdminState {
@@ -47,6 +54,9 @@ export function initialAdminState(): AdminState {
     policies: false,
     batch: false,
     policiesApproved: [],
+    foreignServers: [],
+    mfaWindow: false,
+    security: initialSecurity(),
   };
 }
 
@@ -492,6 +502,119 @@ const GITLAB_NEW_TOOLS: SeedTool[] = [
   newGitlabTool('delete_branch', 'Delete branch', 'DESTRUCTIVE', 'delete'),
 ];
 
+const DESTRUCTIVE_WORDS = [
+  'delete',
+  'drop',
+  'remove',
+  'purge',
+  'truncate',
+  'destroy',
+  'wipe',
+  'erase',
+  'del',
+  'rm',
+  'revoke',
+  'unlink',
+  'kill',
+  'terminate',
+  'reset',
+  'clear',
+];
+
+/** The rule of the contracts that turns annotations and a name into the risk hint of a foreign tool. */
+export function riskHintOf(annotations: object | undefined, name: string): Risk {
+  const hints = annotations as Record<string, unknown> | undefined;
+  const destructive =
+    typeof hints?.['destructiveHint'] === 'boolean' ? hints['destructiveHint'] : undefined;
+  const readOnly = typeof hints?.['readOnlyHint'] === 'boolean' ? hints['readOnlyHint'] : undefined;
+  let risk: Risk;
+  if (destructive === true) {
+    risk = 'DESTRUCTIVE';
+  } else if (readOnly === true) {
+    risk = 'READ_ONLY';
+  } else if (destructive === false) {
+    risk = 'UPDATE';
+  } else {
+    risk = 'DESTRUCTIVE';
+  }
+  const words = name
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .toLowerCase()
+    .split(/[^a-z]+/)
+    .filter(Boolean);
+  const hasWord = words.some(
+    (word) =>
+      DESTRUCTIVE_WORDS.includes(word) ||
+      (word.endsWith('s') && DESTRUCTIVE_WORDS.includes(word.slice(0, -1))),
+  );
+  return risk !== 'DESTRUCTIVE' && hasWord ? 'DESTRUCTIVE' : risk;
+}
+
+const FOREIGN_TOOLS: SeedTool[] = [
+  foreignTool('search_pages', 'Search pages', 'Searches the pages by a text.', {
+    readOnlyHint: true,
+    destructiveHint: false,
+  }),
+  foreignTool('create_page', 'Create page', 'Creates a page in a space.', {
+    readOnlyHint: false,
+    destructiveHint: false,
+  }),
+  foreignTool('delete_page', 'Delete page', 'Deletes a page and its history.', {
+    readOnlyHint: false,
+    destructiveHint: true,
+  }),
+];
+
+function foreignTool(
+  name: string,
+  title: string,
+  description: string,
+  annotations: Record<string, boolean>,
+): SeedTool {
+  return {
+    name,
+    pending: {
+      source: 'adapter',
+      version: '0.1.0',
+      entry: adapterEntry(
+        name,
+        title,
+        description,
+        annotations,
+        { page: { type: 'string', maxLength: 64 } },
+        ['page'],
+      ),
+    },
+  };
+}
+
+const isForeign = (state: Readonly<AdminState>, serverId: string): boolean =>
+  state.foreignServers.includes(serverId);
+
+/**
+ * What the gateway adds to a pending entry of a foreign server that comes from an adapter: the hint, and riskLowered
+ * only when the hint lies below the risk the administrator gave the name earlier.
+ */
+function foreignFields(
+  state: Readonly<AdminState>,
+  serverId: string,
+  tool: string,
+  entryNow: AnyEntry,
+  source: Source,
+): { riskHint?: Risk; riskLowered?: true } {
+  if (!isForeign(state, serverId) || source !== 'adapter') {
+    return {};
+  }
+  const hint = riskHintOf(entryNow.definition.annotations, tool);
+  const earlier = state.classified[keyOf(serverId, tool)]?.risk;
+  return {
+    riskHint: hint,
+    ...(earlier !== undefined && RISK_ORDER[hint] < RISK_ORDER[earlier]
+      ? { riskLowered: true as const }
+      : {}),
+  };
+}
+
 /** Pairs that fit each other (CC-207). An adapter accepts only READ_ONLY with read (CC-227). */
 const ALLOWED: Record<Risk, readonly ToolAction[]> = {
   READ_ONLY: ['read'],
@@ -500,7 +623,13 @@ const ALLOWED: Record<Risk, readonly ToolAction[]> = {
 };
 
 function seedOf(state: Readonly<AdminState>): SeedServer[] {
-  return SEED.map((seed) => {
+  const foreign: SeedServer[] = state.foreignServers.map((serverId) => ({
+    serverId: serverId as SeedServer['serverId'],
+    system: serverId.replace(/^mcp-/, ''),
+    version: '0.1.0',
+    tools: FOREIGN_TOOLS,
+  }));
+  return [...SEED, ...foreign].map((seed) => {
     if (seed.serverId === 'mcp-jira' && state.adapter) {
       return { ...seed, tools: [...seed.tools, ...ADAPTER_TOOLS] };
     }
@@ -662,6 +791,13 @@ function mockSeedRegistry(state: Readonly<AdminState>): RegistryServer[] {
           (resolved.pending.floor && !resolved.pending.unflagged)
             ? { riskLowered: true }
             : {}),
+          ...foreignFields(
+            state,
+            seed.serverId,
+            tool.name,
+            resolved.pending.entry,
+            resolved.pending.source,
+          ),
         };
       }
       const key = keyOf(seed.serverId, tool.name);
@@ -671,6 +807,7 @@ function mockSeedRegistry(state: Readonly<AdminState>): RegistryServer[] {
         status: 'approved',
         approvedInVersion: seed.version,
         ...(given ? { classifiedBy: MOCK_ADMIN_SUB, classifiedAt: given.at } : {}),
+        ...(state.security.marks.includes(key) ? { alwaysConfirm: true as const } : {}),
       };
     });
     return {
@@ -708,6 +845,7 @@ export function mockPendingTool(
     (resolved.pending.floor && !resolved.pending.unflagged)
       ? { riskLowered: true }
       : {}),
+    ...foreignFields(state, serverId, toolName, resolved.pending.entry, resolved.pending.source),
   };
 }
 
@@ -765,6 +903,20 @@ export function createAdminHandlers(store: MockStore, ctx: MockContext): HttpHan
           risk?: Risk;
           action?: ToolAction;
         };
+        const foreign = isForeign(admin(), serverId);
+        const stepUp = (): Response =>
+          HttpResponse.json(
+            {
+              error: 'step_up_required',
+              stepUpUrl: '/api/v1/auth/login?stepUp=true&returnPath=/admin',
+              requestId: ctx.requestId,
+            },
+            { status: 401, headers },
+          );
+        // Every classification of a tool of a foreign server needs a fresh MFA, a read included; the gateway asks first.
+        if (foreign && risk !== undefined && !store.state.mfaFresh) {
+          return stepUp();
+        }
         if (definitionHash !== pending.pendingHash) {
           return ctx.failure('hash_mismatch', 409);
         }
@@ -780,7 +932,7 @@ export function createAdminHandlers(store: MockStore, ctx: MockContext): HttpHan
         if (!fromAdapter && (risk !== undefined || action !== undefined)) {
           return rejected('classification_not_allowed', `${toolName} is not from an adapter`);
         }
-        if (fromAdapter && risk !== undefined && risk !== 'READ_ONLY') {
+        if (fromAdapter && !foreign && risk !== undefined && risk !== 'READ_ONLY') {
           return rejected('classification_not_allowed', `an adapter is read only, not ${risk}`);
         }
         if (risk !== undefined && action !== undefined && !ALLOWED[risk].includes(action)) {
@@ -789,26 +941,28 @@ export function createAdminHandlers(store: MockStore, ctx: MockContext): HttpHan
         const key = keyOf(serverId, toolName);
         // An adapter entry is compared with the classification given earlier; any other with the approved entry.
         const earlier = admin().classified[key]?.risk ?? pending.approvedEntry?.risk;
-        const lowers = fromAdapter
-          ? // riskLowered: the stored classification was voided and stays the floor (CC-227).
-            floorOf(admin(), serverId, toolName) !== undefined ||
-            (earlier !== undefined && risk !== undefined && RISK_ORDER[risk] < RISK_ORDER[earlier])
-          : lowersRisk(pending.approvedEntry, pending.pendingEntry);
+        const hintFloor = foreign
+          ? riskHintOf(pending.pendingEntry.definition.annotations, toolName)
+          : undefined;
+        const lowers =
+          foreign && risk !== undefined && hintFloor !== undefined
+            ? RISK_ORDER[risk] < RISK_ORDER[hintFloor] ||
+              (earlier !== undefined && RISK_ORDER[risk] < RISK_ORDER[earlier])
+            : fromAdapter
+              ? // riskLowered: the stored classification was voided and stays the floor.
+                floorOf(admin(), serverId, toolName) !== undefined ||
+                (earlier !== undefined &&
+                  risk !== undefined &&
+                  RISK_ORDER[risk] < RISK_ORDER[earlier])
+              : lowersRisk(pending.approvedEntry, pending.pendingEntry);
         if (lowers && acceptRiskLowering !== true) {
           return rejected('risk_lowered', `${toolName} lowers risk`);
         }
         if (lowers && !store.state.mfaFresh) {
           // The BFF asks for a fresh MFA before it passes acceptRiskLowering on (CC-167).
-          return HttpResponse.json(
-            {
-              error: 'step_up_required',
-              stepUpUrl: '/api/v1/auth/login?stepUp=true&returnPath=/admin',
-              requestId: ctx.requestId,
-            },
-            { status: 401, headers },
-          );
+          return stepUp();
         }
-        if (lowers) {
+        if ((lowers || (foreign && risk !== undefined)) && !admin().mfaWindow) {
           store.update({ mfaFresh: false });
         }
         if (fromAdapter && risk !== undefined && action !== undefined) {

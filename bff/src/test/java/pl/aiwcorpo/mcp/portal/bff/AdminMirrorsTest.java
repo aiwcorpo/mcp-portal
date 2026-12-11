@@ -39,6 +39,8 @@ class AdminMirrorsTest extends PortalHarness {
 
     private static final String SERVERS = "/api/v1/admin/servers";
     private static final String SERVER = "/api/v1/admin/servers/{serverId}";
+    private static final String FOREIGN_SERVERS = "/api/v1/admin/foreign-servers";
+    private static final String FOREIGN_SERVER = "/api/v1/admin/foreign-servers/{serverId}";
     private static final String MAPPING = "/api/v1/admin/policy/scope-mapping";
     private static final String OVERRIDES = "/api/v1/admin/policy/overrides";
     private static final String OVERRIDE = "/api/v1/admin/policy/overrides/{id}";
@@ -54,6 +56,8 @@ class AdminMirrorsTest extends PortalHarness {
     private static final String CONNECTION = "/api/v1/admin/servers/{serverId}/connection/approve";
     private static final String REFRESH = "/api/v1/admin/servers/{serverId}/refresh";
     private static final String CONNECTION_BODY = C12.requestExample("POST", CONNECTION, "pin_self_signed").toString();
+    private static final String FOREIGN_BODY = C12.requestExample("POST", FOREIGN_SERVERS, "wiki").toString();
+    private static final String FOREIGN_PATCH_BODY = C12.requestExample("PATCH", FOREIGN_SERVER, "include").toString();
     private static final String MAPPING_BODY = C12.requestExample("PUT", MAPPING, "one_group").toString();
     private static final String OVERRIDE_BODY = C12.requestExample("PUT", OVERRIDE, "block_drop_table").toString();
     private static final String APPROVE_BODY = "{\"policiesHash\":\"" + HASH + "\"}";
@@ -70,7 +74,7 @@ class AdminMirrorsTest extends PortalHarness {
             + "\"authorizeUrl\":\"https://git.internal/oauth/authorize\",\"tokenUrl\":\"https://git.internal/oauth/token\","
             + "\"scopes\":[\"read_api\"],\"clientSecretSet\":true}}";
 
-    private static final String ADMIN_GATEWAY_PATHS = "/admin/v1/(servers.*|policy/.*|registry/servers/[^/]+/policies/.*)";
+    private static final String ADMIN_GATEWAY_PATHS = "/admin/v1/(servers.*|foreign-servers.*|policy/.*|registry/servers/[^/]+/policies/.*)";
     private static final String ADMIN_BROKER_PATHS = "/v1/admin/systems.*";
 
     /** One write operation of the mirrors: how the browser calls it and what it must ask for. */
@@ -122,7 +126,13 @@ class AdminMirrorsTest extends PortalHarness {
                         C12.responseExample("POST", CONNECTION, 200, "pinned").toString(), "server_rejected"),
                 new Write("refreshServer", "POST", "/api/v1/admin/servers/mcp-notes/refresh", REFRESH, null, Map.of(), false,
                         GATEWAY, "/admin/v1/servers/mcp-notes/refresh", 200,
-                        C12.responseExample("POST", REFRESH, 200, "unreachable").toString(), null));
+                        C12.responseExample("POST", REFRESH, 200, "unreachable").toString(), null),
+                new Write("createForeignServer", "POST", FOREIGN_SERVERS, FOREIGN_SERVERS, FOREIGN_BODY, Map.of(), true, GATEWAY,
+                        "/admin/v1/foreign-servers", 201, C12.responseExample("POST", FOREIGN_SERVERS, 201, "wiki").toString(),
+                        "server_rejected"),
+                new Write("updateForeignServer", "PATCH", "/api/v1/admin/foreign-servers/mcp-wiki", FOREIGN_SERVER,
+                        FOREIGN_PATCH_BODY, ifMatch(), true, GATEWAY, "/admin/v1/foreign-servers/mcp-wiki", 200,
+                        C12.responseExample("PATCH", FOREIGN_SERVER, 200, "wiki").toString(), "server_rejected"));
     }
 
     @AfterEach
@@ -183,6 +193,7 @@ class AdminMirrorsTest extends PortalHarness {
 
     private static List<String[]> reads() {
         return List.of(new String[] {SERVERS, SERVERS}, new String[] {"/api/v1/admin/servers/mcp-notes", SERVER},
+                new String[] {"/api/v1/admin/foreign-servers/mcp-wiki", FOREIGN_SERVER},
                 new String[] {MAPPING, MAPPING}, new String[] {OVERRIDES, OVERRIDES},
                 new String[] {"/api/v1/admin/policy/overrides/override-block-drop-table", OVERRIDE},
                 new String[] {"/api/v1/admin/registry/servers/mcp-notes/policies/pending", PENDING},
@@ -241,6 +252,8 @@ class AdminMirrorsTest extends PortalHarness {
         List<Object[]> cases = List.of(
                 new Object[] {GATEWAY, "/admin/v1/servers", SERVERS, SERVERS, "one_server", false},
                 new Object[] {GATEWAY, "/admin/v1/servers/mcp-notes", "/api/v1/admin/servers/mcp-notes", SERVER, "notes", true},
+                new Object[] {GATEWAY, "/admin/v1/foreign-servers/mcp-wiki", "/api/v1/admin/foreign-servers/mcp-wiki",
+                        FOREIGN_SERVER, "wiki", true},
                 new Object[] {GATEWAY, "/admin/v1/policy/scope-mapping", MAPPING, MAPPING, "two_groups", true},
                 new Object[] {GATEWAY, "/admin/v1/policy/overrides", OVERRIDES, OVERRIDES, "one", false},
                 new Object[] {GATEWAY, "/admin/v1/policy/overrides/override-block-drop-table",

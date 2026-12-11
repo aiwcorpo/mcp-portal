@@ -7,10 +7,13 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { CatalogResource } from './catalogResource';
 import { CatalogTool } from './catalogTool';
+import { CatalogResourceTemplate } from './catalogResourceTemplate';
 import { CatalogCredential } from './catalogCredential';
 import { Connection } from './connection';
 import { CatalogAction } from './catalogAction';
+import { CatalogPrompt } from './catalogPrompt';
 import { CatalogStatus } from './catalogStatus';
 
 
@@ -36,6 +39,18 @@ export interface PortalCatalogServer {
     status: CatalogStatus;
     actions: Array<CatalogAction>;
     tools: Array<CatalogTool>;
+    /**
+     * Tab of static resources (CC-265). Absent when the server has none.
+     */
+    resources?: Array<CatalogResource>;
+    /**
+     * Resource templates, shown with the resources (CC-265).
+     */
+    resourceTemplates?: Array<CatalogResourceTemplate>;
+    /**
+     * Tab of prompts (CC-265). The text of the messages is not in the catalog.
+     */
+    prompts?: Array<CatalogPrompt>;
 }
 export namespace PortalCatalogServer {
 }

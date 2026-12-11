@@ -7,6 +7,7 @@ import {
 } from '@aiwcorpo/mcp-contracts/msw';
 import { http, HttpResponse, type HttpHandler } from 'msw';
 import { AdminState, createAdminHandlers, initialAdminState } from './admin-mock';
+import { createSettingsHandlers } from './settings-mock';
 import { createDynamicAdminHandlers } from './dynamic-mock';
 import { mcpEndpointAnswer } from './endpoint-mock';
 import { M3State, createM3Handlers, initialM3State } from './m3-mock';
@@ -514,7 +515,13 @@ export function createMockHandlers(store: MockStore, baseUrl = ''): HttpHandler[
       }
       // The contract handler sets the CSRF cookie on GET /me; answering instead of it must do the same.
       const me = portalBffExample('getMe', 'admin');
-      return HttpResponse.json(await me.json(), {
+      const body = (await me.json()) as Record<string, unknown>;
+      // The example holds a fixed date; the window follows the mock's own idea of a fresh MFA.
+      delete body['mfaFreshUntil'];
+      if (store.state.mfaFresh) {
+        body['mfaFreshUntil'] = new Date(Date.now() + 300_000).toISOString();
+      }
+      return HttpResponse.json(body, {
         headers: {
           'Set-Cookie': `${XSRF_COOKIE}=${MOCK_XSRF_TOKEN}; Path=/; Secure; SameSite=Strict`,
           'X-Request-Id': MOCK_REQUEST_ID,
@@ -700,6 +707,14 @@ export function createMockHandlers(store: MockStore, baseUrl = ''): HttpHandler[
       store.state.session ? undefined : portalBffExample('getMe', 'unauthenticated'),
     requestId: MOCK_REQUEST_ID,
   });
+  const settingsHandlers = createSettingsHandlers(store, {
+    at,
+    csrfValid,
+    failure,
+    unauthenticated: () =>
+      store.state.session ? undefined : portalBffExample('getMe', 'unauthenticated'),
+    requestId: MOCK_REQUEST_ID,
+  });
   const dynamicHandlers = createDynamicAdminHandlers(store, {
     at,
     csrfValid,
@@ -712,6 +727,7 @@ export function createMockHandlers(store: MockStore, baseUrl = ''): HttpHandler[
     ...stateful,
     ...m3,
     ...adminHandlers,
+    ...settingsHandlers,
     ...dynamicHandlers,
     ...createPortalBffHandlers({ baseUrl }),
   ];

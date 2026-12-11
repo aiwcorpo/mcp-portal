@@ -10,13 +10,14 @@
 
 
 /**
- * How the broker talks to the backend of a system.
+ * How the broker talks to the backend of a system. `mcp-foreign` is the system of a foreign MCP server served by the connector: `supportedTypes` is exactly one of `[user-secret]`, `[service-account]` and `[token-exchange]` (otherwise `422 system_rejected`, reason `credential_type_not_supported_by_adapter`), `whoami` is forbidden, `userSecretScheme` is allowed with `user-secret`, `token-exchange` needs `oauth` and `exchangeAudience` as for any system, and `baseUrl` is the address of the foreign server for information only (the broker never calls it). 
  */
 export const SystemAdapter = {
     AtlassianDc: 'atlassian-dc',
     Gitlab: 'gitlab',
     Opensearch: 'opensearch',
     GenericRest: 'generic-rest',
+    McpForeign: 'mcp-foreign',
 } as const;
 export type SystemAdapter = typeof SystemAdapter[keyof typeof SystemAdapter];
 

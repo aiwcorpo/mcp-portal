@@ -26,6 +26,7 @@ final class UpstreamCalls {
             .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
             .build();
     private static final Pattern ERROR_CODE = Pattern.compile("^[a-z][a-z0-9_]{0,63}$");
+    private static final Pattern LEVEL = Pattern.compile("^(none|destructive|writes)$");
     private static final int MAX_ERROR_BODY = 4096;
     private static final int MAX_MESSAGE = 500;
 
@@ -55,8 +56,8 @@ final class UpstreamCalls {
                     return onSuccess.apply(response);
                 }
                 ErrorBody body = errorBody(response);
-                throw new UpstreamException(name, status, body.error(), body.reason(), body.manifestReason(), body.message(),
-                        retryAfter(response.getHeaders().getFirst(HttpHeaders.RETRY_AFTER)));
+                throw new UpstreamException(name, status, body.error(), body.reason(), body.manifestReason(), body.connectorReason(), body.message(),
+                        retryAfter(response.getHeaders().getFirst(HttpHeaders.RETRY_AFTER)), body.min(), body.max(), body.minimum());
             });
         } catch (UpstreamException e) {
             throw e;
@@ -122,7 +123,8 @@ final class UpstreamCalls {
         }
     }
 
-    private record ErrorBody(String error, String reason, String manifestReason, String message) {
+    private record ErrorBody(String error, String reason, String manifestReason, String connectorReason, String message,
+                             Integer min, Integer max, String minimum) {
     }
 
     private static ErrorBody errorBody(ClientHttpResponse response) {
@@ -130,16 +132,23 @@ final class UpstreamCalls {
             byte[] bytes = body.readNBytes(MAX_ERROR_BODY);
             JsonNode node = MAPPER.readTree(bytes);
             return new ErrorBody(text(node, "error", ERROR_CODE), text(node, "reason", ERROR_CODE),
-                    text(node, "manifestReason", ERROR_CODE), message(node));
+                    text(node, "manifestReason", ERROR_CODE), text(node, "connectorReason", ERROR_CODE), message(node),
+                    number(node, "min"), number(node, "max"), text(node, "minimum", LEVEL));
         } catch (IOException | RuntimeException ignored) {
             // Body is not the C4/C5 Error JSON; the status alone decides.
-            return new ErrorBody(null, null, null, null);
+            return new ErrorBody(null, null, null, null, null, null, null, null);
         }
     }
 
     private static String text(JsonNode node, String field, Pattern pattern) {
         JsonNode value = node == null ? null : node.get(field);
         return value != null && value.isString() && pattern.matcher(value.asString()).matches() ? value.asString() : null;
+    }
+
+    /** A limit of a refusal: a plain integer in the range the contract allows for the window of the fresh MFA, or null. */
+    private static Integer number(JsonNode node, String field) {
+        JsonNode value = node == null ? null : node.get(field);
+        return value != null && value.isInt() && value.asInt() >= 0 && value.asInt() <= 86400 ? value.asInt() : null;
     }
 
     private static String message(JsonNode node) {

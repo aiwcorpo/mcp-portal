@@ -15,6 +15,7 @@ import {
   initialMockState,
 } from './portal-mock';
 import { changePendingDefinition } from './admin-mock';
+import { seedForeignServer } from './dynamic-mock';
 import { DEMO_CONFIRMATION_ID } from './m3-mock';
 
 /**
@@ -89,7 +90,7 @@ const store = new MockStore(readState(), writeState);
  * ?mockScenario=default|mixed|empty|errors|wide switches the data set, ?mockOAuth=<outcome> the result
  * of the next OAuth provider round trip, ?mockSession=in|out starts with or without a session and
  * ?mockAdmin=in signs in as an administrator (the Administracja tab), ?mockAdapter=in puts two tools of an adapter
- * in the registry, ?mockPolicies=in puts policies of two servers up for approval, ?mockBatch=in adds six new tools of GitLab to the pending ones, ?mockSecretMissing=in puts the Jira connection in the error state, ?mockUnverified=in adds a system whose token the broker stores without a check, ?mockBasic=in makes the Jira token form ask for a login and
+ * in the registry, ?mockForeign=in adds the foreign server Wiki with three tools that wait for a classification, ?mockPolicies=in puts policies of two servers up for approval, ?mockBatch=in adds six new tools of GitLab to the pending ones, ?mockSecretMissing=in puts the Jira connection in the error state, ?mockUnverified=in adds a system whose token the broker stores without a check, ?mockBasic=in makes the Jira token form ask for a login and
  * ?mockAuthenticator=none|active|locked|disabled sets the Authenticator registration and
  * ?mockIga=direct|redirect|groups|down the behaviour of the IGA adapter, all for the rest of the browser session. The preview of the pending operation is /confirm/cnf_4k9Qe2LxW7tB3mZp.
  */
@@ -202,7 +203,11 @@ function exposeTestHooks(): void {
 export async function startMockApi(): Promise<(Provider | EnvironmentProviders)[]> {
   applyScenarioFromUrl();
   exposeTestHooks();
-  await setupWorker(...createMockHandlers(store)).start({
+  const handlers = createMockHandlers(store);
+  if (new URLSearchParams(location.search).get('mockForeign') === 'in') {
+    seedForeignServer(store, 'wiki');
+  }
+  await setupWorker(...handlers).start({
     serviceWorker: { url: '/mockServiceWorker.js' },
     onUnhandledFrame: 'bypass',
     quiet: true,

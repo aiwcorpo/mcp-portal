@@ -60,7 +60,7 @@ function toRow(call: ActivityCall): Row {
     key: call.requestId,
     client: neutraliseText(clientName(call.client)).text,
     resource: neutraliseText(formatResource(call.resource)).text,
-    tool: neutraliseText(call.tool).text,
+    tool: neutraliseText(call.tool ?? '').text,
     filter: neutraliseText(call.filter ?? '').text,
     errorCode: neutraliseText(call.errorCode ?? '').text,
     rawResult: neutraliseText(call.result).text,

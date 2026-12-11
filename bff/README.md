@@ -305,11 +305,14 @@ operation lists, `412`, `422` with `reason` and a neutralized `message`, `428`; 
 | Operation | Upstream | Fresh MFA |
 | --- | --- | --- |
 | `GET`, `POST /api/v1/admin/servers`, `GET`, `PATCH`, `DELETE .../servers/{serverId}` | C5 `/admin/v1/servers` | create, delete and every `PATCH` except a body that only sets `enabled: false` |
+| `POST /api/v1/admin/foreign-servers`, `GET`, `PATCH .../foreign-servers/{serverId}` | C5 `/admin/v1/foreign-servers` | `POST` and every `PATCH` except a body that only sets `enabled: false`; `GET` shows what the connector reported (`foreign`, `catalog`) and never the value of `discovery`. Approving the connection, refreshing and removing a foreign server are the `servers` operations above |
 | `GET`, `PUT /api/v1/admin/policy/scope-mapping` | C5 | `PUT` |
 | `GET .../policy/overrides`, `GET`, `PUT`, `DELETE .../overrides/{id}` | C5 | `DELETE` and a `PUT` that replaces (`If-Match`); a create (`If-None-Match: *`) needs none, since an override can only forbid (CC-243) |
 | `GET .../registry/servers/{serverId}/policies` (approved), `GET .../policies/pending`, `POST .../policies/approve` | C5 | approve (also needs `Sec-Fetch-Site: same-origin`) |
 | `GET /api/v1/admin/systems`, `GET`, `PUT`, `DELETE .../systems/{system}` | C4 `/v1/admin/systems` | `PUT` and `DELETE` |
 | `GET`, `PUT`, `DELETE .../systems/{system}/service-account-key` | C4 `/v1/admin/systems/{system}/service-account-key` | `PUT` and `DELETE` |
+| `GET`, `POST /api/v1/admin/agent-clients`, `GET`, `PATCH`, `DELETE .../agent-clients/{clientId}`, `POST .../key-rotated`, `PUT`, `DELETE .../kill-switch` | C5 `/admin/v1/agent-clients` | `POST`, `PATCH`, `DELETE`, `key-rotated` and the `DELETE` of the switch; suspending (`PUT`) needs none. Every write except suspending also needs `Sec-Fetch-Site: same-origin` |
+| `GET /api/v1/agent-clients`, `PUT /api/v1/agent-clients/{clientId}/kill-switch` | C5 `/admin/v1/agent-clients?owner=me` and `.../kill-switch` | none; open to every signed-in user, no administrator group. The gateway lists only the agents whose `ownerSub` is the `sub` of the token and answers `404` for another person's agent |
 
 - Fresh MFA is `StepUpPolicy.requireFresh`, the mechanism and window of lifting a kill switch, with `returnPath` from the page that sent
   the request. An upstream `401 step_up_required` (C4 and C5 check `auth_time` of the exchanged token within 300 s on their own) becomes
@@ -363,6 +366,7 @@ operation lists, `412`, `422` with `reason` and a neutralized `message`, `428`; 
 | Test | What it checks |
 | --- | --- |
 | `AdminMirrorsTest` | every operation above: admin only (no upstream call, audited `not_admin`), unauthenticated, fresh MFA exactly where listed (and the disable-only `PATCH`), an upstream `step_up_required`, `If-Match` and `If-None-Match` passed on, `428` and `400`/`412` for bad tags, `ETag` back, `404`, `409`, `412`, `422` with reason, `503`, closed request bodies, closed answers (a leaked `clientSecret`, wrong ids, hidden characters), no secret in responses or logs, audit of refused override writes |
+| `AgentClientsTest` | agent registry: owner view without the group (`owner=me`), admin only elsewhere, fresh MFA exactly where listed, same-origin for every write except suspending, `If-Match` (`428`, `400`, `412`), `409 agent_exists`, `422 agent_rejected` with reason, closed bodies (client id pattern, `system:` subs, groups, risk), the suspension reason checked for hidden characters and kept out of the audit event and logs, closed answers (extra field, `DESTRUCTIVE`), the body limit |
 | `DynamicSystemsTest` | system, server, tool, resource type and scope patterns and the reserved ids, a system and a resource type the BFF was never told about, `needs_reconnect` to `reconnect_required`, `policiesStatus` of the registry |
 
 ## Fresh MFA for the administration operations (identity provider settings)

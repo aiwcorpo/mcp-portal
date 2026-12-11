@@ -8,10 +8,19 @@
  * Do not edit the class manually.
  */
 import { ServerCredentialConfig } from './serverCredentialConfig';
+import { IntermediaryAuth } from './intermediaryAuth';
 
 
 export interface ServerConfigPatch { 
     credential?: ServerCredentialConfig;
     enabled?: boolean;
+    /**
+     * As in `ServerAddRequest`. Needs a fresh MFA and `If-Match`, like every change other than `enabled`.
+     */
+    jwtHeader?: string;
+    /**
+     * As in `ServerAddRequest`; `null` removes the option.
+     */
+    intermediary?: IntermediaryAuth | null;
 }
 

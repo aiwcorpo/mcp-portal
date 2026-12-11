@@ -63,7 +63,8 @@ contract (`src/app/core/mcp-filter.ts`, pinned by the `endpoint-filter/` and `mc
 gives `400 invalid_filter`.
 
 More URL parameters (also valid until the browser session ends): `mockAdapter=in` (two adapter tools wait in the Jira registry
-for classification, one was classified and then changed: lowering needs MFA), `mockSecretMissing=in` (Jira connection in state
+for classification, one was classified and then changed: lowering needs MFA), `mockForeign=in` (the foreign server Wiki is
+already added: its connection and three tools wait for approval, with the risk hints READ_ONLY, UPDATE and DESTRUCTIVE), `mockSecretMissing=in` (Jira connection in state
 `error`), `mockBasic=in` (Jira token form with a login field, `userSecretScheme: Basic`). The mock keeps kill switches in its state
 (`/admin/kill-switches`); lifting one needs "fresh MFA", like approval with a risk reduction.
 
@@ -94,6 +95,15 @@ navigation (`AdminNav`) leads to `/admin/servers`, `/admin/systems`, `/admin/sco
   itself out after the return. A second step-up request right after a return is shown as an error, not repeated.
 - Rejected writes (`server_rejected`, `scope_mapping_rejected`, `override_rejected`, `system_rejected`) are shown with the page's
   own text for the closed `reason` and, under it, the gateway's `message` as inert text (`neutraliseText`).
+- Foreign servers (`/admin/servers/foreign/new`, `/admin/servers/foreign/:serverId`): "Add foreign server" asks for the system
+  identifier, the address (`https`, or `http` with the plain-HTTP option), the authentication (user secret, service account or
+  token exchange with a header name and template; or none, which shows a warning that only network isolation protects the
+  server and needs an acknowledgement), the tools (all, or a list) and the prefix to remove. Nothing is preselected for the
+  authentication. The detail view shows the settings and the report of the connector (leg status, certificate, tool list status,
+  entries left out) with Refresh. The TLS mode is approved on the Approvals screen like for any server. A tool of a foreign
+  server is classified there with any risk: the dialog shows the hint of the annotations as a floor, a lower choice is a lowering
+  (confirmation, then `acceptRiskLowering`), and every classification needs a fresh MFA. The rules for the header name and the
+  template are in `foreign-server.ts`, the refusal reasons in plain words in `core/error-messages.ts`.
 - Mock build: the registry data of these screens (servers, systems, mapping, overrides) is in `src/mocks/dynamic-mock.ts` and in
   `sessionStorage`, not in the state cookie; `?mockPolicies=in` puts the policies of Jira (changed) and of a new Notes server up for
   approval. The unit tests of the screens are `*-page.spec.ts` in the same folder, the end-to-end ones `e2e/dynamic-servers.spec.ts`.
